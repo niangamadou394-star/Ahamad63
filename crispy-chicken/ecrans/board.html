@@ -58,7 +58,7 @@ const SHORT = { "2 tenders de poulet, 1 steak haché, 1 galette de pommes de ter
 const short = d => (SHORT[d] || d || "").replace(/\.$/, "").replace(/,? ?cheddar fondant(, légumes)?( et sauce au choix)?/i, "").replace(/, légumes et sauce au choix/i, "").replace(/ et sauce au choix/i, "");
 const img = it => it.img ? `../site/img/p/${it.img}.webp` : "";
 const T = (a, b, sub) => `<div class="ttl">${a}${b ? ` <em>${b}</em>` : ""}</div>${sub ? `<div class="sub">${sub}</div>` : ""}<div class="bar"></div>`;
-const CARDS = (items, cols, ph, o = {}) => `<div class="grid" style="grid-template-columns:repeat(${cols},1fr)">${items.map(it => `<div class="card">${it.star ? `<span class="star">SIGNATURE</span>` : ""}<div class="ph" style="height:${ph}px">${img(it) ? `<img src="${img(it)}" alt=""${o.sc ? ` style="inset:${(1 - o.sc[items.indexOf(it)]) * 50}%"` : ""}>` : ""}</div><div class="nm">${esc(it.n)}</div>${o.nod || !it.d ? "" : `<div class="ds">${esc(short(it.d))}</div>`}${tag(it.p)}</div>`).join("")}</div>`;
+const CARDS = (items, cols, ph, o = {}) => `<div class="grid" style="grid-template-columns:repeat(${cols},1fr)">${items.map(it => `<div class="card">${it.star ? `<span class="star">SIGNATURE</span>` : ""}<div class="ph" style="height:${ph}px">${img(it) ? `<img src="${img(it)}" alt=""${o.sc ? ((k) => ` style="inset:auto;left:${(1 - k) * 50}%;top:${(1 - k) * 100}%;width:${k * 100}%;height:${k * 100}%"`)(Math.min(o.sc[items.indexOf(it)], 1)) : ""}>` : ""}</div><div class="nm">${esc(it.n)}</div>${o.nod || !it.d ? "" : `<div class="ds">${esc(short(it.d))}</div>`}${tag(it.p)}</div>`).join("")}</div>`;
 const LIST = (items, o = {}) => `<div class="list" style="margin-top:10px">${items.map(it => `<div class="row">${o.img && img(it) ? `<img src="${img(it)}" alt="">` : ""}<span><span class="n" style="${o.fs ? `font-size:${o.fs}px` : ""}">${esc(it.n)}</span>${o.q && it.d ? `<span class="q">${esc(short(it.d))}</span>` : ""}</span><span class="sp"></span>${tag(it.p)}</div>`).join("")}</div>`;
 const Z = (x, y, w, h) => `<div class="zone" style="left:${x}px;top:${y}px;width:${w}px${h ? `;height:${h}px` : ""}">`;
 const KEY = new URLSearchParams(location.search).get("s") || "naans";
@@ -73,9 +73,9 @@ if (KEY === "naans") {
   html += Z(1600, 822, 280) + T("Boissons", "") + LIST(cat("boissons").items, { fs: 19 }) + "</div>";
 } else {
   html += Z(40, 30, 1150) + T("Nos", "Burgers") + CARDS(cat("burgers").items, 5, 140, { nod: 1 }) + "</div>";
-  html += Z(40, 388, 1150) + T("Nos", "Wraps") + CARDS(cat("wraps").items, 3, 128, { nod: 1 }) + "</div>";
-  html += Z(40, 700, 1150) + T("Crousti", "", "Riz thaï parfumé · poulet croustillant · sauce maison") + CARDS(cat("crousty").items, 3, 150, { nod: 1, sc: [0.72, 0.88, 1.06] }) + "</div>";
-  html += Z(1220, 150, 670) + T("Family", "Packs") + CARDS(cat("family").items, 3, 120) + "</div>";
+  html += Z(40, 388, 1150) + T("Family", "Packs") + CARDS(cat("family").items, 3, 118) + "</div>";
+  html += Z(40, 700, 1150) + T("Crousti", "", "Riz thaï parfumé · poulet croustillant · sauce maison") + CARDS(cat("crousty").items, 3, 150, { nod: 1, sc: [0.74, 0.87, 1] }) + "</div>";
+  html += Z(1220, 150, 670) + T("Nos", "Wraps") + CARDS(cat("wraps").items, 3, 120, { nod: 1 }) + "</div>";
   html += Z(1220, 600, 670) + T("Accompagnements", "") + LIST(cat("sides").items, { fs: 24 }) + "</div>";
 }
 document.getElementById("root").innerHTML = html;
