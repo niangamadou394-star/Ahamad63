@@ -32,12 +32,12 @@ body{background:#141414;color:#fff;font-family:Cond,Impact,sans-serif;position:r
 .list .row .tag{margin-top:0}.list .row .tag b{font-size:29px}.list .row .tag i{font-size:18px}.list .row .tag sup{font-size:17px}
 .wt{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
 .box{position:relative;display:flex;flex-direction:row;align-items:center;text-align:left;gap:14px;background:linear-gradient(135deg,#F5B40022,#E0281E14 60%,#ffffff05);border:2px solid #F5B40066;border-radius:18px;padding:12px 18px 12px 10px}
-.box .ph{width:250px;height:190px;flex:none;position:relative}.box .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 10px #000c)}
-.box .bt{font-family:Brush;font-size:40px;line-height:1;color:#F5B400;margin-bottom:2px}
-.box .r{flex:1}.box .rw{display:flex;align-items:center;justify-content:space-between;padding:3px 0;border-bottom:2px dashed #ffffff1f}
-.box .rw .n{font-size:31px;text-transform:uppercase}.box .rw .tag{margin-top:0}
-.box .rw .tag b{font-size:36px}
-.hot{position:absolute;top:-14px;left:18px;background:#E0281E;color:#fff;font-size:17px;letter-spacing:.14em;padding:4px 12px;border-radius:6px;box-shadow:0 4px 10px #0008}
+.box .ph{width:300px;height:250px;margin:-60px 0 -16px;flex:none;position:relative}.box .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 10px #000c)}
+.box .bt{font-family:Brush;font-size:44px;line-height:1;color:#F5B400;margin-bottom:2px}
+.box .r{flex:1}.box .rw{display:flex;align-items:center;justify-content:space-between;padding:2px 0;border-bottom:2px dashed #ffffff1f}
+.box .rw .n{font-size:36px;text-transform:uppercase}.box .rw .tag{margin-top:0}
+.box .rw .tag b{font-size:42px}.box .rw .tag i{font-size:24px}.box .rw .tag sup{font-size:22px}
+.hot{position:absolute;top:-14px;left:18px;z-index:3;background:#E0281E;color:#fff;font-size:17px;letter-spacing:.14em;padding:4px 12px;border-radius:6px;box-shadow:0 4px 10px #0008}
 .foot{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:18px;letter-spacing:.2em;color:#ffffff70}
 
 .tag{position:relative;overflow:hidden}
@@ -64,17 +64,17 @@ const Z = (x, y, w, h) => `<div class="zone" style="left:${x}px;top:${y}px;width
 const KEY = new URLSearchParams(location.search).get("s") || "naans";
 let html = "";
 const WT = () => { const W = cat("wings").items; const box = (t, its, im, hot) => `<div class="box card">${hot ? `<span class="hot">${hot}</span>` : ""}<div class="ph"><img src="../site/img/p/${im}.webp" alt=""></div><div class="r"><div class="bt">${t}</div>${its.map(it => `<div class="rw"><span class="n">${esc(it.n)}</span>${tag(it.p)}</div>`).join("")}</div></div>`;
-  return `<div class="wt">${box("Boîtes de Wings", W.filter(x => /Wings/.test(x.n)), "wings-cc", "CROUSTILLANTS")}${box("Boîtes de Tenders", W.filter(x => /Tenders/.test(x.n)), "tenders-cc", "FAITS MAISON")}</div>`; };
+  return `<div class="wt">${box("Box Wings", W.filter(x => /Wings/.test(x.n)), "wings-cc", "CROUSTILLANTS")}${box("Box Tenders", W.filter(x => /Tenders/.test(x.n)), "tenders-cc", "FAITS MAISON")}</div>`; };
 if (KEY === "naans") {
   html += Z(40, 26, 1220) + T("Nos Naans", "Spéciaux", "Pain naan cuit au tandoor · cheddar fondant · légumes · sauce au choix") + CARDS(cat("naans").items, 5, 100) + "</div>";
-  html += Z(40, 712, 1220) + T("Wings", "& Tenders", "Poulet pané minute · servi chaud et croustillant") + WT() + "</div>";
+  html += Z(40, 712, 1220) + T("Wings", "& Tenders") + WT() + "</div>";
   html += Z(1290, 150, 590) + T("Nos", "Formules", "Boisson comprise dans tous nos menus") + CARDS(cat("formules").items, 2, 118) + "</div>";
   html += Z(1290, 822, 285) + T("Desserts", "") + LIST(cat("desserts").items, { fs: 19 }) + "</div>";
   html += Z(1600, 822, 280) + T("Boissons", "") + LIST(cat("boissons").items, { fs: 19 }) + "</div>";
 } else {
-  html += Z(40, 30, 1150) + T("Nos", "Burgers") + CARDS(cat("burgers").items, 5, 140, { nod: 1 }) + "</div>";
-  html += Z(40, 388, 1150) + T("Family", "Packs") + CARDS(cat("family").items, 3, 118) + "</div>";
-  html += Z(40, 700, 1150) + T("Crousti", "", "Riz thaï parfumé · poulet croustillant · sauce maison") + CARDS(cat("crousty").items, 3, 150, { nod: 1, sc: [0.74, 0.87, 1] }) + "</div>";
+  html += Z(40, 30, 1150) + T("Nos", "Burgers") + CARDS(cat("burgers").items, 5, 118, { nod: 1 }) + "</div>";
+  html += Z(40, 362, 1150) + T("Family", "Packs") + CARDS(cat("family").items, 3, 172) + "</div>";
+  html += Z(40, 742, 1150) + T("Crousti", "", "") + CARDS(cat("crousty").items, 3, 128, { nod: 1, sc: [0.74, 0.87, 1] }) + "</div>";
   html += Z(1220, 150, 670) + T("Nos", "Wraps") + CARDS(cat("wraps").items, 3, 120, { nod: 1 }) + "</div>";
   html += Z(1220, 600, 670) + T("Accompagnements", "") + LIST(cat("sides").items, { fs: 24 }) + "</div>";
 }
