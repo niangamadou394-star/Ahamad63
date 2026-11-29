@@ -63,7 +63,7 @@ window.CC_MENU = [
     { n: "Frites", img: "frites-cc", p: 2.5 }, { n: "Naan Nature", img: "cheese-naan", p: 2.5, d: "Naan fait maison, moelleux et doré, pour accompagner vos plats." }, { n: "Frites au cheddar", p: 4.5 }, { n: "Tenders Cheese", img: "tenders-cheese", p: 5.5 },
     { n: "Tenders Dynamite", p: 5.5 }, { n: "Pommes de terre en rondelles", img: "pdt-rondelles", p: 4.5 }, { n: "Onion Rings (6 pièces)", img: "onion-rings-cc", p: 3.9, d: "Anneaux d'oignon panés, ultra croustillants et dorés." } ] },
   { id: "desserts", titre: "Desserts", items: [
-    { n: "Tiramisu Spéculoos Caramel", img: "tiramisu-speculoos", p: 4.0, d: "Tiramisu crémeux au mascarpone, morceaux de spéculoos et caramel." }, { n: "Donut", img: "donut", p: 2.0 }, { n: "Tarte au Daim", p: 3.5 } ] },
+    { n: "Tiramisu", img: "tiramisu-speculoos", p: 3.5, d: "Tiramisu crémeux au mascarpone, fait maison." }, { n: "Donut", img: "donut", p: 2.0 }, { n: "Tarte au Daim", p: 3.5 } ] },
   { id: "boissons", titre: "Boissons", items: [
     { n: "Boisson soft (33 cl)", p: 2.0 }, { n: "Eau", p: 1.5 }, { n: "Coca-Cola (1,5 L)", p: 4.0 } ] },
 ];
