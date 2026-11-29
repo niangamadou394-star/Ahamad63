@@ -47,22 +47,20 @@ window.CC_MENU = [
     { n: "3 Wings", img: "wings-cc", p: 4.0 }, { n: "6 Wings", img: "wings-cc", p: 5.9 }, { n: "10 Wings", img: "wings-cc", p: 9.5 },
     { n: "3 Tenders", img: "tenders-cc", p: 4.9 }, { n: "5 Tenders", img: "tenders-cc", p: 7.0 }, { n: "10 Tenders", img: "tenders-cc", p: 13.9 } ] },
   { id: "crousty", titre: "Crousti", sous: "Riz thaï parfumé, poulet croustillant et sauce maison au choix.", items: [
-    { n: "Tasty Crousti Mini", img: "crousti-original", p: 6.9, d: "Poulet frit croustillant, riz thaï parfumé, sauce maison au choix et oignons frits.", i: ["poulet", "sauce", "oignons"] },
-    { n: "Crousti Original", img: "crousti-original", p: 11.5, d: "Poulet frit ultra croustillant, riz thaï parfumé, sauce blanche maison ou sauce au choix, oignons frits et persil frais.", i: ["poulet", "sauce", "oignons"], star: true },
-    { n: "Tasty Crousti pommes de terre", img: "crousti-pdt", p: 11.5, d: "Poulet frit ultra croustillant, pommes de terre en rondelles, sauce blanche maison ou sauce au choix, oignons frits et persil frais.", i: ["poulet", "galette", "sauce", "oignons"] },
-    { n: "Crousti Alloco Crunch", img: "crousti-alloco", p: 12.9, d: "Riz blanc, tenders croustillants, banane plantain, sauce maison et oignons frits.", i: ["tender", "sauce", "oignons"] },
-    { n: "Bowl Tenders Dynamite", img: "bowl-dynamite", p: 7.5, d: "3 tenders coupés en morceaux, mélangés à la sauce Dynamite et garnis d'oignons frits croustillants.", i: ["tender", "tender", "tender", "sauce", "oignons"] } ] },
+    { n: "Crousti Mini", img: "crousti-bowl-cc", p: 5.0, d: "Riz thaï parfumé, poulet croustillant, sauce maison au choix et oignons frits. Petite taille.", i: ["poulet", "sauce", "oignons"] },
+    { n: "Crousti Original", img: "crousti-bowl-cc", p: 10.0, d: "Riz thaï parfumé, poulet ultra croustillant, sauce maison au choix, oignons frits et persil frais.", i: ["poulet", "sauce", "oignons"], star: true },
+    { n: "Crousti Max", img: "crousti-bowl-cc", p: 12.5, d: "La grande taille pour les gros appétits : riz thaï parfumé, poulet ultra croustillant, sauce maison et oignons frits.", i: ["poulet", "poulet", "sauce", "oignons"] } ] },
   { id: "formules", titre: "Formules", sous: "Boisson comprise dans tous nos menus.", items: [
     { n: "Menu Étudiant", img: "naan-tenders", p: 10.0, d: "Naan Tenders ou 10 Wings, avec frites et boisson." },
     { n: "Menu Enfant", img: "menu-enfant", p: 7.0, d: "Mini Wrap, frites et boisson." },
-    { n: "Menu Crousti Mini", img: "menu-crousti-mini", p: 12.5, d: "1 Tasty Crousti Mini, 1 tiramisu et 1 boisson au choix." },
+    { n: "Menu Crousti Mini", img: "menu-crousti-mini-cc", p: 8.5, d: "1 Crousti Mini, frites et boisson au choix." },
     { n: "Menu Mix", img: "wings-cc", p: 10.0, d: "3 Wings + 3 Tenders, avec frites et boisson." } ] },
   { id: "family", titre: "Family Packs", items: [
     { n: "Family Box Wings", img: "family-wings", p: 25.0, d: "30 Wings." },
     { n: "Family Box Tenders", img: "family-tenders-cc", p: 26.5, d: "20 Chicken Tenders." },
     { n: "Family Mix Box", img: "family-mix", p: 25.9, d: "15 Wings + 10 Tenders." } ] },
   { id: "sides", titre: "Accompagnements", items: [
-    { n: "Frites", img: "frites", p: 2.5 }, { n: "Naan Nature", img: "cheese-naan", p: 2.5, d: "Naan fait maison, moelleux et doré, pour accompagner vos plats." }, { n: "Frites au cheddar", p: 4.5 }, { n: "Tenders Cheese", img: "tenders-cheese", p: 5.5 },
+    { n: "Frites", img: "frites-cc", p: 2.5 }, { n: "Naan Nature", img: "cheese-naan", p: 2.5, d: "Naan fait maison, moelleux et doré, pour accompagner vos plats." }, { n: "Frites au cheddar", p: 4.5 }, { n: "Tenders Cheese", img: "tenders-cheese", p: 5.5 },
     { n: "Tenders Dynamite", p: 5.5 }, { n: "Pommes de terre en rondelles", img: "pdt-rondelles", p: 4.5 }, { n: "Onion Rings (6 pièces)", img: "onion-rings-cc", p: 3.9, d: "Anneaux d'oignon panés, ultra croustillants et dorés." } ] },
   { id: "desserts", titre: "Desserts", items: [
     { n: "Tiramisu Spéculoos Caramel", img: "tiramisu-speculoos", p: 4.0, d: "Tiramisu crémeux au mascarpone, morceaux de spéculoos et caramel." }, { n: "Donut", img: "donut", p: 2.0 }, { n: "Tarte au Daim", p: 3.5 } ] },
