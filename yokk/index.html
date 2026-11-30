@@ -318,6 +318,42 @@ h2 .gold,.hero h1 .gold{font-style:italic;font-weight:500}
 .final p.serif{font-weight:600}.final .sub{color:var(--gold)}
 .final .btn{background:var(--gold-grad);color:var(--ink);box-shadow:none}
 @media (max-width:760px){.pillars{grid-template-columns:1fr}.pil,.pil+.pil{padding:1.8rem 0;border-left:0;border-top:1px solid var(--line)}.pillars{border-top:0}.trust{flex-direction:column;gap:.5rem}.trust span+span::before{display:none}}
+
+/* ergonomie */
+section{padding:100px 0}
+.hero{padding-bottom:70px}
+@media (max-width:760px){
+  section{padding:60px 0}
+  .head{margin-bottom:1.8rem;gap:.8rem}
+  h2{font-size:clamp(2.1rem,9vw,2.6rem)}
+  .lead{font-size:1rem}
+  .hero{padding:100px 0 40px}
+  .hero h1{font-size:clamp(2.7rem,12vw,3.3rem);margin:1rem 0 1.1rem}
+  .trust{flex-direction:row;flex-wrap:wrap;gap:.35rem 1rem;margin-top:1.4rem;font-size:.8rem}
+  .stage{height:440px}
+  .phone3d{width:200px;height:416px;margin:-208px 0 0 -100px;border-radius:38px;padding:9px}
+  .phone3d video{border-radius:30px}
+  .bento{display:flex;flex-direction:column;gap:10px}
+  .card,.card.big{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:start;padding:1.2rem 1.2rem 1.3rem;border-radius:18px}
+  .card .top{grid-row:1 / span 3}.card .num{display:none}
+  .card .ti{--s:50px!important}
+  .card h3{margin:.15rem 0 .25rem;font-size:1.12rem}
+  .card p{grid-column:2;font-size:.9rem;line-height:1.5}
+  .card ul{display:none}
+  .card .go{grid-column:2;justify-self:start;margin-top:.6rem;font-size:.86rem}
+  .pil,.pil+.pil{padding:1.3rem 0}
+  .pil h3{font-size:1.6rem;margin:.4rem 0 .4rem}
+  .for-who{margin-top:1.8rem}
+  .who span{padding:.5rem .9rem;font-size:.8rem}
+  .steps{grid-template-columns:1fr 1fr;gap:26px 18px}
+  .sn{width:40px;height:40px;font-size:1.1rem;margin-bottom:.9rem}
+  .step p{font-size:.86rem}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gal figure{flex:0 0 72%;scroll-snap-align:start}.gal .v{aspect-ratio:9/16}
+  .final{padding:80px 0}
+  details summary{padding:1.05rem 0}
+}
 </style>
 </head>
 <body>
