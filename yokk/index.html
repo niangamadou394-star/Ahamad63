@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YOKK — Agence de croissance pour entrepreneurs et commerçants au Sénégal</title>
+<title>YOKK · Agence de croissance pour entrepreneurs et commerçants au Sénégal</title>
 <meta name="description" content="YOKK accompagne les entrepreneurs et commerçants du Sénégal : site pour vendre, branding, vidéo de présentation, vidéo pub et stratégie de croissance. Yokk sa business.">
-<meta property="og:title" content="YOKK — Yokk sa business.">
+<meta property="og:title" content="YOKK · Yokk sa business.">
 <meta property="og:description" content="Site pour vendre, branding, vidéos et stratégie de croissance pour les entrepreneurs et commerçants du Sénégal.">
 <meta property="og:image" content="affiche.jpg">
 <meta name="theme-color" content="#0A0A0A">
@@ -176,7 +176,7 @@ header.hide{transform:translateY(-100%)}
 .offer .for{color:var(--gold);font-size:.85rem;font-weight:700;margin:.3rem 0 1.5rem}
 .offer ul{list-style:none;flex:1;margin-bottom:2rem}
 .offer li{padding:.6rem 0;border-bottom:1px solid #ffffff12;font-size:.95rem;display:flex;gap:.7rem}
-.offer li::before{content:"✓";color:var(--gold);font-weight:900}
+.offer li::before{content:"";width:14px;height:1px;background:var(--gold);flex:none;align-self:center}
 .note{text-align:center;color:var(--muted);margin-top:2.2rem;font-size:.92rem}
 
 /* créations */
@@ -290,6 +290,34 @@ footer nav a:hover{color:var(--gold)}
   footer{padding-bottom:110px}
 }
 .swipe{display:none;text-align:center;color:var(--muted);font-size:.82rem;margin-top:.6rem}
+
+/* sobriété : version épurée */
+body::before{display:none}
+.gold{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--gold)}
+h2 .gold,.hero h1 .gold{font-style:italic;font-weight:500}
+.ti,.ti.g{background:transparent!important;box-shadow:none!important;border:1px solid #D4AF6A66;border-radius:50%}
+.ti::after{display:none}.ti svg,.ti.g svg{stroke:var(--gold)!important;stroke-width:6}
+.trust span+span::before{content:"·";color:var(--gold);margin-right:1.6rem;margin-left:-1rem}
+.trust{gap:.6rem 1.6rem}
+.card{background:#121110}.card.big{background:#151413}
+.card::before{display:none}.card:hover{transform:none;box-shadow:none;border-color:#D4AF6A66}
+.card .go{border-bottom:1px solid #D4AF6A66;padding-bottom:2px}.card .go:hover{gap:.4rem;border-color:var(--gold)}
+.card h3,.offer h3{font-weight:600}
+.card li::before{width:5px;height:5px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.pil{padding:2.4rem 2rem 2.4rem 0}.pil+.pil{padding-left:2rem;border-left:1px solid var(--line)}
+.pil .n{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.4rem;color:var(--gold)}
+.pil h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.9rem;line-height:1.1;margin:.8rem 0 .7rem}
+.pil p{color:var(--muted);font-size:.98rem}
+.for-who{margin-top:3rem;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.who{margin-top:1rem}.who span{background:transparent;font-weight:500}
+.steps::before{top:22px;height:1px;opacity:.35}
+.sn{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--deep);display:grid;place-items:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:600;color:var(--gold);margin-bottom:1.6rem;position:relative}
+.btn-gold{box-shadow:none}.btn-gold:hover{box-shadow:0 10px 30px #D4AF6A30}
+.final{background:#121110;color:var(--ivory);border-top:1px solid var(--line)}
+.final p.serif{font-weight:600}.final .sub{color:var(--gold)}
+.final .btn{background:var(--gold-grad);color:var(--ink);box-shadow:none}
+@media (max-width:760px){.pillars{grid-template-columns:1fr}.pil,.pil+.pil{padding:1.8rem 0;border-left:0;border-top:1px solid var(--line)}.pillars{border-top:0}.trust{flex-direction:column;gap:.5rem}.trust span+span::before{display:none}}
 </style>
 </head>
 <body>
@@ -311,8 +339,6 @@ footer nav a:hover{color:var(--gold)}
 
 <main>
 <section class="hero" id="accueil">
-  <div class="rings"></div>
-  <div class="giant" aria-hidden="true">YOKK</div>
   <div class="wrap hero-grid">
     <div>
       <div class="kicker rv">Entrepreneurs · Commerçants · Sénégal</div>
@@ -322,26 +348,17 @@ footer nav a:hover{color:var(--gold)}
         <a class="btn btn-gold" href="#projet">Démarrer mon projet <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost wa" href="#"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg>WhatsApp</a>
       </div>
-      <div class="trust rv" style="--d:.32s"><span><i>✓</i>Premier échange gratuit</span><span><i>✓</i>Pensé pour le Sénégal</span><span><i>✓</i>Wave & Orange Money</span></div>
+      <div class="trust rv" style="--d:.32s"><span>Premier échange gratuit</span><span>Paiement Wave et Orange Money</span><span>Dakar et diaspora</span></div>
     </div>
     <div class="stage rv" id="stage" style="--d:.2s">
       <div class="phone3d" id="phone">
         <video id="vid" src="presentation.mp4" autoplay muted loop playsinline preload="metadata" poster="poster.jpg"></video>
-        <button class="sound" id="sound" type="button">🔊 Activer le son</button>
+        <button class="sound" id="sound" type="button">Activer le son</button>
       </div>
-      <div class="float" style="left:4%;top:10%;--r0:-10deg"><div class="ti"><svg viewBox="0 0 140 140"><path d="M20 30h16l14 66h60l12-46H44"/><circle cx="58" cy="114" r="7"/><circle cx="104" cy="114" r="7"/></svg></div></div>
-      <div class="float" style="right:4%;top:16%;--r0:12deg;animation-delay:-2s"><div class="ti g"><svg viewBox="0 0 140 140"><path d="M70 20l44 34-44 66-44-66z"/><path d="M26 54h88M52 20l18 34 18-34M70 54v66"/></svg></div></div>
-      <div class="float" style="left:0;bottom:22%;--r0:8deg;animation-delay:-4s"><div class="ti g"><svg viewBox="0 0 140 140"><rect x="18" y="36" width="80" height="68" rx="10"/><path d="M98 60l26-16v52l-26-16"/></svg></div></div>
-      <div class="float" style="right:2%;bottom:14%;--r0:-8deg;animation-delay:-1s"><div class="ti"><svg viewBox="0 0 140 140"><path d="M20 116h104"/><path d="M28 96l30-30 22 18 38-44"/><path d="M98 40h20v20"/></svg></div></div>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
-</section>
+  </section>
 
-<div class="mq-wrap" aria-hidden="true"><div class="marquee"><div class="tr">
-  <span>Site pour vendre</span><span>Branding</span><span>Vidéo de présentation</span><span>Vidéo pub</span><span>Stratégie de croissance</span><span>Yokk sa business</span>
-  <span>Site pour vendre</span><span>Branding</span><span>Vidéo de présentation</span><span>Vidéo pub</span><span>Stratégie de croissance</span><span>Yokk sa business</span>
-</div></div></div>
 
 <section class="services" id="services">
   <div class="wrap">
@@ -350,36 +367,36 @@ footer nav a:hover{color:var(--gold)}
       <p class="lead rv">Un seul interlocuteur pour votre image, vos contenus et votre croissance, pensé pour la réalité du marché sénégalais.</p>
     </div>
     <div class="bento">
-      <article class="card big tilt rv">
+      <article class="card big rv">
         <div class="top"><div class="ti g" style="--s:72px"><svg viewBox="0 0 140 140"><path d="M20 30h16l14 66h60l12-46H44"/><circle cx="58" cy="114" r="7"/><circle cx="104" cy="114" r="7"/></svg></div><span class="num">01</span></div>
         <h3>Site pour vendre</h3>
         <p>Une boutique en ligne professionnelle, rapide sur mobile, qui transforme vos visiteurs en clients.</p>
         <ul><li>Catalogue produits et prix</li><li>Commandes sur WhatsApp</li><li>Paiement Wave et Orange Money</li><li>Visible sur Google</li></ul>
-        <a class="go svc" data-svc="un site pour vendre" href="#projet">Je veux mon site →</a>
+        <a class="go svc" data-svc="un site pour vendre" href="#projet">Je veux mon site</a>
       </article>
-      <article class="card tilt rv" style="--d:.08s">
+      <article class="card rv" style="--d:.08s">
         <div class="top"><div class="ti" style="--s:72px"><svg viewBox="0 0 140 140"><path d="M70 20l44 34-44 66-44-66z"/><path d="M26 54h88M52 20l18 34 18-34M70 54v66"/></svg></div><span class="num">02</span></div>
         <h3>Branding</h3>
         <p>Nom, logo, couleurs et supports : une identité premium qui inspire confiance.</p>
-        <a class="go svc" data-svc="le branding" href="#projet">Créer ma marque →</a>
+        <a class="go svc" data-svc="le branding" href="#projet">Créer ma marque</a>
       </article>
-      <article class="card tilt rv">
+      <article class="card rv">
         <div class="top"><div class="ti" style="--s:72px"><svg viewBox="0 0 140 140"><rect x="18" y="36" width="80" height="68" rx="10"/><path d="M98 60l26-16v52l-26-16"/></svg></div><span class="num">03</span></div>
         <h3>Vidéo de présentation</h3>
         <p>Votre histoire et votre savoir-faire racontés en images et en motion design 3D.</p>
-        <a class="go svc" data-svc="une vidéo de présentation" href="#projet">Ma vidéo →</a>
+        <a class="go svc" data-svc="une vidéo de présentation" href="#projet">Ma vidéo</a>
       </article>
-      <article class="card tilt rv" style="--d:.08s">
+      <article class="card rv" style="--d:.08s">
         <div class="top"><div class="ti g" style="--s:72px"><svg viewBox="0 0 140 140"><path d="M22 58v24h18l40 26V32L40 58z"/><path d="M96 50c8 6 8 34 0 40M108 40c16 12 16 48 0 60"/></svg></div><span class="num">04</span></div>
         <h3>Vidéo publicitaire</h3>
         <p>Des pubs pour TikTok, Instagram, Facebook et les statuts WhatsApp, qui arrêtent le scroll.</p>
-        <a class="go svc" data-svc="une vidéo publicitaire" href="#projet">Ma pub →</a>
+        <a class="go svc" data-svc="une vidéo publicitaire" href="#projet">Ma pub</a>
       </article>
-      <article class="card tilt rv" style="--d:.16s">
+      <article class="card rv" style="--d:.16s">
         <div class="top"><div class="ti" style="--s:72px"><svg viewBox="0 0 140 140"><path d="M20 116h104"/><path d="M28 96l30-30 22 18 38-44"/><path d="M98 40h20v20"/></svg></div><span class="num">05</span></div>
         <h3>Stratégie de croissance</h3>
         <p>Quoi publier, où, quand, et comment transformer votre audience en ventes.</p>
-        <a class="go svc" data-svc="une stratégie de croissance" href="#projet">Mon plan →</a>
+        <a class="go svc" data-svc="une stratégie de croissance" href="#projet">Mon plan</a>
       </article>
     </div>
   </div>
@@ -388,31 +405,27 @@ footer nav a:hover{color:var(--gold)}
 <section class="compare">
   <div class="wrap">
     <div class="head">
-      <div><div class="kicker rv">Pourquoi YOKK</div><h2 class="rv">Vous avez le talent.<br><span class="gold">Vos clients doivent le voir.</span></h2></div>
+      <div><div class="kicker rv">Pourquoi YOKK</div><h2 class="rv">Votre savoir-faire mérite<br><span class="gold">d'être vu.</span></h2></div>
     </div>
-    <div class="vs">
-      <div class="col no rv">
-        <h3>Sans accompagnement</h3>
-        <ul><li><b>✕</b>Une image qui ne reflète pas la qualité de vos produits</li><li><b>✕</b>Des ventes surtout au bouche-à-oreille</li><li><b>✕</b>Des publications sans stratégie ni résultats</li><li><b>✕</b>Des commandes perdues dans les messages</li></ul>
-      </div>
-      <div class="col yes rv" style="--d:.1s">
-        <h3><img src="logo.svg" alt="" style="width:30px">Avec YOKK</h3>
-        <ul><li><b>✓</b>Une marque premium qui inspire confiance</li><li><b>✓</b>Un site qui vend pour vous, jour et nuit</li><li><b>✓</b>Des vidéos qui attirent de nouveaux clients</li><li><b>✓</b>Un plan clair pour faire grandir vos ventes</li></ul>
-      </div>
+    <div class="pillars">
+      <div class="pil rv"><span class="n">I</span><h3>Une image à la hauteur</h3><p>Une marque soignée qui donne confiance dès le premier regard, en boutique comme sur les réseaux.</p></div>
+      <div class="pil rv" style="--d:.08s"><span class="n">II</span><h3>Des ventes, même la nuit</h3><p>Un site rapide sur mobile, une commande en deux clics sur WhatsApp, le paiement par Wave ou Orange Money.</p></div>
+      <div class="pil rv" style="--d:.16s"><span class="n">III</span><h3>Des contenus qui attirent</h3><p>Des vidéos et un plan de publication pensés pour faire venir de nouveaux clients, pas seulement des likes.</p></div>
     </div>
+    <p class="for-who rv">Nous accompagnons</p>
     <div class="who rv"><span>Boutiques & commerçants</span><span>Restaurants & traiteurs</span><span>Mode & cosmétiques</span><span>Artisans</span><span>Prestataires de services</span><span>Startups</span><span>Vente en ligne</span><span>Diaspora qui investit au pays</span></div>
   </div>
 </section>
 
 <section class="method" id="methode">
   <div class="wrap">
-    <div class="head"><div><div class="kicker rv">Notre méthode</div><h2 class="rv">4 étapes, <span class="gold">zéro flou.</span></h2></div>
+    <div class="head"><div><div class="kicker rv">Notre méthode</div><h2 class="rv">Une méthode <span class="gold">en quatre étapes.</span></h2></div>
       <p class="lead rv">Vous savez à chaque instant où en est votre projet.</p></div>
     <div class="steps">
-      <div class="step rv"><div class="ti g"><span style="color:var(--ink)">1</span></div><h3>Diagnostic gratuit</h3><p>On échange sur votre activité, vos clients et vos objectifs.</p></div>
-      <div class="step rv" style="--d:.08s"><div class="ti"><span>2</span></div><h3>Stratégie</h3><p>Un plan clair : les actions prioritaires, le budget et les délais.</p></div>
-      <div class="step rv" style="--d:.16s"><div class="ti"><span>3</span></div><h3>Création</h3><p>Identité, site et vidéos, avec vos retours à chaque étape.</p></div>
-      <div class="step rv" style="--d:.24s"><div class="ti g"><span style="color:var(--ink)">4</span></div><h3>Croissance</h3><p>On lance, on mesure les résultats et on ajuste.</p></div>
+      <div class="step rv"><div class="sn">01</div><h3>Diagnostic gratuit</h3><p>On échange sur votre activité, vos clients et vos objectifs.</p></div>
+      <div class="step rv" style="--d:.08s"><div class="sn">02</div><h3>Stratégie</h3><p>Un plan clair : les actions prioritaires, le budget et les délais.</p></div>
+      <div class="step rv" style="--d:.16s"><div class="sn">03</div><h3>Création</h3><p>Identité, site et vidéos, avec vos retours à chaque étape.</p></div>
+      <div class="step rv" style="--d:.24s"><div class="sn">04</div><h3>Croissance</h3><p>On lance, on mesure les résultats et on ajuste.</p></div>
     </div>
   </div>
 </section>
@@ -439,7 +452,7 @@ footer nav a:hover{color:var(--gold)}
         <a class="btn btn-ghost svc" data-svc="l'offre Croissance" href="#projet">Choisir Croissance</a>
       </div>
     </div>
-    <p class="swipe">← Glissez pour voir les offres →</p>
+    <p class="swipe">Faites glisser pour voir les offres</p>
     <p class="note rv">Besoin d'un seul service (un logo, une vidéo, un site) ? C'est possible aussi.</p>
   </div>
 </section>
@@ -449,7 +462,7 @@ footer nav a:hover{color:var(--gold)}
     <div class="head"><div><div class="kicker rv">Nos créations</div><h2 class="rv">La qualité <span class="gold">YOKK.</span></h2></div>
       <p class="lead rv">Notre propre identité, créée en interne : le niveau que nous mettons dans chaque projet.</p></div>
     <div class="gal">
-      <figure class="v rv"><video src="presentation.mp4" muted loop playsinline preload="none" poster="poster.jpg" class="lazyv"></video><figcaption>Vidéo motion design 3D</figcaption></figure>
+      <figure class="v rv"><video src="presentation.mp4" muted loop playsinline preload="none" poster="poster.jpg" class="lazyv"></video><figcaption>Vidéo de présentation</figcaption></figure>
       <figure class="rv" style="--d:.08s"><img src="logo-planche.jpg" alt="Logo YOKK, le baobab, sur fond noir et sur fond clair" loading="lazy"><figcaption>Branding & logo</figcaption></figure>
       <figure class="rv" style="--d:.16s"><img src="affiche.jpg" alt="Affiche YOKK : votre business mérite de grandir" loading="lazy" style="object-position:top"><figcaption>Affiche réseaux sociaux</figcaption></figure>
     </div>
@@ -498,7 +511,7 @@ footer nav a:hover{color:var(--gold)}
 
 <section class="faq" id="faq">
   <div class="wrap faq-grid">
-    <div><div class="kicker rv">Questions fréquentes</div><h2 class="rv">Vous vous demandez <span class="gold">peut-être…</span></h2>
+    <div><div class="kicker rv">Questions fréquentes</div><h2 class="rv">Vos questions, <span class="gold">nos réponses.</span></h2>
       <p class="lead rv">Une autre question ? Écrivez-nous, on répond vite.</p></div>
     <div>
       <details class="rv"><summary>Combien coûte un projet ?<i>+</i></summary><p>Cela dépend de vos besoins. Après un premier échange gratuit, nous vous envoyons un devis clair, sans surprise, adapté à votre budget.</p></details>
@@ -511,7 +524,6 @@ footer nav a:hover{color:var(--gold)}
 </section>
 
 <section class="final">
-  <div class="giant" aria-hidden="true">YOKK</div>
   <div class="wrap">
     <p class="serif rv">Yokk sa business.</p>
     <p class="sub rv">FAITES GRANDIR VOTRE BUSINESS</p>
