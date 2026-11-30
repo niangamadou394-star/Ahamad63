@@ -35,7 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 .gold{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kicker{display:inline-flex;align-items:center;gap:.7rem;font-weight:700;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.kicker::before{content:"";width:28px;height:1.5px;background:var(--gold)}
+.kicker::before{display:none}
 h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.04;margin:.9rem 0 1rem;letter-spacing:-.01em}
 .lead{color:var(--muted);font-size:1.07rem;max-width:600px}
 section{padding:120px 0;position:relative}
@@ -176,7 +176,7 @@ header.hide{transform:translateY(-100%)}
 .offer .for{color:var(--gold);font-size:.85rem;font-weight:700;margin:.3rem 0 1.5rem}
 .offer ul{list-style:none;flex:1;margin-bottom:2rem}
 .offer li{padding:.6rem 0;border-bottom:1px solid #ffffff12;font-size:.95rem;display:flex;gap:.7rem}
-.offer li::before{content:"";width:14px;height:1px;background:var(--gold);flex:none;align-self:center}
+.offer li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;align-self:center}
 .note{text-align:center;color:var(--muted);margin-top:2.2rem;font-size:.92rem}
 
 /* créations */
@@ -587,7 +587,7 @@ document.querySelectorAll("section[id]").forEach(s => secObs.observe(s));
 
 /* son de la vidéo */
 const vid = document.getElementById("vid"), sound = document.getElementById("sound");
-sound.onclick = () => { vid.muted = !vid.muted; if (!vid.muted) { vid.currentTime = 0; vid.play(); } sound.textContent = vid.muted ? "🔊 Activer le son" : "🔇 Couper le son"; };
+sound.onclick = () => { vid.muted = !vid.muted; if (!vid.muted) { vid.currentTime = 0; vid.play(); } sound.textContent = vid.muted ? "Activer le son" : "Couper le son"; };
 
 /* vidéo de la galerie : lecture seulement quand elle est visible */
 const lazy = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .3 });
