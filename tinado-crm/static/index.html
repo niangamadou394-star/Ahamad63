@@ -41,6 +41,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 12px}
 .note{font-size:12.5px;color:var(--muted);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:16px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .row>*{min-width:0}
+a.btn{text-decoration:none;color:inherit}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .kpi small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
@@ -206,6 +207,7 @@ input,select,textarea{width:100%;background:var(--surface);border:1px solid var(
     <a href="#calendrier" data-v="calendrier">Calendrier</a>
     <a href="#reservations" data-v="reservations">Réservations</a>
     <a href="#entreprises" data-v="entreprises">Entreprises</a>
+    <a href="#prospection" data-v="prospection">Prospection</a>
     <a href="#proprietaires" data-v="proprietaires">Propriétaires</a>
     <a href="#reseau" data-v="reseau">Partenaires</a>
     <a href="#senteurs" data-v="senteurs">Boutique</a>
@@ -340,6 +342,34 @@ function vPipe(type) {
   return `<h1>${title}</h1><p class="sub">${sub}</p><div class="row">${types.map(ty => `<button class="btn sm" type="button" data-new="contact" data-type="${ty}">+ ${ty}</button>`).join("")}</div>
   <div class="board">${STAGES.map(s => { const l = cs.filter(c => c.etape === s); return `<section class="col"><h3>${s}<span>${l.length}</span></h3>${l.map(c => { const lt = c.dateAction && c.dateAction < t ? "late" : c.dateAction === t ? "today" : ""; return `<div class="card" data-open="contact:${esc(c.id)}">${types.length > 1 ? `<span class="pill p-gold" style="margin-bottom:4px">${esc(c.type)}</span>` : ""}<b>${esc(c.nom)}</b><small>${esc(c.contact || "")}</small>${c.prochaineAction ? `<div class="due ${lt}" style="margin-top:6px">${esc(c.prochaineAction)}${c.dateAction ? " · " + fmtD(c.dateAction) : ""}</div>` : ""}</div>`; }).join("") || `<p class="empty" style="padding:10px">—</p>`}</section>`; }).join("")}</div>`;
 }
+const CC_TINADO = "maisontinado@gmail.com";
+const mailto = c => `mailto:${encodeURIComponent(c.email)}?cc=${CC_TINADO}&subject=${encodeURIComponent("Maison Tinado : hébergement meublé au Point E")}`;
+let fP = "";
+function vProspect() {
+  const t = today(), all = C.filter(c => c.prospect || c.email), list = fP ? all.filter(c => c.etape === fP) : all;
+  const n = s => all.filter(c => c.etape === s).length, late = all.filter(c => c.dateAction && c.dateAction <= t && !["Signé", "Perdu"].includes(c.etape)).length;
+  return `<h1>Prospection</h1><p class="sub">Les entreprises, organisations et associations démarchées par e-mail. Maison Tinado est en copie de chaque mail. Une relance est prévue 7 jours après l'envoi.</p>
+  <div class="kpis">${[["Prospects", all.length], ["Mail envoyé", n("Contacté")], ["Rendez-vous", n("Rendez-vous")], ["Signés", n("Signé")], ["À relancer", late]].map(([k, v]) => `<div class="kpi"><small>${k}</small><b>${v}</b></div>`).join("")}</div>
+  <div class="row"><button class="btn sm pri" type="button" data-new="contact" data-type="Entreprise">+ Prospect</button><label class="btn sm" style="cursor:pointer">Importer une liste (CSV)<input type="file" id="imp" accept=".csv,text/csv" hidden></label>
+  <select id="fP" style="width:auto" aria-label="Étape"><option value="">Toutes les étapes</option>${STAGES.map(s => `<option ${fP === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+  ${list.length ? `<div class="tblw"><table><thead><tr><th>Organisation</th><th>Type</th><th>E-mail</th><th>Étape</th><th>Prochaine action</th><th></th></tr></thead><tbody>
+  ${list.sort((a, b) => (a.dateAction || "9").localeCompare(b.dateAction || "9")).map(c => { const lt = c.dateAction && c.dateAction < t ? "late" : c.dateAction === t ? "today" : ""; return `<tr class="r" data-open="contact:${esc(c.id)}"><td><b>${esc(c.nom)}</b>${c.telephone ? `<br><small style="color:var(--muted)">${esc(c.telephone)}</small>` : ""}</td><td>${esc(c.type)}</td><td>${esc(c.email || "")}</td><td><span class="pill ${c.etape === "Signé" ? "p-ok" : c.etape === "Perdu" ? "p-bad" : c.etape === "À contacter" ? "p-gold" : "p-info"}">${esc(c.etape)}</span></td><td>${c.prochaineAction ? `<span class="due ${lt}">${esc(c.prochaineAction)}${c.dateAction ? " · " + fmtD(c.dateAction) : ""}</span>` : ""}</td><td>${c.email ? `<a class="btn sm" href="${mailto(c)}" onclick="event.stopPropagation()">Écrire</a>` : ""}</td></tr>`; }).join("")}
+  </tbody></table></div>` : `<p class="empty">Aucun prospect. Importez la liste de prospection (fichier CSV) ou ajoutez-en un.</p>`}`;
+}
+async function importCSV(file) {
+  const txt = (await file.text()).replace(/^\uFEFF/, ""), lines = txt.split(/\r?\n/).filter(l => l.trim());
+  const sep = lines[0].includes(";") ? ";" : ",", cols = lines[0].split(sep).map(s => s.trim().toLowerCase());
+  const cell = s => s.replace(/^"|"$/g, "").replace(/""/g, '"').trim();
+  const split = l => { const o = []; let cur = "", q = false; for (const ch of l) { if (ch === '"') q = !q; if (ch === sep && !q) { o.push(cur); cur = ""; } else cur += ch; } o.push(cur); return o.map(cell); };
+  let ok = 0, skip = 0;
+  for (const l of lines.slice(1)) {
+    const v = split(l), g = k => v[cols.indexOf(k)] || "";
+    const d = { nom: g("nom"), type: CTYPES.includes(g("type")) ? g("type") : "Entreprise", etape: STAGES.includes(g("etape")) ? g("etape") : "À contacter", contact: g("contact"), telephone: g("telephone"), email: g("email"), prochaineAction: g("prochaineaction"), dateAction: g("dateaction"), notes: g("notes"), prospect: true };
+    if (!d.nom || C.some(c => c.nom.toLowerCase() === d.nom.toLowerCase())) { skip++; continue; }
+    if (await guard(() => db.collection("contacts").doc().set({ ...d, creePar: me, creeLe: Date.now(), majLe: Date.now() }))) ok++;
+  }
+  log(`a importé ${ok} prospect(s)`); toast(`${ok} prospect(s) importé(s)${skip ? `, ${skip} déjà présent(s)` : ""}`);
+}
 function vSent() {
   const s = stats(ym), [y, mo] = ym.split("-").map(Number), s0 = new Date(y, mo - 1, 1), e0 = new Date(y, mo, 1);
   const cm = O.filter(o => o.date && D(o.date) >= s0 && D(o.date) < e0);
@@ -395,12 +425,13 @@ function formContact(id, type) {
    <label class="full">Nom (société ou propriétaire)<input id="fo" required value="${esc(c.nom)}"></label>
    <label>Personne à contacter<input id="fk" value="${esc(c.contact)}"></label>
    <label>Téléphone<input id="ft" type="tel" value="${esc(c.telephone)}"></label>
+   <label class="full">E-mail<input id="fem" type="email" value="${esc(c.email)}" placeholder="adresse générale de l'organisation"></label>
    <label>Prochaine action<input id="fx" value="${esc(c.prochaineAction)}" placeholder="Ex. Envoyer l'offre"></label>
    <label>Date<input id="fz" type="date" value="${esc(c.dateAction)}"></label>
    <label class="full">Notes<textarea id="fn" rows="4" placeholder="Besoins, nombre de collaborateurs, adresse de l'appartement…">${esc(c.notes)}</textarea></label>
-  </div><p class="err" id="er" hidden></p><div class="acts"><button class="btn pri" type="submit">${id ? "Enregistrer" : "Ajouter"}</button>${id ? `<button class="btn danger" type="button" id="del">Supprimer</button>` : ""}</div></fieldset></form>`);
+  </div><p class="err" id="er" hidden></p><div class="acts"><button class="btn pri" type="submit">${id ? "Enregistrer" : "Ajouter"}</button>${c.email ? `<a class="btn" href="${mailto(c)}">Écrire (copie Maison Tinado)</a>` : ""}${id ? `<button class="btn danger" type="button" id="del">Supprimer</button>` : ""}</div></fieldset></form>`);
   $("fm").onsubmit = async e => { e.preventDefault();
-    const d = { type: $("fy").value, etape: $("fg").value, nom: $("fo").value.trim(), contact: $("fk").value.trim(), telephone: $("ft").value.trim(), prochaineAction: $("fx").value.trim(), dateAction: $("fz").value, notes: $("fn").value };
+    const d = { type: $("fy").value, etape: $("fg").value, nom: $("fo").value.trim(), contact: $("fk").value.trim(), telephone: $("ft").value.trim(), email: $("fem").value.trim(), prospect: c.prospect || !!$("fem").value.trim(), prochaineAction: $("fx").value.trim(), dateAction: $("fz").value, notes: $("fn").value };
     if (!d.nom) { $("er").hidden = false; $("er").textContent = "Indiquez un nom."; return; }
     if (await save("contacts", id, d, `${d.type.toLowerCase()} « ${d.nom} »${id && c.etape !== d.etape ? " (" + d.etape + ")" : ""}`)) closeDrawer(); };
   $("del")?.addEventListener("click", async e => { const b = e.currentTarget; if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = "Confirmer la suppression"; return; } if (await remove("contacts", id, `« ${c.nom} »`)) closeDrawer(); });
@@ -628,7 +659,7 @@ function loop3() {
 function show3d() { if (!window.THREE) { $("r3c").innerHTML = `<p class="empty">La vue 3D n'a pas pu se charger. Les autres onglets fonctionnent.</p>`; return; } if (!init3d()) return; resize3d(); sync3d(); if (!X3.raf) loop3(); }
 
 /* ---------- rendu et navigation ---------- */
-const VIEWS = { residence: () => "", bord: vBord, calendrier: vCal, reservations: vResa, entreprises: () => vPipe("Entreprise"), proprietaires: () => vPipe("Propriétaire"), reseau: () => vPipe("Réseau"), senteurs: vSent, journal: vJournal };
+const VIEWS = { residence: () => "", bord: vBord, calendrier: vCal, reservations: vResa, entreprises: () => vPipe("Entreprise"), prospection: vProspect, proprietaires: () => vPipe("Propriétaire"), reseau: () => vPipe("Réseau"), senteurs: vSent, journal: vJournal };
 function render() {
   document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === view));
   if (!db) { $("main").innerHTML = `<p class="note">Connexion au serveur impossible. Vérifiez votre connexion internet puis rechargez la page.</p>`; return; }
@@ -640,6 +671,8 @@ function render() {
   $("main").innerHTML = (canWrite ? "" : `<p class="note">Lecture seule : demandez l'accès Contributeur pour modifier.</p>`) + VIEWS[view]();
   $("ym")?.addEventListener("change", e => { ym = e.target.value; render(); });
   $("fR")?.addEventListener("change", e => { fR = e.target.value; render(); });
+  $("fP")?.addEventListener("change", e => { fP = e.target.value; render(); });
+  $("imp")?.addEventListener("change", e => { if (e.target.files[0] && canWrite && db) importCSV(e.target.files[0]); else if (!db) toast("Connectez d'abord le CRM"); });
 }
 document.addEventListener("click", e => {
   if (e.target.closest("[data-close]")) return closeDrawer();
