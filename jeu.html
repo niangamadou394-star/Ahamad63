@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cap ou pas cap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joueur, chaleureux, un peu taquin — un jeu de plateau pour entrepreneurs
+   IDEA: une partie de jeu de société : un tapis rouge, des cartes "Décision" piochées chaque mois
+   PICTURE: la carte du mois, grande, avec son pictogramme dessiné, et les 4 jauges du projet au-dessus
+   COLOUR and TYPE: tapis tomate #e5402a, cartes blanches, encre #1d1a33, accent jaune #ffcc33 ; Fredoka + Nunito
+   LAYOUT: bandeau tomate (titre + jauges), carte au centre, journal à côté ; empilé sous 760px */
+:root{color-scheme:light dark;--bg:light-dark(#e5402a,#5c160d);--bg2:light-dark(#c9321f,#43100a);--card:light-dark(#ffffff,#1f1b2e);--ink:light-dark(#1d1a33,#f4f1ff);--soft:light-dark(#5d5873,#b9b3d1);--line:light-dark(#ece8f4,#36304a);--acc:#ffcc33;--good:light-dark(#178a4c,#5fd497);--bad:light-dark(#c9321f,#ff8a78);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.10),transparent 40%),radial-gradient(circle at 90% 90%,rgba(0,0,0,.18),transparent 50%)}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px)}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;color:var(--on)}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:4px 0 0;opacity:.9}
+.month{font-family:Fredoka;font-size:20px;background:var(--acc);color:#1d1a33;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.g{background:rgba(0,0,0,.18);border-radius:16px;padding:12px 14px;color:var(--on);position:relative}
+.g b{display:block;font-family:Fredoka;font-size:clamp(22px,3vw,30px);white-space:nowrap}
+.g span{font-size:14px;opacity:.9}
+.bar{height:8px;background:rgba(255,255,255,.22);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .5s}
+.bar i.low{background:#fff}
+.pop{position:absolute;right:12px;top:10px;font-family:Fredoka;font-size:18px;animation:up 1.4s forwards}
+@keyframes up{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-18px)}}
+.board{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,34px);box-shadow:0 14px 0 var(--bg2),0 24px 50px rgba(0,0,0,.25);animation:deal .45s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes deal{from{opacity:0;transform:translateY(30px) rotate(-3deg)}to{opacity:1;transform:none}}
+.head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.ico{flex:none;width:72px;height:72px}
+.cat{font-weight:700;color:var(--soft);font-size:14px}
+.card h2{font-size:clamp(24px,3.2vw,34px)}
+.card p.txt{font-size:17px;margin:10px 0 20px;max-width:62ch}
+.choices{display:grid;gap:12px}
+.ch{text-align:left;background:light-dark(#f6f3fb,#2a2540);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:14px 18px;min-height:56px;font-weight:700;transition:transform .15s,border-color .15s}
+.ch:hover{transform:translateY(-2px);border-color:var(--acc)}
+.ch small{display:block;font-weight:400;color:var(--soft);margin-top:2px}
+.res h3{font-size:24px;margin:4px 0 8px}
+.fx{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fx span{padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;background:light-dark(#f2eff8,#2a2540);white-space:nowrap}
+.fx .p{color:var(--good)}.fx .n{color:var(--bad)}
+.tip{border-radius:16px;background:light-dark(#fff6d6,#3a3218);padding:14px 16px;margin:14px 0 18px;display:flex;gap:12px}
+.tip svg{flex:none;width:34px;height:34px}
+.tip b{font-family:Fredoka;font-weight:600}
+.go{background:var(--ink);color:var(--card);border:0;border-radius:999px;padding:14px 26px;min-height:48px;font-family:Fredoka;font-size:18px}
+.go.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.side{background:rgba(0,0,0,.18);color:var(--on);border-radius:22px;padding:20px}
+.side h3{font-size:20px;margin-bottom:10px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:430px;overflow:auto;font-size:15px}
+.log li{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 12px}
+.log em{font-style:normal;opacity:.75;font-size:13px;display:block}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.pj{background:light-dark(#f6f3fb,#2a2540);border:3px solid transparent;border-radius:18px;padding:14px;text-align:left;color:var(--ink);min-height:44px}
+.pj[aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff6d6,#3a3218)}
+.pj b{font-family:Fredoka;font-size:19px;display:block}
+.pj small{color:var(--soft)}
+label{font-weight:700;display:block;margin-top:6px}
+input{font:inherit;font-size:16px;width:100%;max-width:420px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin:6px 0 18px}
+.rules{color:var(--soft);font-size:15px;margin:0 0 14px;padding-left:18px}
+.big{font-family:Fredoka;font-size:clamp(44px,8vw,72px);line-height:1}
+.prof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.prof div{background:light-dark(#f6f3fb,#2a2540);border-radius:12px;padding:10px;text-align:center;font-size:14px}
+.prof b{display:block;font-family:Fredoka;font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.note{font-size:13px;opacity:.8;color:var(--on);margin-top:22px}
+@media(max-width:760px){.board{grid-template-columns:1fr}.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}.projs,.prof{grid-template-columns:repeat(2,minmax(0,1fr))}.ico{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.card,.pop{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div><h1>Cap ou pas cap&nbsp;?</h1><p id="sub">Le jeu de l'entrepreneur : 12 mois, une décision par mois.</p></div>
+  <div class="month" id="month">Avant le lancement</div>
+ </header>
+ <section class="gauges" id="gauges" aria-live="polite"></section>
+ <main class="board">
+  <article class="card" id="card"></article>
+  <aside class="side"><h3>Journal de bord</h3><ul class="log" id="log"><li>Votre aventure commence ici. Chaque décision laisse une trace.</li></ul></aside>
+ </main>
+ <p class="note">Jeu pédagogique : les situations et les chiffres sont simplifiés pour faire réfléchir, pas pour prédire.</p>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-money" viewBox="0 0 72 72"><circle cx="36" cy="38" r="28" fill="#ffcc33"/><circle cx="36" cy="38" r="21" fill="#ffdd6e"/><path d="M36 22v32M43 28c-2-3-12-4-13 1s13 4 13 10-11 6-14 2" stroke="#1d1a33" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="68" rx="22" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-team" viewBox="0 0 72 72"><circle cx="24" cy="26" r="10" fill="#4fb3e8"/><circle cx="48" cy="26" r="10" fill="#e5402a"/><path d="M8 58c0-12 8-18 16-18s16 6 16 18z" fill="#4fb3e8"/><path d="M32 58c0-12 8-18 16-18s16 6 16 18z" fill="#e5402a"/><ellipse cx="36" cy="62" rx="28" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-client" viewBox="0 0 72 72"><path d="M10 26h52l-6 30H16z" fill="#ffcc33"/><path d="M24 26c0-10 5-16 12-16s12 6 12 16" stroke="#1d1a33" stroke-width="4" fill="none"/><path d="M16 56h40l2-8H14z" fill="#e8b21f"/><circle cx="36" cy="40" r="6" fill="#e5402a"/><ellipse cx="36" cy="62" rx="24" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-product" viewBox="0 0 72 72"><path d="M36 8c10 0 18 8 18 18 0 8-6 12-8 18H26c-2-6-8-10-8-18 0-10 8-18 18-18z" fill="#ffcc33"/><path d="M26 26c0-6 4-10 10-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="27" y="46" width="18" height="6" rx="2" fill="#5d5873"/><rect x="29" y="54" width="14" height="5" rx="2" fill="#5d5873"/><ellipse cx="36" cy="66" rx="16" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-life" viewBox="0 0 72 72"><path d="M36 60S10 44 10 26c0-8 6-14 13-14 6 0 10 4 13 8 3-4 7-8 13-8 7 0 13 6 13 14 0 18-26 34-26 34z" fill="#e5402a"/><path d="M20 24c0-4 3-6 6-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="66" rx="20" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-event" viewBox="0 0 72 72"><path d="M36 6l8 20 22 2-17 14 6 22-19-12-19 12 6-22L6 28l22-2z" fill="#ffcc33"/><path d="M36 18l4 10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="36" cy="68" rx="20" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-start" viewBox="0 0 72 72"><path d="M36 6c10 8 14 20 12 34l-6 10H30l-6-10C22 26 26 14 36 6z" fill="#f4f1ff" stroke="#1d1a33" stroke-width="3"/><circle cx="36" cy="26" r="6" fill="#4fb3e8"/><path d="M24 40l-10 10 12 2zM48 40l10 10-12 2z" fill="#e5402a"/><path d="M31 52c0 8 5 14 5 14s5-6 5-14z" fill="#ffcc33"/></symbol>
+  <symbol id="i-owl" viewBox="0 0 34 34"><circle cx="17" cy="18" r="15" fill="#ffcc33"/><circle cx="11" cy="15" r="5" fill="#fff"/><circle cx="23" cy="15" r="5" fill="#fff"/><circle cx="11" cy="15" r="2.4" fill="#1d1a33"/><circle cx="23" cy="15" r="2.4" fill="#1d1a33"/><path d="M15 21l2 3 2-3z" fill="#e5402a"/></symbol>
+ </defs>
+</svg>
+
+<script>
+{
+const PROJ=[
+ {id:'food',n:'Food truck',d:'Cuisine de rue, clients dès le 1er jour, gros frais.',s:{t:14,e:75,c:10,r:50},fixed:2.6,arpu:.22},
+ {id:'app',n:'Application mobile',d:'Gros potentiel, peu de clients au départ.',s:{t:22,e:70,c:2,r:45},fixed:3.0,arpu:.33},
+ {id:'shop',n:'Boutique artisanale en ligne',d:'Petits frais, croissance par la réputation.',s:{t:9,e:80,c:6,r:55},fixed:1.4,arpu:.18},
+ {id:'agency',n:'Agence de conseil',d:'Peu de clients mais qui paient bien.',s:{t:10,e:70,c:3,r:50},fixed:1.6,arpu:.58}
+];
+const CAT={money:['i-money','Argent'],team:['i-team','Équipe'],client:['i-client','Clients'],product:['i-product','Produit'],life:['i-life','Vie perso'],event:['i-event','Imprévu'],start:['i-start','Lancement']};
+const LAB={t:'Trésorerie',e:'Énergie',c:'Clients',r:'Réputation'};
+// fx: t en k€, e/r en points, c en clients. tag: a audace, p prudence, h humain, v vision
+const CARDS=[
+ {id:'remise',cat:'client',t:'Le premier gros client',x:'Une entreprise locale veut travailler avec vous… à condition d\'obtenir 40 % de remise.',o:[
+  {l:'J\'accepte, c\'est une vitrine',s:'Du volume, mais une marge écrasée',fx:{c:4,t:-1,r:2},tag:'a',res:'Le client est ravi… et il en parle à d\'autres qui veulent la même remise.',tip:'Une remise est plus facile à donner qu\'à reprendre. Préférez un geste limité dans le temps ou une contrepartie (témoignage, engagement de durée).'},
+  {l:'Je tiens mon prix, j\'offre un bonus',s:'Valoriser plutôt que brader',fx:{c:2,r:5,e:-3},tag:'p',res:'Il hésite, puis signe. Votre prix devient une référence.',tip:'Défendre son prix, c\'est défendre sa valeur. Ajouter un service coûte souvent moins cher qu\'une remise.'}]},
+ {id:'associe',cat:'team',t:'Un ami veut s\'associer',x:'Votre meilleur ami propose d\'investir 5 000 € et de vous rejoindre à mi-temps.',o:[
+  {l:'Génial, on y va ensemble',s:'+5 k€ et du moral, sans pacte écrit',fx:{t:5,e:10},tag:'h',later:{in:4,id:'conflit'},res:'L\'ambiance est excellente. Pour l\'instant.',tip:'Associé ou pas, écrivez tout : rôles, temps de travail, sortie. Un pacte d\'associés protège surtout l\'amitié.'},
+  {l:'Oui, mais avec un pacte d\'associés',s:'Plus lent, plus solide',fx:{t:5,e:4,r:2},tag:'p',res:'Deux soirées de discussion un peu gênantes… puis un cadre clair.',tip:'Les sujets qui fâchent se règlent mieux avant qu\'il y ait de l\'argent en jeu.'},
+  {l:'Non merci, je reste seul',s:'Indépendance totale',fx:{e:-6},tag:'v',res:'Vous gardez 100 % du projet, et 100 % de la charge.',tip:'La solitude est le premier risque de l\'entrepreneur. Cherchez au moins un cercle de pairs ou un mentor.'}]},
+ {id:'salon',cat:'client',t:'Le salon professionnel',x:'Un stand au grand salon régional coûte 2 000 €. Trois jours debout, des centaines de contacts.',o:[
+  {l:'Je réserve le stand',s:'−2 k€, beaucoup d\'énergie',fx:{t:-2,e:-10,c:7,r:5},tag:'a',res:'Vous rentrez épuisé avec une pile de cartes de visite. Plusieurs signent.',tip:'Un salon se prépare avant (rendez-vous pris) et se rentabilise après (relance sous 48 h).'},
+  {l:'J\'y vais en visiteur',s:'Gratuit, plus ciblé',fx:{e:-4,c:3},tag:'p',res:'Pas de stand, mais 6 vraies conversations avec les bons exposants.',tip:'Visiter un salon avec une liste de 10 personnes à rencontrer peut valoir un stand.'},
+  {l:'Je reste concentré sur l\'atelier',s:'Pas de dépense',fx:{e:4},tag:'v',res:'Vous avancez sur le produit. Votre concurrent, lui, était au salon.',tip:'Le produit ne se vend pas tout seul : gardez toujours du temps pour la prospection.'}]},
+ {id:'fatigue',cat:'life',t:'Le réveil difficile',x:'Trois semaines sans week-end. Ce matin, vous n\'arrivez plus à vous concentrer.',o:[
+  {l:'Je prends une vraie semaine off',s:'Recharger les batteries',fx:{e:25,t:-.5,c:-1},tag:'h',res:'Vous revenez avec des idées claires et le sourire.',tip:'Votre énergie est un actif de l\'entreprise. Planifiez le repos comme un rendez-vous client.'},
+  {l:'Je serre les dents',s:'Les clients n\'attendent pas',fx:{e:-14,t:1},tag:'a',res:'Vous tenez. Mais vous faites deux erreurs sur une commande.',tip:'L\'épuisement ne prévient pas. Fixez-vous une limite d\'heures hebdomadaire et tenez-la.'}]},
+ {id:'pret',cat:'money',t:'Le banquier vous rappelle',x:'Votre banque vous propose un prêt de 15 000 € sur 4 ans. Remboursement : 400 € par mois.',o:[
+  {l:'Je signe',s:'+15 k€ maintenant, charges en hausse',fx:{t:15,e:5},fixed:.4,tag:'a',res:'La trésorerie respire. Les mensualités commencent le mois prochain.',tip:'Emprunter pour investir (matériel, stock qui tourne) est sain. Emprunter pour boucher des trous ne fait que les déplacer.'},
+  {l:'Je demande un prêt d\'honneur',s:'Sans intérêt, plus petit',fx:{t:6,e:-4,r:3},fixed:.1,tag:'p',res:'Un comité vous écoute, vous challenge… et dit oui. Bonus : un réseau.',tip:'Les réseaux d\'accompagnement (prêts d\'honneur, incubateurs) apportent autant de conseils que d\'argent.'},
+  {l:'Non, je finance par mes ventes',s:'Aucune dette',fx:{},tag:'v',res:'Croissance plus lente, mais vous ne devez rien à personne.',tip:'L\'autofinancement est sûr, mais vérifiez qu\'il ne vous empêche pas de saisir une opportunité.'}]},
+ {id:'concu',cat:'client',t:'Le concurrent casse les prix',x:'Un nouveau concurrent arrive en ville avec des prix 30 % moins chers que les vôtres.',o:[
+  {l:'Je baisse aussi mes prix',s:'Garder les clients à tout prix',fx:{c:1,t:-2,r:-4},tag:'p',res:'Vous gardez vos clients, mais vous travaillez plus pour gagner moins.',tip:'Une guerre des prix se gagne avec des coûts plus bas, rarement avec du courage.'},
+  {l:'Je mise sur la différence',s:'Qualité, service, histoire',fx:{r:8,e:-6,c:-1},tag:'v',later:{in:2,id:'fideles'},res:'Quelques clients partent. Ceux qui restent vous adorent.',tip:'Demandez-vous : pourquoi mes clients m\'ont-ils choisi ? Puis renforcez exactement ça.'}]},
+ {id:'influ',cat:'client',t:'L\'influenceuse',x:'Une influenceuse (40 000 abonnés) propose une publication sur votre projet pour 1 500 €.',o:[
+  {l:'Je tente le coup',s:'Pari risqué',fx:{t:-1.5,e:-2},tag:'a',risk:{p:.5,win:{c:9,r:6},lose:{r:-2},w:'Jackpot ! Sa communauté accroche, les commandes affluent.',f:'Beaucoup de likes, presque aucune vente. Son audience ne vous ressemblait pas.'},tip:'Avant de payer, demandez des chiffres réels (ventes générées, statistiques) et testez petit.'},
+  {l:'Je propose un échange produit',s:'Pas d\'argent, moins d\'engagement',fx:{t:-.2,c:2,r:2},tag:'p',res:'Elle accepte une story. Résultat modeste mais rentable.',tip:'Les micro-influenceurs proches de votre cible convertissent souvent mieux que les gros comptes.'},
+  {l:'Non, je soigne mes clients actuels',s:'Le bouche-à-oreille d\'abord',fx:{r:3,e:-2},tag:'h',res:'Vous envoyez un petit mot à chaque client. Deux vous recommandent.',tip:'Un client satisfait qui recommande coûte zéro et convertit mieux que n\'importe quelle pub.'}]},
+ {id:'renfort',cat:'team',t:'Besoin de renfort',x:'Vous êtes débordé. Les commandes s\'accumulent.',o:[
+  {l:'Un stagiaire motivé',s:'Peu cher, à former',fx:{t:-.6,e:8,c:1},tag:'h',res:'Il apprend vite et apporte des idées fraîches sur les réseaux sociaux.',tip:'Un stagiaire n\'est pas une main-d\'œuvre gratuite : prévoyez du temps pour l\'encadrer.'},
+  {l:'Un freelance expérimenté',s:'Efficace tout de suite',fx:{t:-2,c:4,e:5},tag:'a',res:'Livré en temps et en heure. Les clients ne voient pas la différence.',tip:'Externaliser les tâches hors cœur de métier libère du temps pour ce que vous seul savez faire.'},
+  {l:'Je m\'organise mieux, seul',s:'Outils, priorités, refus',fx:{e:-8,t:.5},tag:'p',res:'Vous refusez deux commandes et automatisez vos factures.',tip:'Savoir dire non à un client est une compétence. Gardez les 20 % de clients qui font 80 % du résultat.'}]},
+ {id:'avis',cat:'client',t:'L\'avis assassin',x:'Un client mécontent publie un avis 1 étoile très détaillé. Il a en partie raison.',o:[
+  {l:'Je réponds publiquement et je répare',s:'Excuses + geste commercial',fx:{t:-.3,r:7,e:-3},tag:'h',res:'Il modifie son avis en 4 étoiles. Les lecteurs voient une entreprise qui assume.',tip:'Une plainte bien traitée crée souvent un client plus fidèle qu\'avant le problème.'},
+  {l:'Je me défends point par point',s:'J\'ai mes raisons',fx:{r:-6,e:-5},tag:'a',res:'La discussion s\'envenime en commentaires. Mauvaise vitrine.',tip:'En public, on ne gagne jamais un débat contre un client. On reconnaît, on propose, on passe en privé.'},
+  {l:'J\'ignore',s:'Ça passera',fx:{r:-9},tag:'p',res:'L\'avis reste en haut de votre fiche pendant des mois.',tip:'Le silence est lu comme de l\'indifférence. Répondez à tous les avis, même les bons.'}]},
+ {id:'pivot',cat:'product',t:'Le signal faible',x:'Un tiers de vos clients vous demande un service que vous ne proposez pas. Il est plus rentable.',o:[
+  {l:'Je pivote vers ce nouveau service',s:'Tout changer',fx:{e:-8,t:-1},tag:'v',risk:{p:.6,win:{c:8,r:4,t:3},lose:{c:-3,r:-3},w:'Bien vu : le marché vous attendait là.',f:'Le nouveau service plaît moins que prévu, et vous avez perdu des fidèles.'},tip:'Avant de pivoter, testez : une offre, une page, 10 clients. Les données valent mieux que l\'intuition.'},
+  {l:'Je teste à petite échelle',s:'Une offre pilote',fx:{e:-4,c:3,t:1},tag:'p',res:'Le pilote fonctionne. Vous avez des preuves pour décider.',tip:'Le meilleur entrepreneur n\'est pas celui qui prend le plus de risques, mais celui qui les réduit en testant.'},
+  {l:'Je garde mon cap',s:'Focus',fx:{r:2},tag:'v',res:'Vous restez fidèle à votre idée de départ.',tip:'Garder le cap est une force… tant que vous écoutez ce que le marché vous dit.'}]},
+ {id:'concours',cat:'money',t:'Le concours d\'innovation',x:'Un concours régional offre 10 000 € et de la visibilité. Le dossier demande 20 heures de travail.',o:[
+  {l:'Je candidate',s:'20 heures, pari',fx:{e:-10},tag:'a',risk:{p:.4,win:{t:10,r:10},lose:{r:2},w:'Lauréat ! Chèque, photo dans le journal, et votre pitch est enfin clair.',f:'Pas retenu. Mais votre dossier vous sert de business plan tout neuf.'},tip:'Même perdu, un dossier de candidature oblige à clarifier sa stratégie. Recyclez-le.'},
+  {l:'Pas le temps',s:'Je reste sur le terrain',fx:{c:2},tag:'p',res:'Vous consacrez ces 20 heures à vendre.',tip:'Comparez toujours le temps investi au gain possible et à sa probabilité.'}]},
+ {id:'exclu',cat:'client',t:'Le contrat XXL',x:'Une grande enseigne veut 50 % de votre production pendant 6 mois. Paiement à 60 jours.',o:[
+  {l:'Je signe',s:'Gros volume, trésorerie tendue',fx:{c:8,t:-4,e:-5},tag:'a',later:{in:2,id:'paiement'},res:'Vous lancez la production. L\'argent arrivera… dans deux mois.',tip:'Le chiffre d\'affaires n\'est pas la trésorerie. Un gros contrat mal financé peut tuer une jeune entreprise.'},
+  {l:'Je négocie : acompte de 30 %',s:'Sécuriser le cash',fx:{c:5,t:2,e:-4},tag:'p',res:'Ils grimacent mais acceptent. Vous dormez mieux.',tip:'Acompte, paiement à 30 jours, affacturage : négociez le délai de paiement autant que le prix.'},
+  {l:'Je refuse : trop de dépendance',s:'Garder ma liberté',fx:{r:2},tag:'v',res:'Vous évitez de mettre tous vos œufs dans le même panier.',tip:'Règle utile : aucun client ne devrait dépasser 30 % de votre chiffre d\'affaires.'}]},
+ {id:'impaye',cat:'money',t:'La facture qui traîne',x:'Un client vous doit 3 000 € depuis 45 jours et ne répond plus.',o:[
+  {l:'Je l\'appelle, gentiment',s:'Relance humaine',fx:{e:-3},tag:'h',risk:{p:.7,win:{t:3},lose:{t:1},w:'Il s\'excuse : la facture était perdue. Virement le lendemain.',f:'Il ne paie qu\'un tiers pour l\'instant, le reste « bientôt ».'},tip:'Un appel aimable règle la majorité des retards. Envoyez vos factures tout de suite et relancez à J+1.'},
+  {l:'Mise en demeure immédiate',s:'Fermeté',fx:{t:3,r:-4,c:-1},tag:'a',res:'Vous êtes payé. Vous ne retravaillerez jamais avec lui.',tip:'La fermeté est parfois nécessaire, mais escaladez par étapes : mail, appel, lettre, puis recours.'},
+  {l:'J\'attends',s:'Pas de vagues',fx:{e:-5},tag:'p',res:'Toujours rien. Le stress monte.',tip:'Un impayé ne se règle jamais tout seul. Le temps joue contre vous.'}]},
+ {id:'reseaux',cat:'client',t:'Les réseaux sociaux',x:'Tout le monde vous dit qu\'il faut « être présent sur les réseaux ». Comment vous y prenez-vous ?',o:[
+  {l:'Je publie chaque jour moi-même',s:'Gratuit mais chronophage',fx:{e:-10,c:3,r:4},tag:'h',res:'Votre authenticité plaît. Votre agenda, moins.',tip:'Mieux vaut 2 publications utiles par semaine, tenues dans la durée, qu\'un sprint quotidien abandonné.'},
+  {l:'Pub payante ciblée (1 000 €)',s:'Rapide et mesurable',fx:{t:-1,c:5},tag:'a',res:'Les clics arrivent. Vous apprenez à lire vos statistiques.',tip:'Fixez un coût d\'acquisition maximum par client avant de lancer une campagne.'},
+  {l:'Un seul canal, bien choisi',s:'Là où sont mes clients',fx:{c:2,r:3,e:-3},tag:'v',res:'Vous concentrez vos efforts. Ça paie doucement.',tip:'Votre client idéal n\'est pas partout. Trouvez où il passe son temps et soyez-y excellent.'}]},
+ {id:'famille',cat:'life',t:'Conflit d\'agenda',x:'Le même samedi : l\'anniversaire de votre enfant et un rendez-vous avec un prospect important.',o:[
+  {l:'Je choisis la famille',s:'Je propose une autre date au prospect',fx:{e:12},tag:'h',risk:{p:.7,win:{c:2},lose:{c:-1},w:'Le prospect apprécie votre honnêteté et décale volontiers.',f:'Le prospect est parti chez un concurrent. Tant pis : souvenir précieux.'},tip:'Un projet qui détruit votre vie personnelle n\'est pas un projet durable.'},
+  {l:'Je choisis le prospect',s:'Les affaires d\'abord',fx:{e:-12,c:3,t:1},tag:'a',res:'Vous signez. Mais vous avez raté le gâteau.',tip:'Bloquez dans votre agenda les moments importants avant que les clients ne les prennent.'}]},
+ {id:'fournisseur',cat:'money',t:'Le fournisseur augmente',x:'Votre principal fournisseur annonce +15 % sur ses tarifs dès le mois prochain.',o:[
+  {l:'Je négocie',s:'Engagement de volume contre prix',fx:{e:-4},tag:'a',risk:{p:.55,win:{t:1},lose:{t:-1},w:'Il accepte de limiter la hausse à 5 % contre un engagement annuel.',f:'Il ne bouge pas. Vous encaissez la hausse.'},tip:'Une négociation se prépare : connaissez vos alternatives avant d\'entrer dans la pièce.'},
+  {l:'Je change de fournisseur',s:'Chercher mieux',fx:{e:-8,t:.5,r:-2},tag:'v',res:'Moins cher, mais la qualité est un peu différente. Quelques remarques de clients.',tip:'Ne dépendez jamais d\'un seul fournisseur critique : ayez toujours un plan B identifié.'},
+  {l:'Je répercute sur mes prix',s:'Transparence',fx:{t:.5,c:-1,r:1},tag:'p',res:'Vous expliquez la hausse à vos clients. La plupart comprennent.',tip:'Les clients acceptent mieux une hausse expliquée qu\'une baisse de qualité silencieuse.'}]},
+ {id:'cdi',cat:'team',t:'Premier salarié',x:'Les affaires tournent. Vous pourriez embaucher votre premier salarié en CDI.',o:[
+  {l:'J\'embauche',s:'Charges fixes en hausse',fx:{t:-2,e:12,c:5},fixed:.9,tag:'h',res:'Une nouvelle énergie dans l\'équipe. Et une fiche de paie à assurer chaque mois.',tip:'Avant d\'embaucher, vérifiez que vous pouvez payer ce salaire 6 mois même sans nouveau client.'},
+  {l:'Contrat court d\'abord',s:'Tester la relation',fx:{t:-1,e:6,c:3},tag:'p',res:'Trois mois pour voir. Bon début.',tip:'Recrutez sur le savoir-être, formez sur le savoir-faire.'},
+  {l:'Pas encore',s:'Trop tôt',fx:{e:-8},tag:'v',res:'Vous gardez la structure légère, mais vous êtes seul face à tout.',tip:'Repousser une embauche nécessaire, c\'est souvent freiner sa propre croissance.'}]},
+ {id:'mentor',cat:'team',t:'Une main tendue',x:'Une cheffe d\'entreprise expérimentée propose de vous accompagner 2 heures par mois, bénévolement.',o:[
+  {l:'J\'accepte avec joie',s:'Du temps, de la sagesse',fx:{e:5,r:4},tag:'h',later:{in:3,id:'reseau'},res:'Premier rendez-vous : elle pointe trois angles morts en une heure.',tip:'Se faire accompagner n\'est pas un aveu de faiblesse. Les entreprises accompagnées survivent plus souvent.'},
+  {l:'Je n\'ai pas le temps',s:'Je fonce',fx:{e:-2},tag:'a',res:'Vous continuez seul, à l\'instinct.',tip:'Deux heures de recul par mois peuvent faire gagner des semaines d\'erreurs.'}]},
+ {id:'mvp',cat:'product',t:'La nouvelle idée',x:'Vous avez une idée de nouveau produit. Comment la lancer ?',o:[
+  {l:'Version simple en 2 semaines',s:'Lancer vite, améliorer ensuite',fx:{e:-5,c:3,r:-1},tag:'v',res:'C\'est imparfait, mais des clients l\'achètent et vous disent quoi améliorer.',tip:'« Si vous n\'avez pas honte de la première version, vous avez lancé trop tard. »'},
+  {l:'Produit parfait en 3 mois',s:'Ne rien laisser au hasard',fx:{e:-8,t:-2,r:5},tag:'p',res:'C\'est superbe. Mais personne ne l\'a encore testé.',tip:'La perfection avant le marché, c\'est parier sur des suppositions. Faites tester tôt.'},
+  {l:'Je demande d\'abord à 10 clients',s:'Valider le besoin',fx:{e:-3,c:1,r:2},tag:'h',res:'Ils ne veulent pas exactement ça… mais ils vous disent ce qu\'ils veulent.',tip:'Écoutez les problèmes de vos clients, pas leurs solutions.'}]},
+ {id:'compta',cat:'money',t:'La pile de papiers',x:'Trois mois de factures non classées. La déclaration de TVA approche.',o:[
+  {l:'Je prends un expert-comptable',s:'1 200 € par an',fx:{t:-1.2,e:8},tag:'p',res:'Vous déposez tout chez lui. Il trouve même des frais oubliés.',tip:'Déléguer la compta, c\'est acheter du temps et de la tranquillité. Gardez quand même un œil sur vos chiffres chaque mois.'},
+  {l:'Je fais tout moi-même ce week-end',s:'Gratuit',fx:{e:-14},tag:'a',risk:{p:.6,win:{},lose:{t:-1},w:'Tout est en ordre. Épuisant, mais fait.',f:'Une erreur de déclaration vous coûte une pénalité.'},tip:'Un tableau de bord simple (cash, ventes, charges) mis à jour chaque semaine vaut mieux qu\'un rattrapage annuel.'}]},
+ {id:'media',cat:'client',t:'Le journal local',x:'La journaliste du quotidien régional veut faire un portrait de vous.',o:[
+  {l:'Oui, et je prépare mon message',s:'3 idées clés à faire passer',fx:{r:10,c:3,e:-4},tag:'a',res:'Bel article. Votre boulangère vous reconnaît.',tip:'Préparez toujours votre histoire en 3 phrases : le problème, votre solution, pourquoi vous.'},
+  {l:'Non, je suis trop timide',s:'Rester discret',fx:{e:3},tag:'p',res:'L\'article parle d\'un autre projet.',tip:'La visibilité gratuite est rare. Entraînez-vous à pitcher : ça s\'apprend.'}]},
+ {id:'prix',cat:'money',t:'Augmenter ses prix ?',x:'Vous êtes moins cher que le marché et vous travaillez beaucoup pour peu de marge.',o:[
+  {l:'+20 % pour tout le monde',s:'Coup de poing',fx:{e:-3},tag:'a',risk:{p:.6,win:{t:3,r:2},lose:{c:-4,t:1},w:'Presque personne ne part. Vous auriez dû le faire avant.',f:'Plusieurs clients partent. Ceux qui restent paient mieux.'},tip:'Annoncez une hausse à l\'avance et justifiez-la par la valeur apportée.'},
+  {l:'Hausse pour les nouveaux clients',s:'Progressif',fx:{t:1,r:1},tag:'p',res:'Les anciens gardent leur prix, les nouveaux paient le juste prix.',tip:'Tester un nouveau prix sur les nouveaux clients est une façon douce de trouver son prix.'},
+  {l:'Je garde mes prix',s:'Rester accessible',fx:{c:2,e:-5},tag:'h',res:'Vos clients sont contents. Votre compte en banque, moins.',tip:'Un prix trop bas envoie un message : « ce n\'est pas très précieux ».'}]}
+];
+const LATER={
+ conflit:{cat:'team',t:'Tension avec votre associé',x:'Votre ami travaille beaucoup moins que prévu, mais veut la moitié des décisions.',o:[
+  {l:'On pose tout sur la table',s:'Discussion franche',fx:{e:-8,r:2},tag:'h',res:'Discussion difficile, mais vous écrivez enfin les règles.',tip:'Les conflits d\'associés sont l\'une des premières causes d\'échec. Le pacte d\'associés, c\'est maintenant ou jamais.'},
+  {l:'Je rachète ses parts',s:'−6 k€, liberté retrouvée',fx:{t:-6,e:6},tag:'a',res:'Vous vous serrez la main. L\'amitié est sauve, de justesse.',tip:'Prévoyez toujours une clause de sortie : qui rachète, à quel prix, comment.'}]},
+ paiement:{cat:'event',t:'Le gros client paie… enfin',auto:{t:9,r:2},res:'Les 60 jours sont passés : le paiement de l\'enseigne arrive.'},
+ fideles:{cat:'event',t:'Vos fans parlent de vous',auto:{c:5,r:4},res:'Votre différence a fait son chemin : les clients fidèles en ramènent d\'autres.'},
+ reseau:{cat:'event',t:'Votre mentor ouvre son carnet',auto:{c:4,r:3},res:'Votre mentor vous présente à deux clients potentiels. L\'un signe.'}
+};
+const EVENTS=[
+ {t:'Bouche-à-oreille',fx:{c:4},res:'Un client enthousiaste vous recommande à tout son réseau.'},
+ {t:'Panne d\'ordinateur',fx:{t:-1,e:-4},res:'Disque dur mort. Vous aviez une sauvegarde… presque complète.'},
+ {t:'Météo capricieuse',fx:{c:-2,e:-3},res:'Un mois pluvieux, les ventes ralentissent.'},
+ {t:'Publication virale',fx:{r:7,c:3},res:'Une vidéo de votre activité fait 50 000 vues.'},
+ {t:'Petit coup de froid',fx:{e:-10},res:'Une grippe vous cloue au lit 4 jours.'},
+ {t:'Remboursement surprise',fx:{t:1.5},res:'Un trop-perçu de charges vous est remboursé.'},
+ {t:'Client perdu',fx:{c:-2},res:'Un client fidèle déménage à l\'autre bout de la France.'},
+ {t:'Message de remerciement',fx:{e:8},res:'Une cliente vous écrit que votre travail a changé sa journée.'}
+];
+const PROF={a:['Le funambule audacieux','Vous foncez, vous tentez, vous provoquez la chance. Pensez à mettre un filet sous le fil : tests, trésorerie de sécurité, contrats écrits.'],p:['Le stratège prudent','Vous sécurisez avant d\'avancer. Une force pour durer ; osez parfois un pari mesuré pour saisir une opportunité.'],h:['Le bâtisseur humain','Clients, équipe, entourage : vous misez sur les relations. Veillez à ce que la gentillesse n\'écrase pas vos marges.'],v:['Le visionnaire produit','Vous gardez le cap sur votre idée et votre différence. Vérifiez régulièrement que le marché vous suit.']};
+const $=id=>document.getElementById(id);
+let S,proj,month,deck,pending,tags,picked=0,last=null;
+const ico=c=>`<svg class="ico" aria-hidden="true"><use href="#${CAT[c][0]}"/></svg>`;
+const fmt=(k,v)=>k==='t'?(v>0?'+':'')+v.toLocaleString('fr-FR',{maximumFractionDigits:1})+' k€':(v>0?'+':'')+v+(k==='c'?' clients':' pts');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function gauges(delta={}){
+ const it=[['t','Trésorerie',S.t.toLocaleString('fr-FR',{maximumFractionDigits:1})+' k€',Math.min(100,S.t*3)],['e','Énergie',Math.round(S.e)+' / 100',S.e],['c','Clients',S.c,Math.min(100,S.c*2)],['r','Réputation',Math.round(S.r)+' / 100',S.r]];
+ $('gauges').innerHTML=it.map(([k,n,v,w])=>`<div class="g"><span>${n}</span><b>${v}</b><div class="bar"><i class="${w<25?'low':''}" style="width:${Math.max(2,w)}%"></i></div>${delta[k]?`<em class="pop">${fmt(k,Math.round(delta[k]*10)/10)}</em>`:''}</div>`).join('');
+}
+function apply(fx){const d={};for(const k in fx){if(!fx[k])continue;S[k]=Math.round((S[k]+fx[k])*10)/10;d[k]=fx[k]}S.e=Math.max(0,Math.min(100,S.e));S.r=Math.max(0,Math.min(100,S.r));S.c=Math.max(0,S.c);return d}
+const chips=fx=>Object.keys(fx).filter(k=>fx[k]).map(k=>`<span class="${fx[k]>0?'p':'n'}">${LAB[k]} ${fmt(k,Math.round(fx[k]*10)/10)}</span>`).join('');
+function log(h){$('log').insertAdjacentHTML('afterbegin',`<li>${h}</li>`)}
+function setMonth(){$('month').textContent=month>12?'Bilan':'Mois '+month+' / 12'}
+function start(){
+ S={...proj.s};S.fixed=proj.fixed;month=1;tags={a:0,p:0,h:0,v:0};pending=[];deck=shuffle(CARDS.slice());
+ const name=($('pname').value||'').trim()||proj.n;S.name=name;
+ $('sub').textContent=name+' · '+proj.n;$('log').innerHTML='';log(`<em>Lancement</em>« ${esc(name)} » ouvre ses portes.`);gauges();turn();
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function turn(){
+ setMonth();
+ const due=pending.find(p=>p.at<=month);
+ if(due){pending=pending.filter(p=>p!==due);const L=LATER[due.id];if(L.auto){show(L,null,L.auto,L.res,'Une décision passée porte ses fruits.');return}draw(L);return}
+ draw(deck.pop());
+}
+function draw(c){
+ last=c;
+ $('card').outerHTML=`<article class="card" id="card"><div class="head">${ico(c.cat)}<div><div class="cat">${CAT[c.cat][1]} · Décision du mois</div><h2>${c.t}</h2></div></div><p class="txt">${c.x}</p><div class="choices">${c.o.map((o,i)=>`<button class="ch" data-i="${i}">${o.l}<small>${o.s}</small></button>`).join('')}</div></article>`;
+ $('card').querySelectorAll('.ch').forEach(b=>b.onclick=()=>choose(c,c.o[+b.dataset.i]));
+ $('card').querySelector('.ch').focus({preventScroll:true});
+}
+function choose(c,o){
+ tags[o.tag]++;let fx={...o.fx},res=o.res;
+ if(o.risk){const ok=Math.random()<o.risk.p;const r=ok?o.risk.win:o.risk.lose;for(const k in r)fx[k]=(fx[k]||0)+r[k];res=(ok?'Pari gagné. ':'Pari perdu. ')+(ok?o.risk.w:o.risk.f)}
+ if(o.fixed)S.fixed+=o.fixed;
+ if(o.later)pending.push({at:month+o.later.in,id:o.later.id});
+ log(`<em>Mois ${month} · ${c.t}</em>${o.l}`);
+ show(c,o,fx,res,o.tip);
+}
+function show(c,o,fx,res,tip){
+ const d=apply(fx);gauges(d);if(!o)log(`<em>Mois ${month}</em>${c.t}`);
+ $('card').outerHTML=`<article class="card res" id="card"><div class="head">${ico(c.cat)}<div><div class="cat">${o?'Votre choix : '+o.l:'Conséquence'}</div><h3>${c.t}</h3></div></div><p class="txt">${res}</p><div class="fx">${chips(fx)||'<span>Aucun effet immédiat</span>'}</div><div class="tip"><svg aria-hidden="true"><use href="#i-owl"/></svg><div><b>Le conseil du mentor</b><br>${tip}</div></div><button class="go" id="next">Clôturer le mois</button></article>`;
+ $('next').onclick=endMonth;$('next').focus({preventScroll:true});
+}
+function endMonth(){
+ const rev=Math.round(S.c*proj.arpu*(0.7+S.r/165)*10)/10,cost=Math.round(S.fixed*10)/10;
+ const fx={t:Math.round((rev-cost)*10)/10,e:-3};let ev=null;
+ if(month>1&&Math.random()<.35){ev=EVENTS[Math.floor(Math.random()*EVENTS.length)];for(const k in ev.fx)fx[k]=(fx[k]||0)+ev.fx[k]}
+ if(S.r>65)fx.c=(fx.c||0)+1;
+ const d=apply(fx);gauges(d);
+ log(`<em>Fin du mois ${month}</em>Ventes ${rev.toLocaleString('fr-FR')} k€ · charges ${cost.toLocaleString('fr-FR')} k€${ev?' · '+ev.t:''}`);
+ if(S.t<0)return over('Faillite','La trésorerie est passée dans le rouge : la banque coupe les vivres. Dans la vraie vie, c\'est souvent le cash, pas le manque de clients, qui fait tomber une entreprise.');
+ if(S.e<=0)return over('Burn-out','Vous n\'avez plus d\'énergie. Le projet s\'arrête faute de pilote. Prendre soin de soi fait partie du métier.');
+ month++;
+ const body=`<div class="head">${ico('event')}<div><div class="cat">Bilan du mois ${month-1}</div><h3>${ev?ev.t:'Un mois sans surprise'}</h3></div></div><p class="txt">${ev?ev.res+' ':''}Vos ventes rapportent <b>${rev.toLocaleString('fr-FR')} k€</b>, vos charges fixes coûtent <b>${cost.toLocaleString('fr-FR')} k€</b>.${S.r>65?' Votre bonne réputation vous amène un client de plus.':''}</p><div class="fx">${chips(fx)}</div>`;
+ $('card').outerHTML=`<article class="card" id="card">${body}<button class="go" id="next">${month>12?'Voir mon bilan':'Piocher la carte suivante'}</button></article>`;
+ $('next').onclick=()=>month>12?finish():turn();$('next').focus({preventScroll:true});
+}
+function profile(){const k=Object.keys(tags).sort((a,b)=>tags[b]-tags[a])[0];return PROF[k]}
+function score(){return Math.max(0,Math.round(S.t*4+S.c*6+S.r*2+S.e*1.5))}
+function over(t,txt){setMonth();end(t,txt,false)}
+function finish(){end('Vous avez tenu 12 mois !','Votre projet a passé le cap de la première année, celle où beaucoup s\'arrêtent.',true)}
+function end(t,txt,won){
+ $('month').textContent='Bilan';
+ const [pn,pd]=profile(),sc=won?score():Math.round(score()/3);
+ const tot=Object.values(tags).reduce((a,b)=>a+b,0)||1;
+ const share=`${S.name} — ${t} Score ${sc}. Mon profil : ${pn}. (Cap ou pas cap ?)`;
+ $('card').outerHTML=`<article class="card" id="card"><div class="head">${ico(won?'start':'life')}<div><div class="cat">${won?'Fin de partie':'Partie terminée au mois '+month}</div><h2>${t}</h2></div></div><p class="txt">${txt}</p><div class="big">${sc} pts</div><h3 style="margin-top:18px">Votre profil : ${pn}</h3><p>${pd}</p><div class="prof">${Object.keys(PROF).map(k=>`<div><b>${Math.round(tags[k]/tot*100)} %</b>${PROF[k][0].replace(/^Le /,'')}</div>`).join('')}</div><div class="row"><button class="go" id="again">Rejouer</button><button class="go alt" id="copy">Copier mon résultat</button></div></article>`;
+ $('again').onclick=intro;
+ $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(share);e.target.textContent='Copié !'}catch{e.target.textContent='Copie impossible'}};
+ log(`<em>Bilan</em>${t} · ${sc} pts`);
+}
+function intro(){
+ month=0;$('month').textContent='Avant le lancement';$('sub').textContent='Le jeu de l\'entrepreneur : 12 mois, une décision par mois.';
+ proj=PROJ[picked];S={...proj.s};gauges();
+ $('card').outerHTML=`<article class="card" id="card"><div class="head">${ico('start')}<div><div class="cat">Nouvelle partie</div><h2>Quel projet lancez-vous&nbsp;?</h2></div></div>
+ <ul class="rules"><li>Chaque mois, piochez une carte et prenez une décision.</li><li>Surveillez vos 4 jauges : si la trésorerie passe sous zéro ou si l'énergie tombe à zéro, c'est perdu.</li><li>Certains choix ont des effets… plus tard. Et le hasard s'en mêle.</li></ul>
+ <div class="projs">${PROJ.map((p,i)=>`<button class="pj" data-i="${i}" aria-pressed="${i===picked}"><b>${p.n}</b><small>${p.d}</small></button>`).join('')}</div>
+ <label for="pname">Nom de votre projet</label><input id="pname" maxlength="40" placeholder="Ex. : Le Bon Goût d'Auvergne">
+ <button class="go" id="go">Lancer l'aventure</button></article>`;
+ $('card').querySelectorAll('.pj').forEach(b=>b.onclick=()=>{picked=+b.dataset.i;proj=PROJ[picked];S={...proj.s};gauges();$('card').querySelectorAll('.pj').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('go').onclick=start;
+}
+intro();
+}
+</script>
+</body>
+</html>
