@@ -179,6 +179,67 @@ footer .legal{display:flex;gap:1.4rem;flex-wrap:wrap}footer .legal a:hover{color
  .it.has{grid-template-columns:84px 1fr auto}.it.has .th{width:84px;height:72px}.it.has .th img{max-width:84px;max-height:72px}
  .call{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;gap:8px}.call a{flex:1}footer{padding-bottom:100px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.H .w{opacity:1;transform:none}.show{height:auto}.sst{position:relative;height:auto;padding:90px 0}.trk{overflow-x:auto}}
+
+/* ===== v3 : boutons en texte, recherche sans cadre, motion design ===== */
+.btn{background:none!important;border-radius:0;padding:0;min-height:48px;box-shadow:none;font-size:1.55rem;color:var(--red);gap:.55rem;position:relative}
+.btn::after{content:"";width:.9em;height:.9em;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat;transition:transform .35s var(--ease)}
+.btn:hover{transform:none;background:none}.btn:hover::after{transform:translateX(6px)}
+.btn-gold,.btn-gold:hover{color:var(--red)}.btn-line,.btn-line:hover{color:var(--ink)}
+.btn:hover{color:var(--ink)}.btn-line:hover{color:var(--red)}
+.ctas{gap:.4rem 2.6rem;margin-top:2rem}
+.ctas .btn{font-size:clamp(1.6rem,2.4vw,2.1rem)}
+.links .btn{font-size:1.2rem;min-height:40px;padding:0}
+.find{max-width:560px;margin-top:1.8rem}
+.find input{background:none;border-radius:0;box-shadow:none;border-bottom:2px solid #1c171240;min-height:58px;padding:0 0 0 2.4rem;font-family:WH,sans-serif;font-size:1.45rem;text-transform:uppercase;transition:border-color .3s}
+.find input::placeholder{color:#1c171266}
+.find input:focus{outline:0;border-color:var(--red)}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none}
+.find svg{left:0;width:22px;height:22px;stroke:var(--ink);stroke-width:2.4}
+.sheet .x{width:auto;height:auto;border-radius:0;background:none;color:var(--ink);font-family:WH,sans-serif;font-size:1.1rem;text-transform:uppercase;display:flex;align-items:center;gap:.4rem;top:22px;right:26px}
+.sheet .x:hover{color:var(--red)}
+.sheet .btn{font-size:1.7rem}
+/* barre mobile : deux moitiés pleines, collées au bas de l'écran */
+@media (max-width:680px){
+ .call{left:0;right:0;bottom:0;gap:0;padding:0}
+ .call a{flex:1;min-height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);justify-content:center;font-size:1.3rem}
+ .call a.btn-gold{background:var(--red)!important;color:#fff8ec}.call a.btn-line{background:var(--ink)!important;color:#F5ECDD}
+ .call a::after{display:none}
+ footer{padding-bottom:110px}
+ .ctas .btn{flex:0 0 auto}
+}
+/* bandeau défilant */
+.band{padding:46px 0 40px;overflow:hidden;position:relative;z-index:2}
+.bt{display:flex;width:max-content;white-space:nowrap;font-family:WH,sans-serif;font-size:clamp(3rem,8vw,7.2rem);line-height:1.02;text-transform:uppercase;will-change:transform}
+.bt span{padding-right:.45em}.bt em{font-family:Brush,cursive;font-style:normal;text-transform:none;color:var(--red);padding-right:.45em}
+.bt.r{font-size:clamp(2.2rem,5vw,4.4rem);color:#1c171230}
+/* entrée du hero */
+@keyframes dropIn{from{opacity:0;scale:.6;rotate:-18deg}to{opacity:1;scale:1;rotate:0deg}}
+.hp{animation:dropIn 1.1s cubic-bezier(.3,1.4,.5,1) both,fl 7s ease-in-out 1.1s infinite}
+.hp.h1{animation-delay:.25s,1.35s}.hp.h2{animation-delay:.45s,1.6s}.hp.h3{animation-delay:.6s,2s}
+.stage{translate:0 calc(var(--sy,0) * .18px)}.hero .grid>div:first-child{translate:0 calc(var(--sy,0) * -.08px);opacity:calc(1 - var(--sy,0) / 900)}.hp{transition:translate .5s var(--ease)}
+.glowp{animation:glow 5s ease-in-out infinite}@keyframes glow{50%{scale:1.12;opacity:.7}}
+h1.H .w{display:inline-block;opacity:0;translate:0 .6em;rotate:3deg;transition:opacity .7s var(--ease),translate .8s var(--ease),rotate .8s var(--ease);transition-delay:calc(.15s + var(--i)*.09s)}
+h1.H.in .w{opacity:1;translate:0 0;rotate:0deg}
+/* produits qui arrivent */
+@keyframes popIn{from{opacity:0;scale:.55;rotate:-14deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes priceIn{0%{opacity:0;scale:.3}70%{opacity:1;scale:1.15}100%{scale:1}}
+.sc.in .ph img,.fc.in .ph img{animation:popIn .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--d,0s) + .1s)}
+.it.has.in .th img{animation:popIn .8s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,0s)}
+.in .pz,.rv.in .pz{animation:priceIn .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--d,0s) + .35s)}
+.sc .ph,.fc .ph{will-change:translate}
+.sc:hover .ph img,.fc:hover .ph img{transform:scale(1.08) rotate(-4deg)}
+.fc .ph img{transition:transform .6s var(--ease)}
+.m3.in .n{animation:priceIn .8s .3s cubic-bezier(.3,1.4,.5,1) both}
+/* fiche produit */
+@keyframes spinIn{from{opacity:0;scale:.4;rotate:-25deg}to{opacity:1;scale:1;rotate:0deg}}
+.sheet.on .im img{animation:spinIn .8s cubic-bezier(.3,1.3,.5,1) both}
+.sheet.on .ings div{animation:popIn .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
+.sheet.on .pp .pz{animation:priceIn .7s .5s cubic-bezier(.3,1.4,.5,1) both}
+@media (hover:none){
+ .sc.in .ph img,.fc.in .ph img{animation:popIn .9s cubic-bezier(.3,1.4,.5,1) both,flp 5s ease-in-out 1s infinite}
+ .it.has.in .th img{animation:popIn .8s cubic-bezier(.3,1.4,.5,1) both,flp 4.5s ease-in-out 1s infinite}
+}
+@media (prefers-reduced-motion:reduce){.bt{transform:none!important}h1.H .w{opacity:1;translate:none;rotate:none}}
 </style>
 </head>
 <body>
@@ -204,6 +265,8 @@ footer .legal{display:flex;gap:1.4rem;flex-wrap:wrap}footer .legal a:hover{color
   </div>
 </div></section>
 
+<div class="band" aria-hidden="true"><div class="bt" id="bt1"></div><div class="bt r" id="bt2"></div></div>
+
 <section class="show" id="stars" aria-label="Nos produits stars"><div class="sst">
   <div class="bigt" aria-hidden="true"><span id="bigt">CRISPY · CHICKEN · NAAN · WINGS · TENDERS · CRISPY · CHICKEN · NAAN · WINGS · TENDERS ·</span></div>
   <div class="wrap shd"><div class="k rv">Nos stars</div><h2 class="H rv">Choisis ton <span class="gold">crispy.</span></h2></div>
@@ -219,7 +282,7 @@ footer .legal{display:flex;gap:1.4rem;flex-wrap:wrap}footer .legal a:hover{color
 
 <section class="carte" id="carte"><div class="wrap">
   <h2 class="H rv">Tout ce qu'on <span class="gold">prépare.</span></h2>
-  <label class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Rechercher un produit : tenders, naan, cheddar…" aria-label="Rechercher"></label>
+  <label class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Tenders, naan, cheddar…" aria-label="Rechercher"></label>
   <nav class="tabs" id="tabs" aria-label="Catégories"></nav>
   <div id="cats"></div>
 </div></section>
@@ -288,10 +351,10 @@ $("y").textContent = new Date().getFullYear();
 /* fiche produit au clic */
 const ALL = M.flatMap(c => c.items.map(it => ({ ...it, cat: c.titre })));
 function openItem(n) { const it = ALL.find(x => x.n === n); if (!it) return;
-  $("sbox").innerHTML = `<button class="x" type="button" aria-label="Fermer">✕</button><div class="im">${it.img ? `<img src="img/p/${it.img}.webp" alt="${esc(it.n)}">` : `<img src="img/icone.svg" alt="" style="width:220px">`}</div>
+  $("sbox").innerHTML = `<button class="x" type="button" aria-label="Fermer">Fermer ✕</button><div class="im">${it.img ? `<img src="img/p/${it.img}.webp" alt="${esc(it.n)}">` : `<img src="img/icone.svg" alt="" style="width:220px">`}</div>
   <div><span class="k">${esc(it.cat)}</span><h3 class="H">${esc(it.n)}</h3>${it.d ? `<p>${esc(it.d)}</p>` : ""}
-  ${it.i && it.i.length ? `<div class="ings">${group(it.i).map(([k, q]) => `<div><img src="img/ing/${k}.webp" alt="">${q > 1 ? `<b>${q}× </b>` : ""}${esc(ING[k])}</div>`).join("")}</div>` : ""}
-  <div class="pp">${P(it.p)}</div><a class="btn btn-gold js-order" href="${I.commande || "#infos"}"${I.commande ? ' target="_blank" rel="noopener"' : ""} style="margin-top:1rem">Commander sur Uber Eats</a></div>`;
+  ${it.i && it.i.length ? `<div class="ings">${group(it.i).map(([k, q], j) => `<div style="--i:${j}"><img src="img/ing/${k}.webp" alt="">${q > 1 ? `<b>${q}× </b>` : ""}${esc(ING[k])}</div>`).join("")}</div>` : ""}
+  <div class="pp">${P(it.p)}</div><a class="btn btn-gold js-order" href="${I.commande || "#infos"}"${I.commande ? ' target="_blank" rel="noopener"' : ""} style="margin-top:1.2rem">Commander sur Uber Eats</a></div>`;
   $("sheet").classList.add("on"); document.body.style.overflow = "hidden"; }
 const closeItem = () => { $("sheet").classList.remove("on"); document.body.style.overflow = ""; };
 $("sheet").addEventListener("click", e => { if (e.target.id === "sheet" || e.target.closest(".x")) closeItem(); });
@@ -315,13 +378,38 @@ $("q").addEventListener("input", e => { const q = e.target.value.trim().toLowerC
   let raf = 0; addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); }, { passive: true }); addEventListener("resize", frame); frame();
 })();
 /* titres : apparition mot par mot */
-document.querySelectorAll("h2.H").forEach(h => { if (h.id === "ih") return; let i = 0;
+document.querySelectorAll("h1.H, h2.H").forEach(h => { if (h.id === "ih") return; let i = 0;
   const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) f.append(w); else { const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++); s.textContent = w; f.append(s); } }); c.replaceWith(f); } else if (c.nodeType === 1 && c.tagName !== "BR") walk(c); });
   walk(h); });
 /* apparitions en cascade dans les grilles */
 document.querySelectorAll(".sg,.items,.fg,.fam,.ig").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--d", Math.min(i, 8) * 0.07 + "s")));
 /* inclinaison 3D au survol */
 if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".sc,.fc").forEach(c => { c.addEventListener("mousemove", e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`; }); c.addEventListener("mouseleave", () => c.style.transform = ""); });
+
+
+/* téléphone visible dans le hero */
+if (tel) { const h = document.querySelector(".ctas .js-tel"); if (h) h.textContent = I.telephone; }
+/* motion : bandeau défilant lié au scroll, parallaxe hero et images */
+(() => { const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const W1 = ["Naan au tandoor", "<em>croustillant</em>", "Tenders", "<em>fait minute</em>", "Wings", "<em>100 % halal</em>"], W2 = ["Sur place", "À emporter", "Livraison Uber Eats", "Clermont-Ferrand"];
+  const fill = (el, w) => { const one = w.map(x => x.startsWith("<em>") ? x : `<span>${x}</span>`).join(""); el.innerHTML = one.repeat(6); };
+  const b1 = $("bt1"), b2 = $("bt2"); fill(b1, W1); fill(b2, W2);
+  if (RM) return;
+  const stage = document.querySelector(".stage"), hero = document.querySelector(".hero");
+  const par = [...document.querySelectorAll(".sc .ph, .fc .ph")];
+  let x1 = 0, x2 = 0, last = scrollY, vel = 0;
+  let w1 = 1, w2 = 1; const meas = () => { w1 = b1.scrollWidth / 6 || 1; w2 = b2.scrollWidth / 6 || 1; }; meas(); addEventListener("resize", meas); document.fonts.ready.then(meas);
+  function tick() { const y = scrollY, dy = y - last; last = y; vel += (dy - vel) * .1;
+    const sp = 1 + Math.min(Math.abs(vel) * .25, 8), dir = vel < -0.5 ? -1 : 1;
+    x1 = (x1 - .6 * sp * dir) % w1; if (x1 > 0) x1 -= w1; x2 = (x2 + .45 * sp * dir) % w2; if (x2 > 0) x2 -= w2;
+    b1.style.transform = `translate3d(${x1}px,0,0)`; b2.style.transform = `translate3d(${x2 - w2 / 2}px,0,0)`;
+    if (y < innerHeight * 1.2) hero.style.setProperty("--sy", y);
+    const vh = innerHeight; par.forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; const c = (r.top + r.height / 2 - vh / 2) / vh; e.style.translate = `0 ${c * -36}px`; });
+    requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  if (matchMedia("(hover:hover)").matches && stage) hero.addEventListener("mousemove", e => { const r = hero.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width - .5, my = (e.clientY - r.top) / r.height - .5;
+    document.querySelectorAll(".hp").forEach((h, i) => { const k = [26, 44, 36][i] || 30; h.style.translate = `${mx * k}px ${my * k}px`; }); });
+})();
 
 /* onglets actifs + animations */
 const hd = $("hd"); addEventListener("scroll", () => hd.classList.toggle("s", scrollY > 30), { passive: true });
