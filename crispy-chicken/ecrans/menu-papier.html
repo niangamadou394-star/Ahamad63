@@ -25,7 +25,6 @@ body{color:var(--ink);font-family:Txt}
 .st .sub{font-size:8pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
 .st .m3{margin-left:auto;display:flex;align-items:center;gap:2mm;white-space:nowrap}
 .st .m3 .b{font-family:Brush;font-size:13pt}.st .m3 .n{font-family:Cond;font-size:22pt;color:var(--red);line-height:1}.st .m3 .t{font-weight:800;font-size:7.5pt;line-height:1.1;text-transform:uppercase;border-left:1.2mm solid var(--yel);padding-left:2mm}
-.ul{width:26mm;height:1.4mm;border-radius:1mm;background:var(--yel);margin:.6mm 0 1mm}
 .g{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm}
 .it{display:grid;grid-template-columns:20mm 1fr auto;column-gap:2.5mm;align-items:center;padding:1mm 0;border-bottom:.3mm solid #1c171218}
 .it img{width:20mm;height:14mm;object-fit:contain;filter:drop-shadow(0 1.5mm 1.2mm #4a2a0035)}
@@ -53,7 +52,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const pr = p => { const [e, c] = p.toFixed(2).split("."); return `<span class="pr"><b>${e}</b><i>€</i><sup>${c}</sup></span>`; };
 const src = n => `../site/img/p/${n}.webp`;
 const M3 = `<span class="m3"><span class="b">En menu</span><span class="n">+3€</span><span class="t">Frites<br>+ boisson</span></span>`;
-const ST = (a, b, sub, m3) => `<div class="st"><h2>${a}${b ? ` <em>${b}</em>` : ""}</h2>${sub ? `<span class="sub">${sub}</span>` : ""}${m3 ? M3 : ""}</div><div class="ul"></div>`;
+const ST = (a, b, sub, m3) => `<div class="st"><h2>${a}${b ? ` <em>${b}</em>` : ""}</h2>${sub ? `<span class="sub">${sub}</span>` : ""}${m3 ? M3 : ""}</div>`;
 const IT = it => `<div class="it${it.img ? "" : " noimg"}">${it.img ? `<img src="${src(it.img)}" alt="">` : ""}<div><div class="n">${esc(it.n)}${it.star ? `<small>signature</small>` : ""}</div>${it.d ? `<div class="d">${esc(it.d)}</div>` : ""}</div>${pr(it.p)}</div>`;
 const SEC = (id, a, b, sub, m3, c3) => `<div class="sec">${ST(a, b, sub, m3)}<div class="g"${c3 ? ' style="grid-template-columns:1fr 1fr 1fr;column-gap:5mm"' : ""}>${C(id).items.map(IT).join("")}</div></div>`;
 const LN = items => items.map(it => `<div class="ln"><span class="n">${esc(it.n)}</span>${pr(it.p)}</div>`).join("");

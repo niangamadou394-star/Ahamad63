@@ -23,7 +23,6 @@ body{background:var(--bg);color:var(--ink);font-family:Bold,sans-serif;position:
 .m3 .b{font-family:Brush;font-size:44px;line-height:1;transform:rotate(-4deg)}
 .m3 .n{font-family:Cond;font-size:82px;line-height:1;color:var(--red)}.m3 .n i{font-style:normal;font-size:46px;vertical-align:28px;margin-left:2px}
 .m3 .t{font-family:Txt;font-weight:800;font-size:22px;line-height:1.12;text-transform:uppercase;letter-spacing:.04em;border-left:4px solid var(--yel);padding-left:12px}
-.ul{width:170px;height:7px;border-radius:4px;background:var(--yel);margin:4px 0 0 4px}
 .grid{display:grid;column-gap:18px;row-gap:10px;margin-top:6px}
 .it{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;min-width:0}
 .ph{width:100%;position:relative}
@@ -59,7 +58,7 @@ const src = n => `../site/img/p/${n}.webp`;
 const SH = { "Naan Tenders": "3 tenders de poulet", "Naan Tenders/Steak": "2 steaks, 1 tender", "Naan Steak": "3 steaks hachés", "Naan Mix": "2 tenders, 1 steak, 1 œuf", "Naan Tikka": "Poulet mariné Tikka", "Naan Curry": "Poulet mariné Curry", "Naan Suprême": "3 steaks, 1 œuf", "Naan Dynamite Crispy": "2 tenders, 1 steak, galette, sauce Dynamite", "Naan Farmer": "2 steaks, 1 tender", "Cheese Naan": "Naan maison au fromage" };
 const NAAN = it => { const m = /^Naan (.+)$/.exec(it.n); return m ? ["Naan", m[1]] : ["", it.n]; };
 const M3 = `<div class="m3"><span class="b">En menu</span><span class="n">+3<i>€</i></span><span class="t">Frites<br>+ boisson</span></div>`;
-const T = (a, b, small) => `<div class="ttl">${a}${b ? ` <em>${b}</em>` : ""}${small ? `<small>${small}</small>` : ""}</div><div class="ul"></div>`;
+const T = (a, b, small) => `<div class="ttl">${a}${b ? ` <em>${b}</em>` : ""}${small ? `<small>${small}</small>` : ""}</div>`;
 const ITEMS = (items, o) => `<div class="grid${o.h ? " h" : ""}" style="grid-template-columns:repeat(${o.cols},1fr)">${items.map((it, k) => {
   const [pre, nm] = o.naan ? NAAN(it) : ["", it.n];
   const ds = o.ds ? (o.ds === true ? (SH[it.n] || it.d) : o.ds(it)) : "";
@@ -100,7 +99,7 @@ const fitAll = () => document.querySelectorAll(".fit").forEach(el => {
 const LOOP = 24; window.TOTAL = LOOP;
 const TAU = Math.PI * 2;
 const its = [...document.querySelectorAll(".it, .box")], ims = its.map(e => e.querySelector(".ph img"));
-const prs = [...document.querySelectorAll(".pr")], sigs = [...document.querySelectorAll(".sig")], uls = [...document.querySelectorAll(".ul")];
+const prs = [...document.querySelectorAll(".pr")], sigs = [...document.querySelectorAll(".sig")];
 const m3 = document.querySelector(".m3 .n"), logo = document.querySelector(".logo");
 const bump = (u, w) => (u >= 0 && u < w) ? Math.sin(Math.PI * u / w) : 0;
 window.render = t => {
@@ -114,7 +113,6 @@ window.render = t => {
     const p = e.querySelector(".pr"); if (p) { p.style.transform = `scale(${1 + on * .14})`; p.style.transformOrigin = e.classList.contains("box") ? "100% 50%" : "50% 50%"; }
   });
   sigs.forEach((g, i) => g.style.transform = `rotate(${-10 + Math.sin(a * 3 + i) * 3}deg) scale(${1 + Math.sin(a * 3 + i) * .05})`);
-  uls.forEach((u, i) => { const ph = ((t / LOOP) * 2 + i * .13) % 1; u.style.width = (170 * (ph < .12 ? ph / .12 : 1)) + "px"; });
   if (m3) { const k = bump(t % 6, .7); m3.style.transform = `scale(${1 + k * .22}) rotate(${-k * 6}deg)`; m3.style.display = "inline-block"; }
   if (logo) logo.style.transform = `rotate(${Math.sin(a) * 5}deg)`;
 };
