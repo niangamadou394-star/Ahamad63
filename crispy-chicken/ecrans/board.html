@@ -74,8 +74,8 @@ let h = "";
 if (KEY === "naans") {
   const W = cat("wings");
   const box = (t, its, im) => `<div class="box"><div class="ph"><img src="${src(im)}" alt=""></div><div class="rows-w" style="flex:1"><div class="bt">${t}</div>${ROWS(its, { h: 64, f: 40, p: 54 })}</div></div>`;
-  h += Z(30, 14, 1300, T("Nos Naans", "Spéciaux", "Sauce au choix") + M3 + ITEMS(cat("naans"), { cols: 5, ph: 150, naan: 1, ds: true, fs: 42 }));
-  h += Z(30, 790, 1300, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">${box("Box Wings", W.filter(x => /Wings/.test(x.n)), "wings-cc")}${box("Box Tenders", W.filter(x => /Tenders/.test(x.n)), "tenders-cc")}</div>`);
+  h += Z(30, 14, 1300, T("Nos Naans", "Spéciaux", "Sauce au choix") + M3 + ITEMS(cat("naans"), { cols: 5, ph: 180, naan: 1, fs: 46 }));
+  h += Z(30, 808, 1300, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">${box("Box Wings", W.filter(x => /Wings/.test(x.n)), "wings-cc")}${box("Box Tenders", W.filter(x => /Tenders/.test(x.n)), "tenders-cc")}</div>`);
   h += Z(1360, 14, 410, T("Nos", "Menus"));
   h += Z(1360, 112, 535, `<div style="font-family:Txt;font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#5d5246">Boisson comprise dans tous nos menus</div>` + ITEMS(cat("formules"), { cols: 2, ph: 140, ds: it => it.d, fs: 40 }));
   h += Z(1360, 800, 255, T("Desserts", "").replace('class="ttl"', 'class="ttl" style="font-size:58px"') + ROWS(cat("desserts"), { h: 64, f: 28, p: 42 }));
@@ -96,6 +96,28 @@ const fitAll = () => document.querySelectorAll(".fit").forEach(el => {
   let fs = parseFloat(getComputedStyle(el).fontSize);
   while (el.scrollWidth > max && fs > 18) { fs -= 1; el.style.fontSize = fs + "px"; }
 });
-window.render = () => {};
-document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)))).then(() => { fitAll(); window.READY = true; });
+/* animation (board.html?s=...&anim=1) : boucle parfaite de LOOP secondes, rendue image par image */
+const LOOP = 24; window.TOTAL = LOOP;
+const TAU = Math.PI * 2;
+const its = [...document.querySelectorAll(".it, .box")], ims = its.map(e => e.querySelector(".ph img"));
+const prs = [...document.querySelectorAll(".pr")], sigs = [...document.querySelectorAll(".sig")], uls = [...document.querySelectorAll(".ul")];
+const m3 = document.querySelector(".m3 .n"), logo = document.querySelector(".logo");
+const bump = (u, w) => (u >= 0 && u < w) ? Math.sin(Math.PI * u / w) : 0;
+window.render = t => {
+  t = ((t % LOOP) + LOOP) % LOOP; const a = TAU * t / LOOP;
+  const n = its.length, slot = LOOP / n;
+  its.forEach((e, i) => {
+    const im = ims[i]; if (!im) return;
+    const on = bump((t - i * slot + LOOP) % LOOP, 1.6);           /* chaque produit passe en avant une fois par boucle */
+    const base = im.style.transform.replace(/ ?translateY\([^)]*\) rotate\([^)]*\) scale\([^)]*\)/, "");
+    im.style.transform = `${base} translateY(${Math.sin(a * 2 + i * 1.3) * 5 - on * 10}px) rotate(${Math.sin(a + i * .9) * 1.4 + on * -3}deg) scale(${1 + on * .1})`.trim();
+    const p = e.querySelector(".pr"); if (p) { p.style.transform = `scale(${1 + on * .14})`; p.style.transformOrigin = e.classList.contains("box") ? "100% 50%" : "50% 50%"; }
+  });
+  sigs.forEach((g, i) => g.style.transform = `rotate(${-10 + Math.sin(a * 3 + i) * 3}deg) scale(${1 + Math.sin(a * 3 + i) * .05})`);
+  uls.forEach((u, i) => { const ph = ((t / LOOP) * 2 + i * .13) % 1; u.style.width = (170 * (ph < .12 ? ph / .12 : 1)) + "px"; });
+  if (m3) { const k = bump(t % 6, .7); m3.style.transform = `scale(${1 + k * .22}) rotate(${-k * 6}deg)`; m3.style.display = "inline-block"; }
+  if (logo) logo.style.transform = `rotate(${Math.sin(a) * 5}deg)`;
+};
+if (!new URLSearchParams(location.search).get("anim")) window.render = () => {};
+document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)))).then(() => { fitAll(); window.render(0); window.READY = true; });
 </script></body></html>
