@@ -4,6 +4,7 @@ CRISPY CHICKEN - MENUS ÉCRANS (nouvelle version claire du 15/12)
 Écran 2 : Burgers, Family Packs, Crousti, Wraps, Accompagnements
 
 Ce qui change : fond clair, photos et noms plus grands, prix en grand, plus d'animation.
+Naans et Burgers : mention « En menu +3 € frites + boisson » à côté du titre.
 
 IMAGE FIXE EN VIDÉO (pour les télés qui ne lisent que des vidéos)
   Ecran1_Menu_TV_fixe.mp4 / Ecran2_Menu_TV_fixe.mp4

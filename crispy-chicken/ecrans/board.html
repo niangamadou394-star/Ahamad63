@@ -19,6 +19,10 @@ body{background:var(--bg);color:var(--ink);font-family:Bold,sans-serif;position:
 .ttl{font-family:Brush;font-size:76px;line-height:1;white-space:nowrap;letter-spacing:.5px}
 .ttl em{font-style:normal;color:var(--red)}
 .ttl small{font-family:Txt;font-weight:700;font-size:21px;letter-spacing:.06em;text-transform:uppercase;color:#5d5246;margin-left:22px;vertical-align:14px}
+.m3{position:absolute;right:0;top:6px;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.m3 .b{font-family:Brush;font-size:44px;line-height:1;transform:rotate(-4deg)}
+.m3 .n{font-family:Cond;font-size:82px;line-height:1;color:var(--red)}.m3 .n i{font-style:normal;font-size:46px;vertical-align:28px;margin-left:2px}
+.m3 .t{font-family:Txt;font-weight:800;font-size:22px;line-height:1.12;text-transform:uppercase;letter-spacing:.04em;border-left:4px solid var(--yel);padding-left:12px}
 .ul{width:170px;height:7px;border-radius:4px;background:var(--yel);margin:4px 0 0 4px}
 .grid{display:grid;column-gap:18px;row-gap:10px;margin-top:6px}
 .it{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;min-width:0}
@@ -54,6 +58,7 @@ const src = n => `../site/img/p/${n}.webp`;
 /* descriptions courtes pour l'écran (le détail complet reste sur le site) */
 const SH = { "Naan Tenders": "3 tenders de poulet", "Naan Tenders/Steak": "2 steaks, 1 tender", "Naan Steak": "3 steaks hachés", "Naan Mix": "2 tenders, 1 steak, 1 œuf", "Naan Tikka": "Poulet mariné Tikka", "Naan Curry": "Poulet mariné Curry", "Naan Suprême": "3 steaks, 1 œuf", "Naan Dynamite Crispy": "2 tenders, 1 steak, galette, sauce Dynamite", "Naan Farmer": "2 steaks, 1 tender", "Cheese Naan": "Naan maison au fromage" };
 const NAAN = it => { const m = /^Naan (.+)$/.exec(it.n); return m ? ["Naan", m[1]] : ["", it.n]; };
+const M3 = `<div class="m3"><span class="b">En menu</span><span class="n">+3<i>€</i></span><span class="t">Frites<br>+ boisson</span></div>`;
 const T = (a, b, small) => `<div class="ttl">${a}${b ? ` <em>${b}</em>` : ""}${small ? `<small>${small}</small>` : ""}</div><div class="ul"></div>`;
 const ITEMS = (items, o) => `<div class="grid${o.h ? " h" : ""}" style="grid-template-columns:repeat(${o.cols},1fr)">${items.map((it, k) => {
   const [pre, nm] = o.naan ? NAAN(it) : ["", it.n];
@@ -69,14 +74,14 @@ let h = "";
 if (KEY === "naans") {
   const W = cat("wings");
   const box = (t, its, im) => `<div class="box"><div class="ph"><img src="${src(im)}" alt=""></div><div class="rows-w" style="flex:1"><div class="bt">${t}</div>${ROWS(its, { h: 64, f: 40, p: 54 })}</div></div>`;
-  h += Z(30, 14, 1300, T("Nos Naans", "Spéciaux", "Cuit au tandoor · cheddar · légumes · sauce au choix") + ITEMS(cat("naans"), { cols: 5, ph: 150, naan: 1, ds: true, fs: 42 }));
+  h += Z(30, 14, 1300, T("Nos Naans", "Spéciaux", "Sauce au choix") + M3 + ITEMS(cat("naans"), { cols: 5, ph: 150, naan: 1, ds: true, fs: 42 }));
   h += Z(30, 790, 1300, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">${box("Box Wings", W.filter(x => /Wings/.test(x.n)), "wings-cc")}${box("Box Tenders", W.filter(x => /Tenders/.test(x.n)), "tenders-cc")}</div>`);
   h += Z(1360, 14, 410, T("Nos", "Menus"));
   h += Z(1360, 112, 535, `<div style="font-family:Txt;font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#5d5246">Boisson comprise dans tous nos menus</div>` + ITEMS(cat("formules"), { cols: 2, ph: 140, ds: it => it.d, fs: 40 }));
   h += Z(1360, 800, 255, T("Desserts", "").replace('class="ttl"', 'class="ttl" style="font-size:58px"') + ROWS(cat("desserts"), { h: 64, f: 28, p: 42 }));
   h += Z(1640, 800, 255, T("Boissons", "").replace('class="ttl"', 'class="ttl" style="font-size:58px"') + ROWS(cat("boissons"), { h: 64, f: 28, p: 42 }));
 } else {
-  h += Z(30, 14, 1250, T("Nos", "Burgers") + ITEMS(cat("burgers"), { cols: 5, ph: 200, fs: 40, w: 1 }));
+  h += Z(30, 14, 1250, T("Nos", "Burgers") + M3 + ITEMS(cat("burgers"), { cols: 5, ph: 200, fs: 40, w: 1 }));
   h += Z(30, 480, 1250, T("Family", "Packs", "Pour partager") + ITEMS(cat("family"), { cols: 3, ph: 175, ds: it => it.d, fs: 40, w: 1, h: 1 }));
   h += Z(30, 790, 1250, T("Crousti", "", "Riz thaï · poulet croustillant · sauce maison") + ITEMS(cat("crousty"), { cols: 3, ph: 175, fs: 44, sc: [0.72, 0.86, 1], h: 1 }));
   h += Z(1310, 14, 470, T("Nos", "Wraps"));
