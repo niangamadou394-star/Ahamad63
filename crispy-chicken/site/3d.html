@@ -50,10 +50,10 @@ model-viewer::part(default-poster){background-size:contain;background-position:c
 <nav class="pick" id="pick"></nav>
 <script src="menu.js"></script>
 <script>
-/* plats disponibles en 3D : fichier 3d/<photo>.glb, taille réelle en mètres (plus grande dimension) */
-const PLATS = [["burgers", "Crispy Burger", .13], ["naans", "Naan Dynamite Crispy", .24], ["family", "Family Box Tenders", .2]];
+/* plats disponibles en 3D : fichier 3d/<photo>.glb (déjà à taille réelle), et le côté montré en premier */
+const PLATS = [["burgers", "Crispy Burger", "0deg"], ["naans", "Naan Dynamite Crispy", "90deg"], ["family", "Family Box Tenders", "90deg"]];
 const M = window.CC_MENU, esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const L = PLATS.map(([c, n, size]) => { const cat = M.find(x => x.id === c), it = cat.items.find(x => x.n === n); return { ...it, cat: cat.titre, size }; });
+const L = PLATS.map(([c, n, face]) => { const cat = M.find(x => x.id === c), it = cat.items.find(x => x.n === n); return { ...it, cat: cat.titre, face }; });
 const P = p => { const [e, c] = p.toFixed(2).split("."); return `<span class="pz"><b>${e}</b><i>€</i><sup>${c}</sup></span>`; };
 const mv = document.getElementById("mv"), $ = id => document.getElementById(id);
 let cur = null;
@@ -62,7 +62,7 @@ function show(img) {
   $("cat").textContent = cur.cat; $("nm").textContent = cur.n; $("pr").innerHTML = P(cur.p);
   document.title = `${cur.n} en 3D · Crispy Chicken`;
   $("pick").innerHTML = L.map(x => `<a href="?p=${x.img}" data-p="${x.img}" class="${x === cur ? "on" : ""}">${esc(x.n)}</a>`).join("");
-  mv.poster = `img/p/${cur.img}.webp`; mv.alt = cur.n;
+  mv.poster = `img/p/${cur.img}.webp`; mv.cameraOrbit = `${cur.face} 75deg auto`; mv.alt = cur.n;
   const glb = `3d/${cur.img}.glb`;
   fetch(glb, { method: "HEAD" }).then(r => { const ok = r.ok;
     $("soon").style.display = ok ? "none" : "block"; $("hint").style.display = ok ? "block" : "none";
