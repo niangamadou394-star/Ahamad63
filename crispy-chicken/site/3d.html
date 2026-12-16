@@ -62,14 +62,13 @@ function show(img) {
   $("cat").textContent = cur.cat; $("nm").textContent = cur.n; $("pr").innerHTML = P(cur.p);
   document.title = `${cur.n} en 3D · Crispy Chicken`;
   $("pick").innerHTML = L.map(x => `<a href="?p=${x.img}" data-p="${x.img}" class="${x === cur ? "on" : ""}">${esc(x.n)}</a>`).join("");
-  mv.scale = "1 1 1"; mv.poster = `img/p/${cur.img}.webp`; mv.alt = cur.n;
+  mv.poster = `img/p/${cur.img}.webp`; mv.alt = cur.n;
   const glb = `3d/${cur.img}.glb`;
   fetch(glb, { method: "HEAD" }).then(r => { const ok = r.ok;
     $("soon").style.display = ok ? "none" : "block"; $("hint").style.display = ok ? "block" : "none";
     mv.src = ok ? glb : ""; if (!ok) mv.removeAttribute("src"); }).catch(() => { $("soon").style.display = "block"; });
 }
-/* taille réelle sur la table */
-mv.addEventListener("load", () => { const d = mv.getDimensions(), m = Math.max(d.x, d.y, d.z) || 1, k = cur.size / m; mv.scale = `${k} ${k} ${k}`; mv.updateFraming && mv.updateFraming(); });
+/* les fichiers 3D sont déjà à la taille réelle (mètres) : posés sur la table à la bonne taille */
 $("pick").addEventListener("click", e => { const a = e.target.closest("a[data-p]"); if (!a) return; e.preventDefault(); history.replaceState(null, "", "?p=" + a.dataset.p); show(a.dataset.p); });
 show(new URLSearchParams(location.search).get("p"));
 </script>
