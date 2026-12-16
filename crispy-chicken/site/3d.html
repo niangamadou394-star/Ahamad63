@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crispy Chicken en 3D · Voir le plat sur votre table</title>
+<meta name="description" content="Scannez, tournez autour du plat et posez-le sur votre table en réalité augmentée.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5ECDD">
+<link rel="icon" href="img/favicon.png">
+<link href="fonts/roboto.css" rel="stylesheet">
+<style>
+@font-face{font-family:Brush;src:url(fonts/KaushanScript.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cond;src:url(fonts/Anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:WH;src:url(fonts/lilita-one-latin.woff2) format("woff2");font-display:swap}
+:root{--bg:#F5ECDD;--ink:#1C1712;--muted:#5d5246;--red:#D3261B;
+ --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--grain),radial-gradient(ellipse 70% 50% at 50% 45%,#fff8ec,transparent 70%),var(--bg);color:var(--ink);font-family:Roboto,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100svh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:.6rem}.brand img{width:42px;height:42px}
+.brand b{font-family:WH,sans-serif;font-weight:400;font-size:1.15rem;line-height:.9;text-transform:uppercase}.brand b span{display:block}.brand b span+span{color:var(--red)}
+.back{font-family:WH,sans-serif;font-size:1rem;text-transform:uppercase}
+.top{padding:4px 20px 0;text-align:center}
+.top small{display:block;font-family:Brush,cursive;font-size:1.5rem;color:var(--red);line-height:1;rotate:-3deg}
+.top h1{font-family:WH,sans-serif;font-weight:400;font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;text-transform:uppercase;margin-top:.2rem}
+.pz{font-family:Cond,Impact,sans-serif;color:var(--red);line-height:1;display:inline-flex;align-items:flex-start;font-size:2.6rem;margin-top:.3rem}
+.pz i{font-style:normal;font-size:.52em;margin:.1em .04em 0}.pz sup{font-size:.52em;margin-top:.1em}
+model-viewer{flex:1;width:100%;min-height:52svh;--poster-color:transparent;--progress-bar-color:var(--red)}
+.ar{display:block;margin:0 auto;background:none;border:0;cursor:pointer;font-family:WH,sans-serif;font-size:1.7rem;text-transform:uppercase;color:var(--red);padding:6px 0}
+.hint{text-align:center;font-size:.85rem;color:var(--muted);padding:0 20px}
+.soon{text-align:center;font-family:Brush,cursive;font-size:1.4rem;color:var(--muted);display:none}
+nav.pick{display:flex;justify-content:center;gap:1.4rem;flex-wrap:wrap;padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+nav.pick a{font-family:WH,sans-serif;font-size:1.05rem;text-transform:uppercase;color:#1c171270}
+nav.pick a.on{color:var(--red)}
+model-viewer::part(default-poster){background-size:contain;background-position:center}
+</style>
+<script type="module" src="3d/model-viewer.min.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="img/icone.svg" alt=""><b><span>Crispy</span><span>Chicken</span></b></a><a class="back" href="index.html#carte">La carte</a></header>
+<div class="top"><small id="cat"></small><h1 id="nm"></h1><div id="pr"></div></div>
+<model-viewer id="mv" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="25deg" shadow-intensity="1" shadow-softness=".8" exposure="1.05" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed" interaction-prompt="none" alt="">
+  <button slot="ar-button" class="ar">Voir sur ma table</button>
+</model-viewer>
+<p class="soon" id="soon">La version 3D de ce plat arrive bientôt.</p>
+<p class="hint" id="hint">Tournez autour du plat avec le doigt. Sur téléphone, touchez « Voir sur ma table » puis visez la table.</p>
+<nav class="pick" id="pick"></nav>
+<script src="menu.js"></script>
+<script>
+/* plats disponibles en 3D : fichier 3d/<photo>.glb, taille réelle en mètres (plus grande dimension) */
+const PLATS = [["burgers", "Crispy Burger", .13], ["naans", "Naan Dynamite Crispy", .24], ["family", "Family Box Tenders", .2]];
+const M = window.CC_MENU, esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const L = PLATS.map(([c, n, size]) => { const cat = M.find(x => x.id === c), it = cat.items.find(x => x.n === n); return { ...it, cat: cat.titre, size }; });
+const P = p => { const [e, c] = p.toFixed(2).split("."); return `<span class="pz"><b>${e}</b><i>€</i><sup>${c}</sup></span>`; };
+const mv = document.getElementById("mv"), $ = id => document.getElementById(id);
+let cur = null;
+function show(img) {
+  cur = L.find(x => x.img === img) || L[0];
+  $("cat").textContent = cur.cat; $("nm").textContent = cur.n; $("pr").innerHTML = P(cur.p);
+  document.title = `${cur.n} en 3D · Crispy Chicken`;
+  $("pick").innerHTML = L.map(x => `<a href="?p=${x.img}" data-p="${x.img}" class="${x === cur ? "on" : ""}">${esc(x.n)}</a>`).join("");
+  mv.scale = "1 1 1"; mv.poster = `img/p/${cur.img}.webp`; mv.alt = cur.n;
+  const glb = `3d/${cur.img}.glb`;
+  fetch(glb, { method: "HEAD" }).then(r => { const ok = r.ok;
+    $("soon").style.display = ok ? "none" : "block"; $("hint").style.display = ok ? "block" : "none";
+    mv.src = ok ? glb : ""; if (!ok) mv.removeAttribute("src"); }).catch(() => { $("soon").style.display = "block"; });
+}
+/* taille réelle sur la table */
+mv.addEventListener("load", () => { const d = mv.getDimensions(), m = Math.max(d.x, d.y, d.z) || 1, k = cur.size / m; mv.scale = `${k} ${k} ${k}`; mv.updateFraming && mv.updateFraming(); });
+$("pick").addEventListener("click", e => { const a = e.target.closest("a[data-p]"); if (!a) return; e.preventDefault(); history.replaceState(null, "", "?p=" + a.dataset.p); show(a.dataset.p); });
+show(new URLSearchParams(location.search).get("p"));
+</script>
+</body>
+</html>
