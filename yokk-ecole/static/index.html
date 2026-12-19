@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YOKK École">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>YOKK École</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Jost:wght@400;500;600&family=Oswald:wght@500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0A0A0A; --ivoire:#F5F0E6; --doux:#bdb5a6; --or:#D4AF6A; --or-c:#F3E3B8; --or-f:#9C7536;
+  --serif:"Cormorant Garamond",Georgia,serif; --cond:Oswald,"Arial Narrow",sans-serif;
+  --main:Caveat,"Segoe Print",cursive; --txt:Jost,system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noir);color:var(--ivoire);font:18px/1.6 var(--txt);overflow-x:clip;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.w{max-width:640px;margin:0 auto;padding-left:max(6vw,18px,env(safe-area-inset-left,0px));padding-right:max(6vw,18px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:6px}
+a{color:var(--or)}
+
+header{padding-top:calc(env(safe-area-inset-top,0px) + 18px);display:flex;align-items:center;gap:10px}
+header svg{width:34px;height:34px;flex:none}
+header b{font:600 15px/1 var(--txt);letter-spacing:.14em}
+header span{margin-left:auto;font:500 15px var(--cond);color:var(--doux)}
+
+.hero{padding-top:26px}
+.mot{font:italic 600 clamp(56px,17vw,96px)/.9 var(--serif);color:var(--or);margin:0}
+.ou{font:500 17px var(--cond);letter-spacing:.04em;color:var(--doux);margin-top:12px;text-transform:uppercase}
+.ou em{font-style:normal;color:var(--or-c)}
+.etape{font:600 26px/1.1 var(--main);color:var(--or);margin-top:6px}
+h1{font:600 clamp(28px,7.4vw,38px)/1.15 var(--txt);margin:22px 0 0}
+
+.bloc{margin-top:26px}
+.bloc h2{font:600 30px/1 var(--main);color:var(--or);margin:0 0 6px}
+.bloc p{margin:0;font-size:19px}
+.faire p{color:var(--or-c)}
+
+.ecoute{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:44px;color:var(--doux);font-size:16px}
+.ecoute svg{width:22px;height:22px}
+.ecoute[aria-pressed=true]{color:var(--or)}
+
+.fini{display:block;width:100%;margin-top:28px;min-height:64px;border-radius:40px;background:var(--or);
+  color:var(--noir);font:600 20px var(--txt)}
+.fini:active{transform:scale(.98)}
+.fini.ok{background:transparent;color:var(--or);box-shadow:inset 0 0 0 2px var(--or)}
+.bravo{font:600 30px/1.15 var(--main);color:var(--or);text-align:center;margin-top:18px}
+.bravo small{display:block;font:400 16px var(--txt);color:var(--doux);margin-top:4px}
+.wa{display:block;text-align:center;margin-top:16px;min-height:44px;padding-top:10px;font-weight:600;font-size:17px}
+
+.nav{display:flex;justify-content:space-between;margin-top:26px;color:var(--doux);font-size:16px}
+.nav button{min-height:44px;padding:0 4px}
+.nav button:disabled{opacity:.3}
+
+.prog{margin-top:64px}
+.gros{font:600 clamp(64px,22vw,110px)/.9 var(--cond);color:var(--ivoire)}
+.gros small{font-size:.32em;color:var(--doux);margin-left:6px}
+.prog .ou{margin-top:6px}
+.ligne{list-style:none;margin:28px 0 0;padding:0 0 0 22px;position:relative}
+.ligne::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:#2a2620}
+.ligne li{position:relative;padding:0 0 22px}
+.ligne li::before{content:"";position:absolute;left:-21px;top:7px;width:12px;height:12px;border-radius:50%;background:#2a2620}
+.ligne li.fait::before{background:var(--or)}
+.ligne li.ici::before{background:var(--noir);box-shadow:0 0 0 3px var(--or)}
+.ligne b{display:block;font-weight:600;font-size:18px}
+.ligne span{font:500 14px var(--cond);color:var(--doux);letter-spacing:.03em}
+.barre{height:4px;background:#2a2620;border-radius:4px;margin-top:6px;overflow:hidden}
+.barre i{display:block;height:100%;background:var(--or)}
+
+.tout{margin-top:48px}
+.tout>h2{font:600 34px/1 var(--main);color:var(--or);margin:0 0 10px}
+details{border-top:1px solid #221f1a}
+summary{list-style:none;display:flex;gap:14px;align-items:baseline;padding:14px 0;min-height:52px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .n{font:600 20px var(--cond);color:var(--or);width:34px;flex:none}
+summary .t{flex:1;font-weight:500}
+summary .c{font:500 15px var(--cond);color:var(--doux)}
+.lec{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0 10px 48px;min-height:48px;color:var(--doux);font-size:16px}
+.lec i{font-style:normal;width:22px;flex:none;color:var(--or)}
+.lec.fait{color:var(--ivoire)}
+.lec.ici{color:var(--or)}
+
+.pied{margin-top:56px;padding-bottom:40px;font-size:15px;color:var(--doux)}
+.pied h2{font:600 26px/1 var(--main);color:var(--or);margin:0 0 6px}
+.pied p{margin:0 0 14px}
+.raz{font-size:14px;text-decoration:underline;color:#7d766b;min-height:44px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="w">
+  <header>
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="yg" gradientUnits="userSpaceOnUse" x1="40" y1="180" x2="160" y2="20"><stop offset="0" stop-color="#9C7536"/><stop offset=".55" stop-color="#D4AF6A"/><stop offset="1" stop-color="#F3E3B8"/></linearGradient></defs>
+      <path d="M64 176 C58 150 62 124 74 104 C78 98 80 94 82 88 L118 88 C120 94 122 98 126 104 C138 124 142 150 136 176 Z" fill="url(#yg)"/>
+      <g fill="none" stroke="url(#yg)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 92 C82 78 68 66 50 58" stroke-width="13"/><path d="M110 92 C118 78 132 66 150 58" stroke-width="13"/>
+      <path d="M66 68 L60 46" stroke-width="9"/><path d="M58 62 L34 64" stroke-width="9"/>
+      <path d="M134 68 L140 46" stroke-width="9"/><path d="M142 62 L166 64" stroke-width="9"/>
+      <path d="M50 58 L40 44" stroke-width="7"/><path d="M150 58 L160 44" stroke-width="7"/></g>
+      <rect x="34" y="180" width="132" height="6" rx="3" fill="#B08A47"/>
+    </svg>
+    <b>YOKK ÉCOLE</b>
+    <span id="hautN">0 / 120</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-live="polite">
+      <p class="mot" id="mot">Aujourd'hui</p>
+      <div class="ou" id="ou">Leçon 1 sur 120</div>
+      <div class="etape" id="etape">Le téléphone, ton bureau</div>
+      <h1 id="titre">Un écran d'accueil propre</h1>
+
+      <div class="bloc"><h2>Comprendre</h2><p id="comprendre"></p></div>
+      <div class="bloc faire"><h2>À faire</h2><p id="faire"></p></div>
+
+      <button class="ecoute" id="ecoute" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+        <span id="ecouteT">Écouter la leçon</span>
+      </button>
+
+      <button class="fini" id="fini">J'ai fini cette leçon</button>
+      <div id="apres" hidden>
+        <div class="bravo" id="bravo"></div>
+        <a class="wa" id="wa" hidden target="_blank" rel="noopener">Envoyer mon bilan de la semaine à Amadou sur WhatsApp</a>
+      </div>
+
+      <div class="nav">
+        <button id="prec">‹ Leçon précédente</button>
+        <button id="suiv">Leçon suivante ›</button>
+      </div>
+    </section>
+
+    <section class="prog">
+      <div class="gros" id="gros">0<small>/ 120</small></div>
+      <div class="ou">leçons terminées</div>
+      <ol class="ligne" id="ligne"></ol>
+    </section>
+
+    <section class="tout">
+      <h2>Tout le programme</h2>
+      <div id="semaines"></div>
+    </section>
+
+    <section class="pied">
+      <h2>Comment ça marche</h2>
+      <p>Une leçon par jour, du lundi au vendredi, entre 30 et 45 minutes. Le samedi, refais l'exercice le plus difficile de la semaine. Le dimanche, repos.</p>
+      <p>Tu as raté un jour ? Pas grave. Reprends simplement là où tu t'es arrêtée.</p>
+      <h2>Mettre l'appli sur ton écran</h2>
+      <p>Android (Chrome) : touche les 3 petits points en haut à droite, puis « Ajouter à l'écran d'accueil ».<br>
+         iPhone (Safari) : touche le bouton Partager, puis « Sur l'écran d'accueil ».</p>
+      <p>Ta progression est gardée sur ce téléphone.</p>
+      <button class="raz" id="raz">Tout recommencer à zéro</button>
+    </section>
+  </main>
+</div>
+
+<script src="programme.js"></script>
+<script>
+{
+  const CLE = "yokkecole.v1";
+  const L = [];
+  SEMAINES.forEach((s, si) => s.j.forEach((j, ji) => L.push({ id: (si + 1) + "-" + (ji + 1), s: si + 1, j: ji + 1, st: s.t, t: j[0], c: j[1], f: j[2] })));
+  const N = L.length;
+  const etapeDe = s => ETAPES.findIndex(e => s >= e.s[0] && s <= e.s[1]);
+
+  let E = {};
+  try { E = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) {}
+  E.fait = E.fait || {};
+  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) {} };
+
+  const nbFait = () => L.filter(l => E.fait[l.id]).length;
+  const premiere = () => { const i = L.findIndex(l => !E.fait[l.id]); return i < 0 ? N - 1 : i; };
+  let cur = premiere();
+
+  const $ = id => document.getElementById(id);
+  const auj = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+
+  function afficher() {
+    const l = L[cur], fait = !!E.fait[l.id], estPremiere = cur === premiere() && !fait;
+    $("mot").textContent = estPremiere ? "Aujourd'hui" : fait ? "Terminée" : "Plus tard";
+    $("ou").innerHTML = "Leçon <em>" + (cur + 1) + "</em> sur " + N + " · semaine " + l.s + ", jour " + l.j;
+    $("etape").textContent = "Étape " + (etapeDe(l.s) + 1) + " · " + ETAPES[etapeDe(l.s)].n;
+    $("titre").textContent = l.t;
+    $("comprendre").textContent = l.c;
+    $("faire").textContent = l.f;
+
+    $("fini").textContent = fait ? "✓ Terminée (annuler)" : "J'ai fini cette leçon";
+    $("fini").classList.toggle("ok", fait);
+    $("apres").hidden = !fait;
+    if (fait) {
+      const fin = nbFait() === N;
+      $("bravo").innerHTML = fin ? "Programme terminé. Bravo !<small>Tu as fait les 120 leçons.</small>"
+        : "Bravo !<small>" + (E.fait[l.id] === auj() ? "La suite demain, ou maintenant si tu as le temps." : "Leçon déjà faite.") + "</small>";
+      const finSem = l.j === 5;
+      $("wa").hidden = !finSem;
+      if (finSem) {
+        const sem = SEMAINES[l.s - 1];
+        const txt = "Salam Amadou, j'ai fini la semaine " + l.s + " de YOKK École (" + sem.t + "). " + nbFait() + " leçons sur " + N + ". Ce que j'ai retenu : ";
+        $("wa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
+      }
+    }
+    $("prec").disabled = cur === 0;
+    $("suiv").disabled = cur === N - 1;
+    progression();
+  }
+
+  function progression() {
+    const n = nbFait();
+    $("hautN").textContent = n + " / " + N;
+    $("gros").innerHTML = n + "<small>/ " + N + "</small>";
+    const ici = etapeDe(L[premiere()].s);
+    $("ligne").innerHTML = ETAPES.map((e, i) => {
+      const ls = L.filter(l => l.s >= e.s[0] && l.s <= e.s[1]);
+      const f = ls.filter(l => E.fait[l.id]).length;
+      const cls = f === ls.length ? "fait" : i === ici ? "ici" : "";
+      return '<li class="' + cls + '"><b>' + e.n + '</b><span>SEMAINES ' + e.s[0] + " À " + e.s[1] + " · " + f + " / " + ls.length +
+        '</span><div class="barre"><i style="width:' + Math.round(f / ls.length * 100) + '%"></i></div></li>';
+    }).join("");
+
+    const ouvertes = [...document.querySelectorAll("#semaines details[open]")].map(d => d.dataset.s);
+    $("semaines").innerHTML = SEMAINES.map((s, si) => {
+      const ls = L.filter(l => l.s === si + 1), f = ls.filter(l => E.fait[l.id]).length;
+      const open = ouvertes.includes(String(si + 1)) || (!ouvertes.length && L[cur].s === si + 1);
+      return '<details data-s="' + (si + 1) + '"' + (open ? " open" : "") + '><summary><span class="n">' + (si + 1) +
+        '</span><span class="t">' + s.t + '</span><span class="c">' + f + "/5</span></summary>" +
+        ls.map(l => { const k = L.indexOf(l); return '<button class="lec' + (E.fait[l.id] ? " fait" : "") + (k === cur ? " ici" : "") +
+          '" data-k="' + k + '"><i>' + (E.fait[l.id] ? "✓" : k === cur ? "›" : "") + "</i>" + l.t + "</button>"; }).join("") +
+        "</details>";
+    }).join("");
+  }
+
+  function aller(k) { arreter(); cur = Math.max(0, Math.min(N - 1, k)); afficher(); document.querySelector(".hero").scrollIntoView({ behavior: "smooth" }); }
+
+  $("fini").onclick = () => {
+    const l = L[cur];
+    if (E.fait[l.id]) delete E.fait[l.id]; else E.fait[l.id] = auj();
+    sauver(); afficher();
+    try { if (navigator.vibrate && E.fait[l.id]) navigator.vibrate(30); } catch (e) {}
+  };
+  $("prec").onclick = () => aller(cur - 1);
+  $("suiv").onclick = () => aller(cur + 1);
+  $("semaines").onclick = e => { const b = e.target.closest(".lec"); if (b) aller(+b.dataset.k); };
+  $("raz").onclick = () => {
+    const b = $("raz");
+    if (b.dataset.sur) { E = { fait: {} }; sauver(); cur = 0; delete b.dataset.sur; b.textContent = "Tout recommencer à zéro"; afficher(); }
+    else { b.dataset.sur = 1; b.textContent = "Sûre ? Toucher encore pour tout effacer"; setTimeout(() => { delete b.dataset.sur; b.textContent = "Tout recommencer à zéro"; }, 4000); }
+  };
+
+  /* lecture à voix haute, si le téléphone la propose */
+  const voix = window.speechSynthesis;
+  function arreter() { try { voix && voix.cancel(); } catch (e) {} $("ecoute").setAttribute("aria-pressed", "false"); $("ecouteT").textContent = "Écouter la leçon"; }
+  if (voix && window.SpeechSynthesisUtterance) {
+    $("ecoute").hidden = false;
+    $("ecoute").onclick = () => {
+      if ($("ecoute").getAttribute("aria-pressed") === "true") return arreter();
+      const l = L[cur];
+      const u = new SpeechSynthesisUtterance(l.t + ". Comprendre. " + l.c + " À faire. " + l.f);
+      u.lang = "fr-FR"; u.rate = .95;
+      const fr = voix.getVoices().find(v => /^fr/i.test(v.lang)); if (fr) u.voice = fr;
+      u.onend = arreter; u.onerror = arreter;
+      voix.cancel(); voix.speak(u);
+      $("ecoute").setAttribute("aria-pressed", "true"); $("ecouteT").textContent = "Arrêter la lecture";
+    };
+  }
+
+  afficher();
+}
+</script>
+</body>
+</html>
