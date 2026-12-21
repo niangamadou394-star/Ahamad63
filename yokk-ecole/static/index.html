@@ -66,6 +66,23 @@ h1{font:600 clamp(28px,7.4vw,38px)/1.15 var(--txt);margin:22px 0 0}
 .nav button{min-height:44px;padding:0 4px}
 .nav button:disabled{opacity:.3}
 
+.salut{font:600 28px/1 var(--main);color:var(--or-c);margin:0 0 4px}
+.edt{margin-top:64px}
+.edt>h2,.tout>h2{font:600 34px/1 var(--main);color:var(--or);margin:0 0 4px}
+.edt .sous{color:var(--doux);font-size:16px;margin:0 0 18px}
+.heure{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.heure label{font-size:17px}
+.heure input{font:600 22px var(--cond);color:var(--noir);background:var(--or-c);border:0;border-radius:10px;padding:8px 12px;min-height:48px}
+.jours{list-style:none;margin:0;padding:0}
+.jours li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid #221f1a}
+.jours li.auj{background:linear-gradient(90deg,rgba(212,175,106,.10),transparent)}
+.jours .j{font:600 20px var(--cond);color:var(--or);text-transform:uppercase;letter-spacing:.03em}
+.jours .h{font:500 16px var(--cond);color:var(--doux);grid-column:1}
+.jours .q{grid-column:2;grid-row:1/span 2}
+.jours .q b{display:block;font-weight:600}
+.jours .q span{color:var(--doux);font-size:16px}
+.agenda{display:block;width:100%;margin-top:22px;min-height:56px;border-radius:40px;box-shadow:inset 0 0 0 2px var(--or);color:var(--or);font:600 18px var(--txt)}
+.edt .note{color:var(--doux);font-size:15px;margin-top:12px}
 .prog{margin-top:64px}
 .gros{font:600 clamp(64px,22vw,110px)/.9 var(--cond);color:var(--ivoire)}
 .gros small{font-size:.32em;color:var(--doux);margin-left:6px}
@@ -82,7 +99,7 @@ h1{font:600 clamp(28px,7.4vw,38px)/1.15 var(--txt);margin:22px 0 0}
 .barre i{display:block;height:100%;background:var(--or)}
 
 .tout{margin-top:48px}
-.tout>h2{font:600 34px/1 var(--main);color:var(--or);margin:0 0 10px}
+.tout>h2{margin-bottom:10px}
 details{border-top:1px solid #221f1a}
 summary{list-style:none;display:flex;gap:14px;align-items:baseline;padding:14px 0;min-height:52px;cursor:pointer}
 summary::-webkit-details-marker{display:none}
@@ -121,6 +138,7 @@ summary .c{font:500 15px var(--cond);color:var(--doux)}
 
   <main>
     <section class="hero" aria-live="polite">
+      <p class="salut">Salam Ndeye Fatou,</p>
       <p class="mot" id="mot">Aujourd'hui</p>
       <div class="ou" id="ou">Leçon 1 sur 120</div>
       <div class="etape" id="etape">Le téléphone, ton bureau</div>
@@ -144,6 +162,18 @@ summary .c{font:500 15px var(--cond);color:var(--doux)}
         <button id="prec">‹ Leçon précédente</button>
         <button id="suiv">Leçon suivante ›</button>
       </div>
+    </section>
+
+    <section class="edt">
+      <h2>Mon emploi du temps</h2>
+      <p class="sous">La même heure chaque jour, c'est le secret pour tenir.</p>
+      <div class="heure">
+        <label for="hLecon">Mon heure de leçon</label>
+        <input type="time" id="hLecon" value="10:00">
+      </div>
+      <ul class="jours" id="jours"></ul>
+      <button class="agenda" id="agenda">Ajouter les rappels à mon agenda</button>
+      <p class="note" id="agNote">Ton téléphone te préviendra 10 minutes avant chaque séance.</p>
     </section>
 
     <section class="prog">
@@ -278,6 +308,54 @@ summary .c{font:500 15px var(--cond);color:var(--doux)}
       $("ecoute").setAttribute("aria-pressed", "true"); $("ecouteT").textContent = "Arrêter la lecture";
     };
   }
+
+  /* emploi du temps */
+  const PLAN = [
+    ["Lundi", 0, "Leçon du jour", "Lire, comprendre, faire l'exercice"],
+    ["Mardi", 0, "Leçon du jour", "Lire, comprendre, faire l'exercice"],
+    ["Mercredi", 0, "Leçon du jour", "Lire, comprendre, faire l'exercice"],
+    ["Jeudi", 0, "Leçon du jour", "Lire, comprendre, faire l'exercice"],
+    ["Vendredi", 0, "Leçon du jour", "Dernière leçon de la semaine"],
+    ["Samedi", 0, "Révision", "Refaire l'exercice le plus difficile, puis envoyer le bilan à Amadou"],
+    ["Dimanche", 20, "Repos et point avec Amadou", "20 minutes au téléphone : ce qui a marché, ce qui a bloqué"]
+  ];
+  let H = "10:00";
+  try { H = localStorage.getItem("yokkecole.heure") || H; } catch (e) {}
+  $("hLecon").value = H;
+  const plus = (h, min) => { const [a, b] = h.split(":").map(Number); const t = a * 60 + b + min; return String(Math.floor(t / 60) % 24).padStart(2, "0") + "h" + String(t % 60).padStart(2, "0"); };
+  const fmt = h => h.replace(":", "h");
+  function edt() {
+    const j = (new Date().getDay() + 6) % 7;
+    $("jours").innerHTML = PLAN.map((p, i) => {
+      const h = p[1] ? "20h00" : fmt(H) + " - " + plus(H, i === 5 ? 60 : 45);
+      return '<li' + (i === j ? ' class="auj"' : '') + '><span class="j">' + p[0] + '</span><span class="h">' + h +
+        '</span><span class="q"><b>' + p[2] + '</b><span>' + p[3] + '</span></span></li>';
+    }).join("");
+  }
+  $("hLecon").onchange = e => { H = e.target.value || "10:00"; try { localStorage.setItem("yokkecole.heure", H); } catch (x) {} edt(); };
+  edt();
+
+  /* fichier agenda (.ics) : Dakar reste en UTC toute l'année, donc heures en Z */
+  $("agenda").onclick = () => {
+    const d = new Date(), pad = n => String(n).padStart(2, "0");
+    const lundi = new Date(d); lundi.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    const jour = k => { const x = new Date(lundi); x.setDate(lundi.getDate() + k); return x.getFullYear() + pad(x.getMonth() + 1) + pad(x.getDate()); };
+    const hh = H.replace(":", "") + "00";
+    const fin = (h, m) => { const [a, b] = h.split(":").map(Number); const t = a * 60 + b + m; return pad(Math.floor(t / 60) % 24) + pad(t % 60) + "00"; };
+    const ev = (uid, k, deb, f, titre, rr) => ["BEGIN:VEVENT", "UID:" + uid + "@yokk-ecole", "DTSTAMP:" + jour(0) + "T000000Z",
+      "DTSTART:" + jour(k) + "T" + deb + "Z", "DTEND:" + jour(k) + "T" + f + "Z",
+      "RRULE:" + rr, "SUMMARY:" + titre, "DESCRIPTION:https://yokk-ecole.onrender.com",
+      "BEGIN:VALARM", "TRIGGER:-PT10M", "ACTION:DISPLAY", "DESCRIPTION:" + titre, "END:VALARM", "END:VEVENT"];
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//YOKK//Ecole//FR",
+      ...ev("lecon", 0, hh, fin(H, 45), "YOKK École - Leçon du jour", "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"),
+      ...ev("revision", 5, hh, fin(H, 60), "YOKK École - Révision et bilan à Amadou", "FREQ=WEEKLY;BYDAY=SA"),
+      ...ev("point", 6, "200000", "202000", "Point de la semaine avec Amadou", "FREQ=WEEKLY;BYDAY=SU"),
+      "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "yokk-ecole-emploi-du-temps.ics"; document.body.appendChild(a); a.click(); a.remove();
+    $("agNote").textContent = "Fichier téléchargé : ouvre-le et choisis Agenda pour enregistrer les rappels.";
+  };
 
   afficher();
 }
