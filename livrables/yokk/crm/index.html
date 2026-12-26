@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM YOKK</title>
+<meta name="claude:search" content="Un CRM d'agence en noir et or avec un pipeline commercial en 3D : chaque client est une pièce d'or posée sur la colonne de son étape, de prospect à signé. On ajoute ses contacts, on suit la valeur des affaires, les prochaines actions et les relances en retard, on note l'historique et on prépare un mail de relance. Proche d'un Pipedrive ou d'un HubSpot simplifié.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0A09;--ink:#F2ECE1;--mut:#a39a8b;--g:#D4AF6A;--gl:#F3E3B8;--line:#f2ece11c;--soft:#171513;--ok:#6fbf85;--bad:#e07a62}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{position:relative;height:min(78vh,760px);min-height:520px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 60% 75%,#3a2b1255,#0B0A09 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+.over{position:absolute;left:0;top:0;padding:34px clamp(16px,4vw,48px);pointer-events:none;max-width:560px}
+.over .k{font-family:"Caveat Brush";color:var(--g);font-size:30px;line-height:1}
+.over h1{font-size:clamp(40px,6vw,64px);line-height:1;margin:4px 0 8px;font-weight:900;letter-spacing:-.03em}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;margin-top:22px}
+.num{font-variation-settings:"wdth" 62;font-weight:800;line-height:.9;color:var(--g);font-size:clamp(40px,5vw,58px)}
+.kp small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.lbl{position:absolute;transform:translate(-50%,0);font-size:13px;font-weight:700;color:var(--ink);text-align:center;pointer-events:none;white-space:nowrap;text-shadow:0 2px 10px #000}
+.lbl b{display:block;font-variation-settings:"wdth" 62;font-size:22px;color:var(--g)}
+#tip{position:absolute;pointer-events:none;background:#0B0A09dd;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:600;display:none;white-space:nowrap}
+.hint{position:absolute;right:clamp(16px,4vw,48px);bottom:16px;color:var(--mut);font-size:13px;pointer-events:none}
+main{max-width:1240px;margin:0 auto;padding:24px clamp(16px,4vw,32px) 90px}
+.tabs{display:flex;gap:24px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs a{color:var(--mut);text-decoration:none;font-weight:700;padding:12px 0;min-height:44px;flex:none}
+.tabs a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--g)}
+h2{font-size:26px;margin:28px 0 10px;font-weight:800}
+.hand{font-family:"Caveat Brush";color:var(--g);font-weight:400}
+.sub,.note{color:var(--mut)}.note{font-size:13px}
+.kan{display:grid;grid-template-columns:repeat(6,minmax(180px,1fr));gap:22px;overflow-x:auto;padding-bottom:8px}
+.kan h3{font-size:15px;margin:0 0 4px;color:var(--g)}.kan h3 span{color:var(--mut);font-weight:500}
+.it{padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.it b{display:block}.it .meta{font-size:13px;color:var(--mut)}.it.sel b{color:var(--g)}
+.it .late{color:var(--bad)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.list li .t{flex:1 1 220px}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
+.btn{background:var(--g);color:#0B0A09;font-weight:800;padding:11px 18px;border-radius:999px;min-height:44px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:0;border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.form label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+#fiche{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.hist{list-style:none;padding:0;margin:8px 0 0}.hist li{padding:8px 0;border-bottom:1px solid var(--line)}.hist .d{font-size:13px;color:var(--g);font-weight:700}
+.big{font-size:clamp(32px,4vw,46px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+.hide{display:none!important}
+@media(max-width:800px){#fiche{grid-template-columns:minmax(0,1fr)}.hero{height:70vh}.kp{gap:12px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<section class="hero">
+ <canvas id="gl" aria-label="Pipeline YOKK en 3D : une colonne par étape, une pièce d'or par client"></canvas>
+ <div id="labels"></div><div id="tip"></div>
+ <div class="over"><div class="k">YOKK</div><h1>Le pipeline</h1><div class="kp" id="kp"></div></div>
+ <div class="hint">Glisse pour tourner, touche une pièce pour ouvrir la fiche</div>
+</section>
+<main>
+ <nav class="tabs"><a href="#pipeline">Pipeline</a><a href="#relances">Relances</a><a href="#fiche-v">Fiche contact</a><a href="#nouveau">Nouveau contact</a></nav>
+ <section id="v-pipeline"><div class="kan" id="kan"></div></section>
+ <section id="v-relances" class="hide"><h2>À relancer <span class="hand">avant que ça refroidisse</span></h2><ul class="list" id="rel"></ul></section>
+ <section id="v-fiche-v" class="hide"><p class="sub" id="noSel">Choisis un contact dans le pipeline ou sur une pièce en 3D.</p>
+  <div id="fiche" class="hide">
+   <div>
+    <p class="big" id="fName"></p><p class="sub" id="fSub"></p>
+    <div class="form">
+     <label>Nom<input id="eName"></label><label>Entreprise ou activité<input id="eComp"></label>
+     <label>Étape<select id="eStage"></select></label><label>Valeur de l'affaire (F CFA)<input id="eVal" type="number" inputmode="numeric"></label>
+     <label>Zone<select id="eZone"><option>Dakar</option><option>Diaspora</option><option>Autre</option></select></label><label>Service<select id="eSvc"></select></label>
+     <label>E-mail<input id="eMail" type="email"></label><label>Source<input id="eSrc" placeholder="TikTok, bouche-à-oreille…"></label>
+     <label>Prochaine action<input id="eNext"></label><label>Pour le<input id="eDue" type="date"></label>
+    </div>
+    <div class="row"><button class="btn" id="eSave">Enregistrer</button><button class="btn ghost" id="eDel">Supprimer le contact</button><span class="note" id="eNote"></span></div>
+   </div>
+   <div>
+    <h2 style="margin-top:0">Historique</h2>
+    <div class="row" style="margin-top:0"><input id="hIn" placeholder="Appel, rendez-vous, devis envoyé…" style="flex:1 1 200px"><button class="btn ghost" id="hAdd">Noter</button></div>
+    <ul class="hist" id="hist"></ul>
+    <h2>Mail de relance <span class="hand">écrit par Claude</span></h2>
+    <div class="row" style="margin-top:0"><select id="mTone" style="flex:1 1 180px"><option value="relance">Relance douce</option><option value="rdv">Proposer un rendez-vous</option><option value="merci">Remercier après un échange</option></select><button class="btn" id="mGen">Préparer le mail</button></div>
+    <textarea id="mOut" class="hide" aria-label="Mail"></textarea>
+    <div class="row hide" id="mRow"><button class="btn" id="mDraft">Garder en brouillon dans Gmail</button><span class="note" id="mNote"></span></div>
+   </div>
+  </div>
+ </section>
+ <section id="v-nouveau" class="hide"><h2>Nouveau contact</h2>
+  <div class="form"><label>Nom<input id="nName"></label><label>Entreprise ou activité<input id="nComp"></label><label>Étape<select id="nStage"></select></label><label>Valeur estimée (F CFA)<input id="nVal" type="number" inputmode="numeric"></label><label>Zone<select id="nZone"><option>Dakar</option><option>Diaspora</option><option>Autre</option></select></label><label>Service<select id="nSvc"></select></label></div>
+  <div class="row"><button class="btn" id="nAdd">Ajouter au pipeline</button><span class="note" id="nNote"></span></div>
+ </section>
+ <p class="note" id="sync" style="margin-top:40px">Chargement…</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const use=n=>self.claude?.use?self.claude.use(n):Promise.resolve(null);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fr=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
+const F=n=>Number(n||0).toLocaleString('fr-FR')+' F';
+const STAGES=['Prospect','Premier échange','Diagnostic','Proposition','Signé','Perdu'];
+const SVC=['Marque','Site','Vidéos','Pubs','Stratégie','Pack complet'];
+const opt=a=>a.map(x=>`<option>${x}</option>`).join('');
+['eStage','nStage'].forEach(i=>$(i).innerHTML=opt(STAGES));['eSvc','nSvc'].forEach(i=>$(i).innerHTML=opt(SVC));
+let C=[],sel=null,db=null;const local=!self.claude;
+
+// ---------- vues ----------
+const V=['pipeline','relances','fiche-v','nouveau'];
+function route(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'pipeline';V.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))}
+addEventListener('hashchange',route);
+
+function render(){
+ const today=ymd(new Date());
+ const active=C.filter(c=>c.stage!=='Perdu'&&c.stage!=='Signé');
+ const late=C.filter(c=>c.due&&c.due<today&&c.stage!=='Perdu');
+ const won=C.filter(c=>c.stage==='Signé');const closed=won.length+C.filter(c=>c.stage==='Perdu').length;
+ $('kp').innerHTML=[[F(active.reduce((a,c)=>a+Number(c.value||0),0)),'en cours dans le pipeline'],[F(won.reduce((a,c)=>a+Number(c.value||0),0)),'signé'],[active.length,'affaires ouvertes'],[late.length,'relances en retard']].map(([n,l])=>`<div><div class="num">${esc(n)}</div><small>${esc(l)}</small></div>`).join('');
+ $('kan').innerHTML=STAGES.map(s=>{const xs=C.filter(c=>c.stage===s);return `<div><h3>${s} <span>${xs.length}</span></h3>${xs.map(c=>`<div class="it${c.id===sel?' sel':''}" data-id="${esc(c.id)}" tabindex="0"><b>${esc(c.name)}</b><span class="meta">${esc(c.comp||'')}${c.value?' · '+esc(F(c.value)):''}</span>${c.next?`<br><span class="meta${c.due&&c.due<today?' late':''}">${esc(c.next)}${c.due?' · '+esc(fr(c.due)):''}</span>`:''}</div>`).join('')}</div>`}).join('');
+ const rel=C.filter(c=>c.stage!=='Perdu'&&c.stage!=='Signé'&&(c.next||c.due)).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
+ $('rel').innerHTML=rel.map(c=>`<li><span class="t"><b>${esc(c.name)}</b> <span class="note">${esc(c.stage)}</span><br><span class="${c.due&&c.due<today?'late':'note'}" style="${c.due&&c.due<today?'color:var(--bad)':''}">${esc(c.next||'Action à définir')}${c.due?' · '+esc(fr(c.due)):''}</span></span><button class="btn ghost" data-open="${esc(c.id)}">Ouvrir la fiche</button></li>`).join('')||'<li class="note">Rien à relancer.</li>';
+ renderFiche();build3D();
+}
+function renderFiche(){
+ const c=C.find(x=>x.id===sel);$('fiche').classList.toggle('hide',!c);$('noSel').classList.toggle('hide',!!c);if(!c)return;
+ $('fName').textContent=c.name;$('fSub').textContent=[c.comp,c.stage,c.value?F(c.value):''].filter(Boolean).join(' · ');
+ if($('fiche').dataset.id!==c.id){$('fiche').dataset.id=c.id;$('eName').value=c.name||'';$('eComp').value=c.comp||'';$('eStage').value=c.stage;$('eVal').value=c.value||'';$('eZone').value=c.zone||'Dakar';$('eSvc').value=c.svc||SVC[0];$('eMail').value=c.mail||'';$('eSrc').value=c.src||'';$('eNext').value=c.next||'';$('eDue').value=c.due||'';$('mOut').classList.add('hide');$('mRow').classList.add('hide');$('eNote').textContent=''}
+ $('hist').innerHTML=[...(c.hist||[])].reverse().map(h=>`<li><div class="d">${esc(fr(h.d))}</div>${esc(h.t)}</li>`).join('')||'<li class="note">Pas encore d\'historique.</li>';
+}
+function open(id){sel=id;location.hash='fiche-v';render();scrollTo({top:$('v-fiche-v').offsetTop-80,behavior:'smooth'})}
+document.addEventListener('click',e=>{const it=e.target.closest('[data-id]')||e.target.closest('[data-open]');if(it)open(it.dataset.id||it.dataset.open)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.id)open(e.target.dataset.id)});
+
+// ---------- écriture ----------
+const sync=t=>$('sync').textContent=t;
+async function put(c){if(db){await db.doc('crm/'+c.id).set(c);sync('Enregistré')}else{const i=C.findIndex(x=>x.id===c.id);i<0?C.push(c):C[i]=c;try{localStorage.setItem('crm',JSON.stringify(C))}catch(e){}render()}}
+async function del(id){if(db)await db.doc('crm/'+id).delete();else{C=C.filter(x=>x.id!==id);render()}}
+$('nAdd').onclick=async()=>{const n=$('nName').value.trim();if(!n){$('nNote').textContent='Le nom est obligatoire.';return}
+ const c={id:Math.random().toString(36).slice(2,10),name:n,comp:$('nComp').value.trim(),stage:$('nStage').value,value:Number($('nVal').value)||0,zone:$('nZone').value,svc:$('nSvc').value,hist:[{d:ymd(new Date()),t:'Contact ajouté au CRM'}],created:ymd(new Date())};
+ try{await put(c);['nName','nComp','nVal'].forEach(i=>$(i).value='');$('nNote').textContent=n+' est dans le pipeline.';sel=c.id}catch(e){$('nNote').textContent='Échec de l\'enregistrement.'}};
+$('eSave').onclick=async()=>{const c=C.find(x=>x.id===sel);if(!c)return;const o=JSON.parse(JSON.stringify(c));const prev=o.stage;
+ Object.assign(o,{name:$('eName').value.trim()||o.name,comp:$('eComp').value.trim(),stage:$('eStage').value,value:Number($('eVal').value)||0,zone:$('eZone').value,svc:$('eSvc').value,mail:$('eMail').value.trim(),src:$('eSrc').value.trim(),next:$('eNext').value.trim(),due:$('eDue').value});
+ if(prev!==o.stage)(o.hist=o.hist||[]).push({d:ymd(new Date()),t:'Passé de '+prev+' à '+o.stage});
+ try{await put(o);$('fiche').dataset.id='';$('eNote').textContent='Fiche enregistrée.'}catch(e){$('eNote').textContent='Échec de l\'enregistrement.'}};
+let armed=false;$('eDel').onclick=async()=>{if(!armed){armed=true;$('eDel').textContent='Confirmer la suppression';setTimeout(()=>{armed=false;$('eDel').textContent='Supprimer le contact'},4000);return}armed=false;await del(sel);sel=null;location.hash='pipeline'};
+$('hAdd').onclick=async()=>{const t=$('hIn').value.trim();const c=C.find(x=>x.id===sel);if(!t||!c)return;const o=JSON.parse(JSON.stringify(c));(o.hist=o.hist||[]).push({d:ymd(new Date()),t});$('hIn').value='';await put(o)};
+
+// ---------- mail ----------
+let sample=null,mcp=null;
+$('mGen').onclick=async()=>{const c=C.find(x=>x.id===sel);if(!c)return;sample=sample||await use('sample');if(!sample){$('mNote').textContent='Indisponible ici.';$('mRow').classList.remove('hide');return}
+ $('mOut').classList.remove('hide');$('mRow').classList.remove('hide');$('mNote').textContent='';$('mGen').disabled=true;$('mOut').value='Claude écrit…';
+ const goal={relance:'une relance douce et courte, sans insister',rdv:'proposer un court rendez-vous (appel ou WhatsApp), sans fixer de date précise',merci:'remercier après l\'échange et rappeler la prochaine étape'}[$('mTone').value];
+ try{await sample(`Écris un mail en français pour Amadou NIANG, fondateur de YOKK, agence de croissance digitale pour Dakar et la diaspora (marque, site, vidéos, pubs, stratégie). Objectif : ${goal}.\nContact : ${c.name}${c.comp?' ('+c.comp+')':''}. Étape : ${c.stage}. Service visé : ${c.svc||'non précisé'}. Prochaine action notée : ${c.next||'aucune'}.\nHistorique : ${(c.hist||[]).slice(-5).map(h=>h.d+' '+h.t).join(' ; ')}\nTon chaleureux, tutoiement seulement si l'historique le montre, sinon vouvoiement. 80 mots maximum, aucun tiret long, n'invente ni prix, ni date, ni fait. Première ligne : "Objet : ...", puis le corps, signé "Amadou NIANG - YOKK".`,{cache:false,onText:({text})=>{$('mOut').value=text}})}
+ catch(e){$('mOut').value='';$('mNote').textContent=e.code==='not_granted'?'Autorisation refusée.':'La rédaction a échoué.'}
+ $('mGen').disabled=false};
+$('mDraft').onclick=async()=>{const c=C.find(x=>x.id===sel);const to=(c?.mail||'').trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(to)){$('mNote').textContent='Ajoute d\'abord l\'e-mail du contact dans la fiche.';return}
+ mcp=mcp||await use('mcp');if(!mcp){$('mNote').textContent='Gmail n\'est pas disponible ici.';return}
+ let txt=$('mOut').value.trim(),subj='YOKK';const m=txt.match(/^objet\s*:\s*(.+)\n+/i);if(m){subj=m[1].trim();txt=txt.slice(m[0].length).trim()}
+ $('mDraft').disabled=true;$('mNote').textContent='Enregistrement…';
+ try{await mcp.callTool('Gmail','create_draft',{to:[to],subject:subj,body:txt});$('mNote').textContent='Brouillon créé dans Gmail pour '+to+'. Relis-le avant d\'envoyer.';const o=JSON.parse(JSON.stringify(c));(o.hist=o.hist||[]).push({d:ymd(new Date()),t:'Brouillon de mail préparé : '+subj});await put(o)}
+ catch(e){$('mNote').textContent='Échec : '+(e.message||e.code||'erreur')}$('mDraft').disabled=false};
+
+// ---------- 3D ----------
+const cv=$('gl'),T=self.THREE;let R,scene,cam,group,coins=[],cols=[],ang=0.15,tilt=0.5,drag=null,hover=null,vel=0.0015;
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function init3D(){if(!T){cv.replaceWith(Object.assign(document.createElement('div'),{className:'note',textContent:'La vue 3D n\'a pas pu se charger.'}));return}
+ R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene=new T.Scene();scene.fog=new T.Fog(0x0B0A09,14,30);cam=new T.PerspectiveCamera(38,1,.1,100);
+ scene.add(new T.HemisphereLight(0xfff4e0,0x2a2016,.9));scene.add(new T.AmbientLight(0xfff1dd,.35));const k=new T.DirectionalLight(0xffe2a8,1.9);k.position.set(5,10,7);scene.add(k);const r=new T.PointLight(0xD4AF6A,2,30);r.position.set(-6,5,-4);scene.add(r);const f=new T.PointLight(0xfff0d0,1.2,25);f.position.set(0,6,10);scene.add(f);
+ const floor=new T.Mesh(new T.CircleGeometry(11,64),new T.MeshStandardMaterial({color:0x14110d,roughness:.9}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+ group=new T.Group();scene.add(group);
+ const ro=new ResizeObserver(size);ro.observe(cv);size();
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:ang,t:tilt,moved:false};cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;ang=drag.a-dx*.006;tilt=Math.min(1.1,Math.max(.18,drag.t+dy*.004))}else pick(e)});
+ cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved){pick(e);if(hover)open(hover.userData.id)}drag=null});
+ cv.addEventListener('pointerleave',()=>{hover=null;$('tip').style.display='none'});
+ loop();
+}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<700?1:0;cam.updateProjectionMatrix()}
+const gold=new (self.THREE?THREE.MeshStandardMaterial:Object)({color:0xE2BE78,metalness:.55,roughness:.32,emissive:0x2a1d08});
+const goldSel=self.THREE?new THREE.MeshStandardMaterial({color:0xF3E3B8,metalness:.6,roughness:.2,emissive:0x5a4318}):null;
+const dim=self.THREE?new THREE.MeshStandardMaterial({color:0x5c5348,metalness:.4,roughness:.6}):null;
+const pillar=self.THREE?new THREE.MeshStandardMaterial({color:0x221d17,roughness:.7}):null;
+function build3D(){if(!group)return;while(group.children.length)group.remove(group.children[0]);coins=[];cols=[];
+ const n=STAGES.length;
+ STAGES.forEach((s,i)=>{const a=(i-(n-1)/2)*.42,x=Math.sin(a)*7,z=-Math.cos(a)*7+5;const xs=C.filter(c=>c.stage===s);
+  const base=new T.Mesh(new T.CylinderGeometry(.95,1.05,.3,48),pillar);base.position.set(x,.15,z);group.add(base);
+  xs.forEach((c,j)=>{const v=Number(c.value||0);const r=.62+Math.min(.28,Math.log10(1+v)/25);
+   const m=new T.Mesh(new T.CylinderGeometry(r,r,.2,48),c.id===sel?goldSel:(s==='Perdu'?dim:gold));m.position.set(x+(j%2?.05:-.05),.42+j*.24,z);m.rotation.y=j*.7;m.userData={id:c.id,name:c.name,stage:s};group.add(m);coins.push(m)});
+  cols.push({s,n:xs.length,p:new T.Vector3(x,.3,z)});
+ });
+ $('labels').innerHTML=cols.map((c,i)=>`<div class="lbl" id="lb${i}"><b>${c.n}</b>${esc(c.s)}</div>`).join('');
+}
+const ray=self.THREE?new THREE.Raycaster():null,mp=self.THREE?new THREE.Vector2():null;
+function pick(e){const b=cv.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(coins)[0];hover=h?h.object:null;const tp=$('tip');
+ if(hover){tp.textContent=hover.userData.name+' · '+hover.userData.stage;tp.style.display='block';tp.style.left=(e.clientX-b.left+14)+'px';tp.style.top=(e.clientY-b.top+10)+'px';cv.style.cursor='pointer'}else{tp.style.display='none';cv.style.cursor=''}}
+function loop(){requestAnimationFrame(loop);if(!drag&&motion)ang+=vel;
+ const mob=cv.clientWidth<700,d=mob?31:17;cam.position.set(Math.sin(ang)*d*Math.cos(tilt),Math.sin(tilt)*d+.6,Math.cos(ang)*d*Math.cos(tilt)+3);cam.lookAt(mob?0:-3.2,mob?3.2:1.6,1.5);
+ const t=performance.now()/1000;coins.forEach((m,i)=>{if(m===hover)m.rotation.y+=.05;else if(motion)m.rotation.y+=.004});
+ R.render(scene,cam);
+ const w=cv.clientWidth,h=cv.clientHeight;cols.forEach((c,i)=>{const p=c.p.clone().project(cam);const el=$('lb'+i);if(el){el.style.left=((p.x+1)/2*w)+'px';el.style.top=((1-p.y)/2*h+14)+'px';el.style.opacity=p.z<1?1:0}});
+}
+
+// ---------- chargement ----------
+route();init3D();render();
+(async()=>{const t=setTimeout(()=>sync('Hors ligne : rien n\'est enregistré.'),10000);
+ db=await use('db');
+ if(!db){clearTimeout(t);try{C=JSON.parse(localStorage.getItem('crm')||'[]')}catch(e){C=[]}sync(local?'Aperçu local':'Enregistré sur cet appareil seulement');render();return}
+ db.collection('crm').onSnapshot(s=>{clearTimeout(t);C=s.docs.map(d=>JSON.parse(JSON.stringify(d.data())));sync(s.metadata?.fromCache?'Synchronisation…':'Synchronisé');render()},()=>sync('Erreur de synchronisation'));
+})();
+}
+</script>
+</body></html>
