@@ -1,0 +1,21 @@
+CRISPY CHICKEN - ÉCRANS MENU (mise à jour du 15 décembre)
+
+Écran 1 : Naans, Menus, Box Wings / Tenders, Desserts, Boissons
+Écran 2 : Burgers, Wraps, Family Packs, Crousti, Accompagnements
+
+Les descriptions des sandwichs sont retirées des écrans : les noms et les photos sont plus grands.
+Le détail complet de chaque sandwich est dans le menu papier (../Crispy_Chicken_Menu_A4.pdf).
+Mention "En menu +3 € frites + boisson" sur les Naans et les Burgers.
+
+FICHIERS
+- Ecran1_Menu_TV_anime_2min.mp4 / Ecran2_Menu_TV_anime_2min.mp4
+  Version animée (2 min, boucle sans coupure toutes les 24 s) : les produits flottent,
+  chaque produit est mis en avant à tour de rôle, le "+3 €" pulse.
+  À lancer en lecture en boucle (mode "Répéter") sur la TV ou la clé USB.
+- Ecran1_Menu_TV_fixe.mp4 / Ecran2_Menu_TV_fixe.mp4
+  Version fixe (5 min d'image figée), pour les TV qui n'affichent pas les images.
+- Ecran1_Menu_4K.png / Ecran2_Menu_4K.png : image fixe pour TV 4K.
+- Ecran1_Menu_FullHD.png / Ecran2_Menu_FullHD.png : image fixe pour TV Full HD.
+
+CONSEIL : mettre la TV en mode image "Standard" ou "Cinéma" (pas "Dynamique")
+pour garder les couleurs naturelles.

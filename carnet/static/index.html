@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carnet de diagnostic · YOKK</title>
+<meta name="description" content="Carnet de diagnostic pour trouver son idée de projet, avec l'accompagnement YOKK.">
+<meta name="theme-color" content="#0B0B0A">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0A;--ivory:#F7F3EA;--card:#FFFFFF;--line:#E4DDCE;--muted:#6E675B;--gold:#B8913F;--gold2:#D4AF6A;--soft:#F1EADB;--ok:#2F7D4F;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--ivory);color:var(--ink);min-height:100vh;font-size:17px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--ivory);padding:12px 16px calc(12px) ;padding-top:max(12px,env(safe-area-inset-top))}
+.top .row{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top img{width:26px}
+.top b{font-variation-settings:"wdth" 110;font-weight:800;letter-spacing:.08em}
+.top .step{margin-left:auto;font:500 13px "IBM Plex Mono";letter-spacing:.05em;color:#F7F3EAaa}
+.prog{max-width:720px;margin:10px auto 0;height:5px;border-radius:9px;background:#F7F3EA22;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--gold2);transition:width .4s}
+.save{max-width:720px;margin:6px auto 0;font:500 12px "IBM Plex Mono";color:#F7F3EA88;min-height:16px}
+main{max-width:720px;margin:0 auto;padding:28px 16px 140px}
+.kick{font:500 13px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+h1{font-variation-settings:"wdth" 75;font-weight:850;font-size:clamp(34px,8vw,52px);line-height:.98;text-transform:uppercase;margin:10px 0 14px}
+h1 span{background:var(--gold2);padding:0 .12em}
+.lead{color:var(--muted);font-size:17px;max-width:60ch}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin-top:16px}
+.q label.t{display:block;font-weight:700;font-size:18px;line-height:1.3}
+.q .h{color:var(--muted);font-size:15px;margin-top:4px}
+.q input[type=text],.q input[type=tel],.q input[type=email],.q input[type=date],.q textarea{width:100%;margin-top:12px;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:#FCFAF6;font-size:17px;outline:none;transition:border-color .2s,box-shadow .2s}
+.q textarea{min-height:110px;resize:vertical}
+.q input:focus,.q textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 4px #D4AF6A33;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:#FCFAF6;border-radius:999px;padding:10px 16px;font-size:16px;cursor:pointer;user-select:none;transition:all .15s;min-height:44px}
+.chip.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.chip .n{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--gold2);color:var(--ink);font-weight:800;font-size:13px;line-height:22px;text-align:center;margin-right:8px}
+.scale{display:flex;gap:6px;margin-top:10px}
+.scale button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#FCFAF6;font-weight:700;cursor:pointer}
+.scale button.on{background:var(--gold2);border-color:var(--gold2)}
+.rep{border:1px dashed var(--line);border-radius:14px;padding:14px;margin-top:12px;position:relative;background:#FDFBF7}
+.rep .num{font:500 12px "IBM Plex Mono";color:var(--gold);letter-spacing:.08em}
+.rep .del{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;width:36px;height:36px}
+.rep .sub{font-size:14px;color:var(--muted);margin-top:10px;font-weight:600}
+.rep input[type=text]{margin-top:6px}
+.add{margin-top:12px;width:100%;border:1.5px dashed var(--gold);background:none;color:var(--gold);border-radius:12px;padding:14px;font-weight:700;cursor:pointer;min-height:48px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#F7F3EAee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px max(12px,env(safe-area-inset-bottom));z-index:20}
+.nav .row{max-width:720px;margin:0 auto;display:flex;gap:10px}
+.btn{border:0;border-radius:14px;padding:16px 20px;font-weight:800;font-size:17px;cursor:pointer;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--ink);color:var(--ivory);flex:1}
+.btn.gold{background:var(--gold2);color:var(--ink);flex:1}
+.btn.sec{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5}
+.parts{list-style:none;margin-top:22px;display:grid;gap:10px}
+.parts li{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.parts li b{font:500 13px "IBM Plex Mono";color:var(--gold);width:28px}
+.parts li span{flex:1;font-weight:700}
+.parts li em{font-style:normal;font-size:13px;color:var(--muted)}
+.parts li.done em{color:var(--ok);font-weight:700}
+.tip{margin-top:18px;background:var(--soft);border-radius:14px;padding:16px;font-size:15px;color:#4B463D}
+.tip b{color:var(--ink)}
+.recap h3{font-variation-settings:"wdth" 80;font-weight:800;text-transform:uppercase;margin:26px 0 6px;font-size:20px}
+.recap dl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.recap dt{font-weight:700;font-size:14px;margin-top:12px;color:var(--muted)}
+.recap dd{white-space:pre-wrap;padding-bottom:12px;border-bottom:1px solid var(--soft)}
+.recap dd:last-child{border:0}
+.recap dd.empty{color:#B0A898;font-style:italic}
+.miss{color:#A0522D;font-weight:700;font-size:14px;margin-top:8px}
+.ok-box{text-align:center;padding:40px 10px}
+.ok-box .big{font-size:64px}
+.err{margin-top:14px;background:#FBEAE5;color:#8A2E1A;border-radius:12px;padding:14px;font-size:15px;display:none}
+@media (min-width:700px){main{padding-top:44px}.q{padding:24px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="row"><img src="logo.svg" alt=""><b>YOKK</b><span class="step" id="stepLbl"></span></div><div class="prog"><i id="bar"></i></div><div class="save" id="saveLbl"></div></header>
+<main id="app"></main>
+<nav class="nav"><div class="row" id="nav"></div></nav>
+<script src="config.js"></script>
+<script>
+const WA = "33617566342";
+const LEVEL = ["1", "2", "3", "4", "5"];
+const PARTS = [
+ { id: "p1", title: "Qui je suis", intro: "Faisons connaissance. Répondez avec vos mots, comme à l'oral.", q: [
+  { id: "age", t: "Votre âge", type: "text" },
+  { id: "ville", t: "Votre ville", type: "text" },
+  { id: "situation", t: "Votre situation aujourd'hui", type: "chips", opts: ["En emploi", "Étudiante", "En recherche d'emploi", "Au foyer", "Indépendante", "Autre"], multi: true },
+  { id: "formation", t: "Formation et diplômes", type: "area", h: "Même sans diplôme : les formations courtes, apprentissages, stages comptent aussi." },
+  { id: "pro", t: "Expériences professionnelles", type: "area", h: "Postes occupés et durée." },
+  { id: "horspro", t: "Expériences hors travail", type: "area", h: "Bénévolat, association, famille, petit commerce, événements organisés…" },
+  { id: "langues", t: "Langues parlées", type: "text" },
+  { id: "parcours", t: "Racontez votre parcours en 5 lignes", type: "area", h: "Comme à quelqu'un que vous rencontrez." },
+  { id: "fierte", t: "La réalisation dont vous êtes le plus fière, et pourquoi", type: "area" },
+  { id: "mots", t: "Comment vos proches vous décriraient-ils en 3 mots ?", type: "text" },
+  { id: "pourquoi", t: "Pourquoi voulez-vous lancer un projet maintenant ?", type: "area" } ] },
+ { id: "p2", title: "Ce que je sais faire", intro: "Listez vos savoir-faire, même ceux qui vous semblent banals : cuisiner pour 30, coiffer, vendre, gérer un budget, parler en public… Visez au moins 5.", q: [
+  { id: "savoirs", t: "Mes savoir-faire", type: "rep", min: 5, max: 15, item: "Savoir-faire", fields: [{ id: "quoi", t: "Savoir-faire", type: "text" }, { id: "niveau", t: "Mon niveau (1 = débutante, 5 = experte)", type: "scale" }, { id: "demande", t: "On me le demande souvent ?", type: "chips", opts: ["Oui", "Parfois", "Non"] }] },
+  { id: "aide", t: "Pour quoi les gens viennent-ils vous demander de l'aide ou des conseils ?", type: "area" },
+  { id: "mieux", t: "Qu'est-ce que vous faites plus vite ou mieux que la plupart des gens ?", type: "area" },
+  { id: "argent", t: "Avez-vous déjà gagné de l'argent avec un de ces savoir-faire, même une fois ?", type: "area", h: "Lequel, et combien environ." },
+  { id: "apprendre", t: "Qu'aimeriez-vous apprendre dans les 6 prochains mois ?", type: "area" } ] },
+ { id: "p3", title: "Ce qui m'anime", intro: "Ce qui vous donne de l'énergie. Un projet tient dans la durée quand il vous plaît vraiment.", q: [
+  { id: "sujets", t: "Sur quels sujets pourriez-vous parler des heures ?", type: "area" },
+  { id: "libre", t: "Que faites-vous de votre temps libre ? Qu'est-ce qui vous fait perdre la notion du temps ?", type: "area" },
+  { id: "suivis", t: "Quels comptes, vidéos ou magazines suivez-vous le plus ? Sur quels thèmes ?", type: "area" },
+  { id: "cause", t: "Pour quelle cause ou quel public avez-vous envie d'agir ?", type: "area", h: "Femmes, jeunes, quartier, pays d'origine, environnement…" },
+  { id: "modele", t: "Quelle personne vous inspire dans sa façon de travailler ? Pourquoi ?", type: "area" },
+  { id: "journee", t: "Dans 3 ans, votre journée de travail idéale ressemble à quoi ?", type: "area", h: "Où, avec qui, à faire quoi." },
+  { id: "cadres", t: "Les façons de travailler qui vous attirent", type: "chips", multi: true, opts: ["Travailler seule", "En équipe ou avec une associée", "Contact direct avec des clients", "Travail manuel ou créatif", "Sur ordinateur, en ligne", "Vendre des produits", "Vendre un service", "Transmettre, former, accompagner", "Être sur le terrain, se déplacer"] } ] },
+ { id: "p4", title: "Ce que je vois autour de moi", intro: "Les bons projets répondent à un vrai problème. Pendant quelques jours, notez chaque fois que vous ou quelqu'un dit « c'est compliqué », « ça n'existe pas ici » ou « c'est trop cher ».", q: [
+  { id: "problemes", t: "Problèmes ou besoins observés", type: "rep", min: 3, max: 10, item: "Problème", fields: [{ id: "pb", t: "Le problème ou le besoin", type: "text" }, { id: "qui", t: "Qui le vit ?", type: "text" }, { id: "comment", t: "Comment font-ils aujourd'hui ?", type: "text" }, { id: "payer", t: "Seraient-ils prêts à payer ?", type: "chips", opts: ["Oui", "Peut-être", "Non"] }] },
+  { id: "loin", t: "Quel produit ou service allez-vous chercher loin, faute de le trouver près de chez vous ?", type: "area" },
+  { id: "decu", t: "Quel service vous déçoit souvent ? Que feriez-vous mieux ?", type: "area" },
+  { id: "idees", t: "Les idées de projet que vous avez déjà eues", type: "area", h: "Toutes, même anciennes, sans les juger." },
+  { id: "freins", t: "Pour chacune, qu'est-ce qui vous a arrêtée ?", type: "area" } ] },
+ { id: "p5", title: "Mes moyens", intro: "Ce dont vous disposez aujourd'hui. Il n'y a pas de mauvaise réponse : on construit avec ce qui existe.", q: [
+  { id: "temps", t: "Temps disponible par semaine", type: "chips", opts: ["Moins de 5 h", "5 à 10 h", "10 à 20 h", "20 à 35 h", "Temps plein"] },
+  { id: "jours", t: "Jours et horaires possibles", type: "text" },
+  { id: "budget", t: "Argent que vous pouvez investir sans vous mettre en difficulté", type: "text", h: "En euros ou en FCFA." },
+  { id: "revenu", t: "Revenu minimum dont vous avez besoin chaque mois", type: "text" },
+  { id: "delai", t: "Dans combien de temps le projet doit-il vous rapporter ?", type: "chips", opts: ["1 mois", "3 mois", "6 mois", "1 an", "Pas pressée"] },
+  { id: "materiel", t: "Matériel que vous avez déjà", type: "chips", multi: true, opts: ["Smartphone", "Ordinateur", "Machine / outils", "Véhicule", "Appareil photo", "Stock de produits"] },
+  { id: "materiel2", t: "Autre matériel", type: "text" },
+  { id: "local", t: "Local ou espace disponible", type: "text", h: "Maison, boutique, atelier, cuisine…" },
+  { id: "aides", t: "Aides possibles", type: "chips", multi: true, opts: ["Prêt familial", "Tontine", "Subvention", "Allocation chômage", "Épargne", "Aucune pour l'instant"] },
+  { id: "entourage", t: "Qui dans votre entourage pourrait vous aider ?", type: "area", h: "Au moins 5 personnes et ce qu'elles apportent : conseil, main-d'œuvre, clients, fournisseurs." },
+  { id: "groupes", t: "Dans quels groupes ou communautés êtes-vous active ?", type: "area", h: "Association, communauté religieuse, groupes WhatsApp, quartier, diaspora. Combien de personnes environ ?" },
+  { id: "reseaux", t: "Réseaux sociaux que vous utilisez", type: "chips", multi: true, opts: ["WhatsApp", "Instagram", "Facebook", "TikTok", "Snapchat", "LinkedIn"] },
+  { id: "abonnes", t: "Nombre d'abonnés ou de contacts environ", type: "text" } ] },
+ { id: "p6", title: "Mes envies et mes limites", intro: "Dernière partie. Elle sert à écarter les idées qui ne vous ressemblent pas.", q: [
+  { id: "veux", t: "Je veux…", type: "area", h: "Une ligne par envie." },
+  { id: "veuxpas", t: "Je ne veux pas…", type: "area", h: "Une ligne par limite." },
+  { id: "priorites", t: "Ce que le projet doit vous apporter en priorité", type: "rank", h: "Touchez dans l'ordre, du plus important au moins important.", opts: ["Revenu", "Liberté d'horaires", "Sens et utilité", "Reconnaissance", "Indépendance"] },
+  { id: "risque", t: "Le niveau de risque que vous acceptez", type: "chips", opts: ["Garder un emploi à côté", "Tester d'abord le week-end", "M'y consacrer à fond"] },
+  { id: "contraintes", t: "Les contraintes à respecter", type: "area", h: "Enfants, santé, études, papiers, déplacements…" },
+  { id: "peur", t: "Qu'est-ce qui vous fait le plus peur dans le fait de vous lancer ?", type: "area" },
+  { id: "jamais", t: "Ce que vous n'accepteriez pas, même si c'était rentable", type: "area" },
+  { id: "date", t: "Quand voulez-vous vendre votre premier produit ou service ?", type: "date" } ] }
+];
+const KEY = "yokk-carnet-v1";
+let S = { who: {}, a: {}, step: -1, sent: false };
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v) S = Object.assign(S, v); } catch (e) {}
+const $ = s => document.querySelector(s), app = $("#app"), nav = $("#nav");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+let saveT;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} clearTimeout(saveT); $("#saveLbl").textContent = "Enregistré sur ce téléphone ✓"; saveT = setTimeout(() => $("#saveLbl").textContent = "", 2000); }
+const filled = v => Array.isArray(v) ? v.some(x => typeof x === "object" ? Object.values(x).some(filled) : String(x).trim()) : v != null && String(v).trim() !== "";
+function partDone(p) { const n = p.q.filter(q => filled(S.a[q.id])).length; return [n, p.q.length]; }
+function header() {
+  const total = PARTS.length + 2, i = S.step + 1;
+  $("#stepLbl").textContent = S.step < 0 ? "Bienvenue" : S.step < PARTS.length ? `Partie ${S.step + 1} / ${PARTS.length}` : "Envoi";
+  $("#bar").style.width = Math.round(100 * i / (total - 1)) + "%";
+}
+function go(s) { S.step = s; save(); render(); window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" }); }
+
+function field(q, val, path) {
+  const name = path.join(".");
+  if (q.type === "text" || q.type === "date") return `<input type="${q.type === "date" ? "date" : "text"}" data-p="${name}" value="${esc(val)}" autocomplete="off">`;
+  if (q.type === "area") return `<textarea data-p="${name}">${esc(val)}</textarea>`;
+  if (q.type === "scale") return `<div class="scale" data-p="${name}">${LEVEL.map(l => `<button type="button" data-v="${l}" class="${val === l ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  if (q.type === "chips") { const sel = q.multi ? (val || []) : [val]; return `<div class="chips" data-p="${name}" data-m="${q.multi ? 1 : 0}">${q.opts.map(o => `<button type="button" class="chip ${sel.includes(o) ? "on" : ""}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`; }
+  if (q.type === "rank") { const r = val || []; return `<div class="chips rank" data-p="${name}">${q.opts.map(o => { const k = r.indexOf(o); return `<button type="button" class="chip ${k >= 0 ? "on" : ""}" data-v="${esc(o)}">${k >= 0 ? `<span class="n">${k + 1}</span>` : ""}${esc(o)}</button>`; }).join("")}</div>`; }
+  if (q.type === "rep") {
+    let rows = val && val.length ? val : []; while (rows.length < q.min) rows.push({}); S.a[q.id] = rows;
+    return rows.map((r, k) => `<div class="rep"><div class="num">${q.item.toUpperCase()} ${k + 1}</div>${k >= q.min ? `<button type="button" class="del" data-del="${q.id}.${k}" aria-label="Supprimer">×</button>` : ""}${q.fields.map(f => `<div class="sub">${esc(f.t)}</div>${field(f, r[f.id], [q.id, k, f.id])}`).join("")}</div>`).join("") + (rows.length < q.max ? `<button type="button" class="add" data-add="${q.id}">+ Ajouter une ligne</button>` : "");
+  }
+}
+function setP(path, v) { const ks = path.split("."); let o = S.a; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]]; o[ks[ks.length - 1]] = v; save(); }
+function getP(path) { return path.split(".").reduce((o, k) => o == null ? o : o[k], S.a); }
+
+function render() {
+  header();
+  if (S.sent && S.step === 99) return renderSent();
+  if (S.step < 0) return renderHome();
+  if (S.step >= PARTS.length) return renderRecap();
+  const p = PARTS[S.step];
+  app.innerHTML = `<div class="kick">Partie ${S.step + 1} sur ${PARTS.length}</div><h1>${esc(p.title)}</h1><p class="lead">${esc(p.intro)}</p>` +
+    p.q.map(q => `<div class="q"><label class="t">${esc(q.t)}</label>${q.h ? `<div class="h">${esc(q.h)}</div>` : ""}${field(q, S.a[q.id], [q.id])}</div>`).join("") +
+    `<div class="tip">Vous pouvez passer une question et y revenir. Vos réponses restent enregistrées sur ce téléphone, même si vous fermez la page.</div>`;
+  nav.innerHTML = `<button class="btn sec" id="prev">←</button><button class="btn pri" id="next">${S.step === PARTS.length - 1 ? "Relire et envoyer" : "Partie suivante →"}</button>`;
+  $("#prev").onclick = () => go(S.step - 1); $("#next").onclick = () => go(S.step + 1);
+  bind();
+}
+function bind() {
+  app.querySelectorAll("input[data-p],textarea[data-p]").forEach(el => el.addEventListener("input", () => setP(el.dataset.p, el.value)));
+  app.querySelectorAll(".scale").forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const nv = getP(el.dataset.p) === b.dataset.v ? "" : b.dataset.v; setP(el.dataset.p, nv); el.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.v === nv)); }));
+  app.querySelectorAll(".chips:not(.rank)").forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const v = b.dataset.v;
+    if (el.dataset.m === "1") { const cur = getP(el.dataset.p) || []; const nv = cur.includes(v) ? cur.filter(x => x !== v) : cur.concat(v); setP(el.dataset.p, nv); b.classList.toggle("on"); }
+    else { const nv = getP(el.dataset.p) === v ? "" : v; setP(el.dataset.p, nv); el.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.v === nv)); } }));
+  app.querySelectorAll(".rank").forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; let r = getP(el.dataset.p) || []; const v = b.dataset.v; r = r.includes(v) ? r.filter(x => x !== v) : r.concat(v); setP(el.dataset.p, r); render(); }));
+  app.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { S.a[b.dataset.add].push({}); save(); render(); });
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const [id, k] = b.dataset.del.split("."); S.a[id].splice(+k, 1); save(); render(); });
+}
+function renderHome() {
+  const any = PARTS.some(p => partDone(p)[0] > 0);
+  app.innerHTML = `<div class="kick">Accompagnement YOKK</div><h1>Trouver <span>votre</span> idée de projet</h1>
+  <p class="lead">Ce carnet fait le point sur vous : votre parcours, vos savoir-faire, vos envies et vos moyens. Comptez environ 1 h, en une ou plusieurs fois. Il n'y a pas de bonne ou de mauvaise réponse.</p>
+  <div class="q"><label class="t">Votre prénom et nom</label><input type="text" id="wn" value="${esc(S.who.nom)}" autocomplete="name"></div>
+  <div class="q"><label class="t">Votre numéro WhatsApp</label><div class="h">Pour que l'on puisse vous recontacter.</div><input type="tel" id="wt" value="${esc(S.who.tel)}" autocomplete="tel" inputmode="tel"></div>
+  <ul class="parts">${PARTS.map((p, i) => { const [n, t] = partDone(p); return `<li data-go="${i}" class="${n === t ? "done" : ""}"><b>0${i + 1}</b><span>${esc(p.title)}</span><em>${n === t ? "Terminé ✓" : n ? `${n}/${t}` : ""}</em></li>`; }).join("")}</ul>
+  <div class="tip"><b>Conseil :</b> soyez concrète. Un exemple vaut mieux qu'un adjectif : « j'ai organisé le mariage de ma sœur, 150 invités » plutôt que « je suis organisée ». La synthèse et le choix de l'idée se font ensuite ensemble, en séance.</div>`;
+  const keep = () => { S.who.nom = $("#wn").value; S.who.tel = $("#wt").value; save(); };
+  $("#wn").oninput = keep; $("#wt").oninput = keep;
+  app.querySelectorAll("[data-go]").forEach(li => li.onclick = () => go(+li.dataset.go));
+  nav.innerHTML = `<button class="btn pri" id="start">${any ? "Reprendre le carnet →" : "Commencer →"}</button>`;
+  $("#start").onclick = () => { if (!S.who.nom || !S.who.nom.trim()) { $("#wn").focus(); $("#wn").style.borderColor = "#A0522D"; return; } const first = PARTS.findIndex(p => { const [n, t] = partDone(p); return n < t; }); go(any && first >= 0 ? first : 0); };
+}
+function fmt(q, v) {
+  if (!filled(v)) return "";
+  if (q.type === "rep") return v.filter(r => filled(Object.values(r))).map((r, k) => `${k + 1}. ` + q.fields.map(f => r[f.id] ? (f.type === "scale" ? `niveau ${r[f.id]}/5` : f.id === "payer" ? `prêts à payer : ${r[f.id]}` : f.id === "demande" ? `demandé : ${r[f.id]}` : r[f.id]) : "").filter(Boolean).join(" · ")).join("\n");
+  if (q.type === "rank") return v.map((x, k) => `${k + 1}. ${x}`).join("\n");
+  if (Array.isArray(v)) return v.join(", ");
+  if (q.type === "date") { const d = new Date(v + "T12:00"); return isNaN(d) ? v : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+  return String(v).trim();
+}
+function asText() {
+  let s = `CARNET DE DIAGNOSTIC YOKK\n${S.who.nom || ""}${S.who.tel ? " · " + S.who.tel : ""}\n`;
+  PARTS.forEach((p, i) => { s += `\n== PARTIE ${i + 1} · ${p.title.toUpperCase()} ==\n`; p.q.forEach(q => { const f = fmt(q, S.a[q.id]); s += `\n> ${q.t}\n${f || "(sans réponse)"}\n`; }); });
+  return s;
+}
+function renderRecap() {
+  const miss = PARTS.map((p, i) => [i, partDone(p)]).filter(([, [n, t]]) => n < t);
+  app.innerHTML = `<div class="kick">Dernière étape</div><h1>Relire et <span>envoyer</span></h1><p class="lead">Vérifiez vos réponses. Touchez un titre pour revenir modifier une partie.</p>` +
+    (miss.length ? `<p class="miss">Il reste des questions sans réponse (${miss.map(([i, [n, t]]) => `partie ${i + 1} : ${t - n}`).join(", ")}). Vous pouvez envoyer quand même.</p>` : "") +
+    `<div class="recap">` + PARTS.map((p, i) => `<h3 data-go="${i}" style="cursor:pointer">${i + 1}. ${esc(p.title)} ✎</h3><dl>${p.q.map(q => { const f = fmt(q, S.a[q.id]); return `<dt>${esc(q.t)}</dt><dd class="${f ? "" : "empty"}">${f ? esc(f) : "Sans réponse"}</dd>`; }).join("")}</dl>`).join("") + `</div><div class="err" id="err"></div>`;
+  app.querySelectorAll("[data-go]").forEach(h => h.onclick = () => go(+h.dataset.go));
+  const api = (window.CARNET_API || "").trim();
+  nav.innerHTML = `<button class="btn sec" id="prev">←</button>` + (api ? `<button class="btn gold" id="send">Envoyer mes réponses</button>` : `<a class="btn gold" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>`);
+  $("#prev").onclick = () => go(PARTS.length - 1);
+  if (!api) { $("#wa").href = `https://wa.me/${WA}?text=` + encodeURIComponent(asText()); $("#wa").onclick = () => { S.sent = true; save(); }; return; }
+  $("#send").onclick = async () => {
+    const b = $("#send"); b.disabled = true; b.textContent = "Envoi…";
+    const payload = { nom: S.who.nom, tel: S.who.tel, texte: asText(), reponses: S.a, envoye: new Date().toISOString() };
+    try {
+      const r = await fetch(api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error || "erreur");
+      S.sent = true; go(99);
+    } catch (e) {
+      b.disabled = false; b.textContent = "Réessayer";
+      const er = $("#err"); er.style.display = "block"; er.innerHTML = `L'envoi n'a pas abouti (connexion ?). Vos réponses sont gardées. Réessayez, ou <a href="https://wa.me/${WA}?text=${encodeURIComponent(asText())}" target="_blank" rel="noopener">envoyez-les sur WhatsApp</a>.`;
+    }
+  };
+}
+function renderSent() {
+  $("#stepLbl").textContent = "Envoyé"; $("#bar").style.width = "100%";
+  app.innerHTML = `<div class="ok-box"><div class="big">✓</div><h1>Merci <span>${esc((S.who.nom || "").split(" ")[0])}</span></h1><p class="lead" style="margin:0 auto">Vos réponses sont bien arrivées. On en parle ensemble lors de la prochaine séance, pour choisir les pistes et le premier test.</p></div>`;
+  nav.innerHTML = `<button class="btn sec" id="back" style="flex:1">Revoir mes réponses</button>`;
+  $("#back").onclick = () => go(PARTS.length);
+}
+render();
+</script>
+</body>
+</html>
