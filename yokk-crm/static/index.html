@@ -222,7 +222,16 @@ td .who{display:flex;align-items:center;gap:6px}td .who img{width:22px;height:22
   const L = {}, cache = { prospects: [], taches: [], activite: [], planner: [] }; let ver = -1, started = false, peers = [], membres = [], pres = {}; const PL = [];
   const get = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
   const who = () => get("yokk-nom") || "Équipe";
-  const api = async body => { const r = await fetch(window.YOKK_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...body, nom: who() }) }); const j = await r.json(); if (j.error) throw { code: "invalid_argument" }; return j; };
+  /* Mode local (pas encore de feuille Google) : tout est gardé dans ce navigateur */
+  const LOCAL = !window.YOKK_API, LK = "yokk-local-db";
+  const local = body => { let st; try { st = JSON.parse(localStorage.getItem(LK) || "null"); } catch (x) {} st = st || { v: 1, data: { prospects: [], taches: [], activite: [], planner: [] } };
+    const me = who(), pr = [{ by: me, presence: body.presence || pres, updatedAt: Date.now() }];
+    if (body.action === "login" || body.action === "ping" || body.action === "version") return { ok: true, v: st.v, peers: pr, membres: [me] };
+    if (body.action === "all") return { data: st.data, v: st.v, peers: pr, membres: [me] };
+    const c = st.data[body.col] = st.data[body.col] || []; const i = c.findIndex(d => d.id === body.id);
+    if (body.action === "put") { const d = { id: body.id, ...body.data }; i >= 0 ? c[i] = d : c.push(d); } else if (i >= 0) c.splice(i, 1);
+    st.v++; try { localStorage.setItem(LK, JSON.stringify(st)); } catch (x) {} return { ok: true }; };
+  const api = async body => { if (LOCAL) return local(body); const r = await fetch(window.YOKK_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...body, nom: who() }) }); const j = await r.json(); if (j.error) throw { code: "invalid_argument" }; return j; };
   const snap = c => ({ docs: cache[c].map(d => { const { id, ...rest } = d; return { id, exists: true, data: () => rest }; }), size: cache[c].length, empty: !cache[c].length, metadata: { fromCache: false, hasPendingWrites: false } });
   const emit = () => Object.entries(L).forEach(([c, fs]) => fs.forEach(f => f(snap(c))));
   const setPeers = (p, m) => { if (m) membres = m; if (p) { peers = p; PL.forEach(f => f({ peers })); } };
@@ -256,7 +265,7 @@ td .who{display:flex;align-items:center;gap:6px}td .who img{width:22px;height:22
       <button class="btn" type="submit">Entrer</button><p id="le" class="err" hidden></p></form>`;
     document.body.appendChild(d); document.getElementById("ln").value = who() === "Équipe" ? "" : who();
     document.getElementById("lf").onsubmit = async e => { e.preventDefault(); const n = document.getElementById("ln").value.trim() || "Équipe", p = document.getElementById("le");
-      let j; try { const r = await fetch(window.YOKK_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", nom: n }) }); j = await r.json(); }
+      let j; try { if (LOCAL) { localStorage.setItem("yokk-nom", n); j = local({ action: "login" }); } else { const r = await fetch(window.YOKK_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", nom: n }) }); j = await r.json(); } }
       catch (x) { p.hidden = false; p.textContent = "Serveur injoignable : vérifiez que le déploiement Apps Script est en accès « Tout le monde »."; return; }
       if (j.error === "server") { p.hidden = false; p.textContent = "Erreur du serveur Google : " + (j.message || ""); return; }
       if (!j.ok) { p.hidden = false; p.textContent = "Le serveur a refusé la connexion."; return; }
