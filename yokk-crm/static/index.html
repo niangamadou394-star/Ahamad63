@@ -221,13 +221,13 @@ td .who{display:flex;align-items:center;gap:6px}td .who img{width:22px;height:22
 (() => {
   const L = {}, cache = { prospects: [], taches: [], activite: [], planner: [] }; let ver = -1, started = false, peers = [], membres = [], pres = {}; const PL = [];
   const get = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
-  const who = () => get("yokk-nom") || "Équipe", code = () => get("yokk-code");
-  const api = async body => { const r = await fetch(window.YOKK_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...body, code: code(), nom: who() }) }); const j = await r.json(); if (j.error === "auth") { showLogin(); throw { code: "unavailable" }; } if (j.error) throw { code: "invalid_argument" }; return j; };
+  const who = () => get("yokk-nom") || "Équipe";
+  const api = async body => { const r = await fetch(window.YOKK_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...body, nom: who() }) }); const j = await r.json(); if (j.error) throw { code: "invalid_argument" }; return j; };
   const snap = c => ({ docs: cache[c].map(d => { const { id, ...rest } = d; return { id, exists: true, data: () => rest }; }), size: cache[c].length, empty: !cache[c].length, metadata: { fromCache: false, hasPendingWrites: false } });
   const emit = () => Object.entries(L).forEach(([c, fs]) => fs.forEach(f => f(snap(c))));
   const setPeers = (p, m) => { if (m) membres = m; if (p) { peers = p; PL.forEach(f => f({ peers })); } };
   async function pull(force) { try { if (!force) { const j = await api({ action: "ping", presence: pres }); setPeers(j.peers, j.membres); if (j.v === ver) return; } const j = await api({ action: "all" }); ver = j.v; Object.assign(cache, j.data); setPeers(j.peers, j.membres); emit(); } catch (e) {} }
-  const start = () => { if (started) return; started = true; if (!code()) return showLogin(); pull(true); setInterval(pull, 15000); document.addEventListener("visibilitychange", () => !document.hidden && pull()); };
+  const start = () => { if (started) return; started = true; if (!get("yokk-nom")) return showLogin(); pull(true); setInterval(pull, 15000); document.addEventListener("visibilitychange", () => !document.hidden && pull()); };
   const write = async (action, col, id, data) => { const i = cache[col].findIndex(d => d.id === id);
     if (action === "put") { if (i >= 0) cache[col][i] = { id, ...data }; else cache[col].push({ id, ...data }); } else if (i >= 0) cache[col].splice(i, 1);
     if (col === "activite") cache.activite.sort((a, b) => b.le - a.le);
@@ -251,17 +251,16 @@ td .who{display:flex;align-items:center;gap:6px}td .who img{width:22px;height:22
   function showLogin() {
     if (document.getElementById("login")) return;
     const d = document.createElement("div"); d.id = "login";
-    d.innerHTML = `<form id="lf"><div class="lb">${LOGO}YOKK</div><small>CRM de l'équipe</small>
+    d.innerHTML = `<form id="lf"><div class="lb">${LOGO}YOKK</div><small>CRM et planner 2027</small>
       <label>Votre prénom<input id="ln" required autocomplete="given-name"></label>
-      <label>Code d'accès<input id="lc" type="password" required autocomplete="current-password"></label>
       <button class="btn" type="submit">Entrer</button><p id="le" class="err" hidden></p></form>`;
     document.body.appendChild(d); document.getElementById("ln").value = who() === "Équipe" ? "" : who();
-    document.getElementById("lf").onsubmit = async e => { e.preventDefault(); const c = document.getElementById("lc").value, n = document.getElementById("ln").value.trim() || "Équipe", p = document.getElementById("le");
-      let j; try { const r = await fetch(window.YOKK_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", code: c, nom: n }) }); j = await r.json(); }
+    document.getElementById("lf").onsubmit = async e => { e.preventDefault(); const n = document.getElementById("ln").value.trim() || "Équipe", p = document.getElementById("le");
+      let j; try { const r = await fetch(window.YOKK_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", nom: n }) }); j = await r.json(); }
       catch (x) { p.hidden = false; p.textContent = "Serveur injoignable : vérifiez que le déploiement Apps Script est en accès « Tout le monde »."; return; }
       if (j.error === "server") { p.hidden = false; p.textContent = "Erreur du serveur Google : " + (j.message || ""); return; }
-      if (!j.ok) { p.hidden = false; p.textContent = "Code incorrect."; return; }
-      try { localStorage.setItem("yokk-code", c); localStorage.setItem("yokk-nom", n); } catch (x) {}
+      if (!j.ok) { p.hidden = false; p.textContent = "Le serveur a refusé la connexion."; return; }
+      try { localStorage.setItem("yokk-nom", n); } catch (x) {}
       location.reload(); };
   }
 })();

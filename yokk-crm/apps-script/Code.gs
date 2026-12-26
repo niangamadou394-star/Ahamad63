@@ -1,8 +1,7 @@
 /**
  * Serveur gratuit du CRM YOKK, dans Google Sheets (Apps Script).
- * Installation : voir LISEZMOI. Le code d'accès de l'équipe se règle ci-dessous.
+ * Installation : voir LISEZMOI. Pas de code d'accès : chacun entre avec son prénom.
  */
-const CODE_ACCES = "CHANGER-MOI";
 const COLS = ["prospects", "taches", "activite", "planner"];
 
 function sheet_() {
@@ -39,7 +38,6 @@ function doPost(e) {
 }
 function handle_(e) {
   let b; try { b = JSON.parse(e.postData.contents); } catch (x) { return out_({ error: "bad" }); }
-  if (b.code !== CODE_ACCES) return out_({ error: "auth" });
   const nom = String(b.nom || "").slice(0, 40);
   if (b.action === "login") {
     const m = membres_(); if (nom && m.indexOf(nom) < 0) { m.push(nom); props_().setProperty("membres", JSON.stringify(m)); }
