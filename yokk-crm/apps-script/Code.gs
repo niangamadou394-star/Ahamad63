@@ -3,7 +3,7 @@
  * Installation : voir LISEZMOI. Le code d'accès de l'équipe se règle ci-dessous.
  */
 const CODE_ACCES = "CHANGER-MOI";
-const COLS = ["prospects", "taches", "activite"];
+const COLS = ["prospects", "taches", "activite", "planner"];
 
 function sheet_() {
   let ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -51,7 +51,7 @@ function handle_(e) {
   }
   const sh = sheet_();
   if (b.action === "all") {
-    const rows = sh.getDataRange().getValues().slice(1), data = { prospects: [], taches: [], activite: [] };
+    const rows = sh.getDataRange().getValues().slice(1), data = { prospects: [], taches: [], activite: [], planner: [] };
     rows.forEach(r => { if (data[r[0]]) { try { data[r[0]].push(Object.assign({ id: String(r[1]) }, JSON.parse(r[2]))); } catch (x) {} } });
     data.activite.sort((a, b) => b.le - a.le); data.activite = data.activite.slice(0, 400);
     return out_({ data: data, v: version_(), peers: presence_(null), membres: membres_() });

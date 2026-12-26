@@ -9,3 +9,11 @@ Le site est en ligne sur **https://yokk-crm.onrender.com**. Les données sont en
 5. Copiez l'URL qui finit par `/exec` et collez-la dans `static/config.js`.
 
 Chaque membre se connecte avec son prénom et le code. Le bandeau « en ligne », la vue Équipe et le bureau 3D montrent qui est connecté et ce qu'il consulte.
+
+## Planner 2027 (inclus)
+
+L'onglet **Planner 2027** est l'espace perso de chaque membre : objectifs et étapes, habitudes de la semaine, to-do perso, contenu (de l'idée au post), école, alternance et code de la route, repas avec la liste de courses automatique. Dans le bureau 3D, l'écran « Planner 2027 » du studio montre l'avancement : touchez-le pour l'ouvrir.
+
+Les données du planner sont rangées dans la même feuille Google, collection « planner », une ligne par rubrique et par prénom. Attention : toute personne qui a le code d'accès peut techniquement les lire.
+
+Si le serveur Apps Script était déjà installé avant l'ajout du planner, recollez `apps-script/Code.gs` puis faites **Déployer > Gérer les déploiements > Modifier > Nouvelle version**.
