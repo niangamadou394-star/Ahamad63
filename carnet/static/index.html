@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Carnet de diagnostic · YOKK</title>
+<title>Carnet de diagnostic, YOKK</title>
 <meta name="description" content="Carnet de diagnostic pour trouver son idée de projet, avec l'accompagnement YOKK.">
 <meta name="theme-color" content="#0B0B0A">
 <meta name="robots" content="noindex">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0B0B0A;--ivory:#F7F3EA;--card:#FFFFFF;--line:#E4DDCE;--muted:#6E675B;--gold:#B8913F;--gold2:#D4AF6A;--soft:#F1EADB;--ok:#2F7D4F;--r:16px}
+:root{--ink:#0B0B0A;--ivory:#FFFFFF;--card:#FFFFFF;--line:#E3E2DF;--muted:#6E675B;--gold:#B8913F;--gold2:#D4AF6A;--soft:#F2F1EF;--ok:#2F7D4F;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:Archivo,system-ui,sans-serif;background:var(--ivory);color:var(--ink);min-height:100vh;font-size:17px;line-height:1.5}
@@ -20,10 +20,10 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top .row{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .top img{width:26px}
 .top b{font-variation-settings:"wdth" 110;font-weight:800;letter-spacing:.08em}
-.top .step{margin-left:auto;font:500 13px "IBM Plex Mono";letter-spacing:.05em;color:#F7F3EAaa}
-.prog{max-width:720px;margin:10px auto 0;height:5px;border-radius:9px;background:#F7F3EA22;overflow:hidden}
+.top .step{margin-left:auto;font:500 13px "IBM Plex Mono";letter-spacing:.05em;color:#FFFFFFaa}
+.prog{max-width:720px;margin:10px auto 0;height:5px;border-radius:9px;background:#FFFFFF22;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--gold2);transition:width .4s}
-.save{max-width:720px;margin:6px auto 0;font:500 12px "IBM Plex Mono";color:#F7F3EA88;min-height:16px}
+.save{max-width:720px;margin:6px auto 0;font:500 12px "IBM Plex Mono";color:#FFFFFF88;min-height:16px}
 main{max-width:720px;margin:0 auto;padding:28px 16px 140px}
 .kick{font:500 13px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 h1{font-variation-settings:"wdth" 75;font-weight:850;font-size:clamp(34px,8vw,52px);line-height:.98;text-transform:uppercase;margin:10px 0 14px}
@@ -48,7 +48,7 @@ h1 span{background:var(--gold2);padding:0 .12em}
 .rep .sub{font-size:14px;color:var(--muted);margin-top:10px;font-weight:600}
 .rep input[type=text]{margin-top:6px}
 .add{margin-top:12px;width:100%;border:1.5px dashed var(--gold);background:none;color:var(--gold);border-radius:12px;padding:14px;font-weight:700;cursor:pointer;min-height:48px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#F7F3EAee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px max(12px,env(safe-area-inset-bottom));z-index:20}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#FFFFFFee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px max(12px,env(safe-area-inset-bottom));z-index:20}
 .nav .row{max-width:720px;margin:0 auto;display:flex;gap:10px}
 .btn{border:0;border-radius:14px;padding:16px 20px;font-weight:800;font-size:17px;cursor:pointer;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.pri{background:var(--ink);color:var(--ivory);flex:1}
@@ -111,7 +111,7 @@ const PARTS = [
   { id: "modele", t: "Quelle personne vous inspire dans sa façon de travailler ? Pourquoi ?", type: "area" },
   { id: "journee", t: "Dans 3 ans, votre journée de travail idéale ressemble à quoi ?", type: "area", h: "Où, avec qui, à faire quoi." },
   { id: "cadres", t: "Les façons de travailler qui vous attirent", type: "chips", multi: true, opts: ["Travailler seule", "En équipe ou avec une associée", "Contact direct avec des clients", "Travail manuel ou créatif", "Sur ordinateur, en ligne", "Vendre des produits", "Vendre un service", "Transmettre, former, accompagner", "Être sur le terrain, se déplacer"] } ] },
- { id: "p4", title: "Ce que je vois autour de moi", intro: "Les bons projets répondent à un vrai problème. Pendant quelques jours, notez chaque fois que vous ou quelqu'un dit « c'est compliqué », « ça n'existe pas ici » ou « c'est trop cher ».", q: [
+ { id: "p4", title: "Ce que je vois autour de moi", intro: "Les bons projets répondent à un problème concret. Pendant quelques jours, notez chaque fois que vous ou quelqu'un dit « c'est compliqué », « ça n'existe pas ici » ou « c'est trop cher ».", q: [
   { id: "problemes", t: "Problèmes ou besoins observés", type: "rep", min: 3, max: 10, item: "Problème", fields: [{ id: "pb", t: "Le problème ou le besoin", type: "text" }, { id: "qui", t: "Qui le vit ?", type: "text" }, { id: "comment", t: "Comment font-ils aujourd'hui ?", type: "text" }, { id: "payer", t: "Seraient-ils prêts à payer ?", type: "chips", opts: ["Oui", "Peut-être", "Non"] }] },
   { id: "loin", t: "Quel produit ou service allez-vous chercher loin, faute de le trouver près de chez vous ?", type: "area" },
   { id: "decu", t: "Quel service vous déçoit souvent ? Que feriez-vous mieux ?", type: "area" },
@@ -181,7 +181,7 @@ function render() {
   app.innerHTML = `<div class="kick">Partie ${S.step + 1} sur ${PARTS.length}</div><h1>${esc(p.title)}</h1><p class="lead">${esc(p.intro)}</p>` +
     p.q.map(q => `<div class="q"><label class="t">${esc(q.t)}</label>${q.h ? `<div class="h">${esc(q.h)}</div>` : ""}${field(q, S.a[q.id], [q.id])}</div>`).join("") +
     `<div class="tip">Vous pouvez passer une question et y revenir. Vos réponses restent enregistrées sur ce téléphone, même si vous fermez la page.</div>`;
-  nav.innerHTML = `<button class="btn sec" id="prev">←</button><button class="btn pri" id="next">${S.step === PARTS.length - 1 ? "Relire et envoyer" : "Partie suivante →"}</button>`;
+  nav.innerHTML = `<button class="btn sec" id="prev">Retour</button><button class="btn pri" id="next">${S.step === PARTS.length - 1 ? "Relire et envoyer" : "Partie suivante"}</button>`;
   $("#prev").onclick = () => go(S.step - 1); $("#next").onclick = () => go(S.step + 1);
   bind();
 }
@@ -206,20 +206,20 @@ function renderHome() {
   const keep = () => { S.who.nom = $("#wn").value; S.who.tel = $("#wt").value; save(); };
   $("#wn").oninput = keep; $("#wt").oninput = keep;
   app.querySelectorAll("[data-go]").forEach(li => li.onclick = () => go(+li.dataset.go));
-  nav.innerHTML = `<button class="btn pri" id="start">${any ? "Reprendre le carnet →" : "Commencer →"}</button>`;
+  nav.innerHTML = `<button class="btn pri" id="start">${any ? "Reprendre le carnet" : "Commencer"}</button>`;
   $("#start").onclick = () => { if (!S.who.nom || !S.who.nom.trim()) { $("#wn").focus(); $("#wn").style.borderColor = "#A0522D"; return; } const first = PARTS.findIndex(p => { const [n, t] = partDone(p); return n < t; }); go(any && first >= 0 ? first : 0); };
 }
 function fmt(q, v) {
   if (!filled(v)) return "";
-  if (q.type === "rep") return v.filter(r => filled(Object.values(r))).map((r, k) => `${k + 1}. ` + q.fields.map(f => r[f.id] ? (f.type === "scale" ? `niveau ${r[f.id]}/5` : f.id === "payer" ? `prêts à payer : ${r[f.id]}` : f.id === "demande" ? `demandé : ${r[f.id]}` : r[f.id]) : "").filter(Boolean).join(" · ")).join("\n");
+  if (q.type === "rep") return v.filter(r => filled(Object.values(r))).map((r, k) => `${k + 1}. ` + q.fields.map(f => r[f.id] ? (f.type === "scale" ? `niveau ${r[f.id]}/5` : f.id === "payer" ? `prêts à payer : ${r[f.id]}` : f.id === "demande" ? `demandé : ${r[f.id]}` : r[f.id]) : "").filter(Boolean).join(", ")).join("\n");
   if (q.type === "rank") return v.map((x, k) => `${k + 1}. ${x}`).join("\n");
   if (Array.isArray(v)) return v.join(", ");
   if (q.type === "date") { const d = new Date(v + "T12:00"); return isNaN(d) ? v : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
   return String(v).trim();
 }
 function asText() {
-  let s = `CARNET DE DIAGNOSTIC YOKK\n${S.who.nom || ""}${S.who.tel ? " · " + S.who.tel : ""}\n`;
-  PARTS.forEach((p, i) => { s += `\n== PARTIE ${i + 1} · ${p.title.toUpperCase()} ==\n`; p.q.forEach(q => { const f = fmt(q, S.a[q.id]); s += `\n> ${q.t}\n${f || "(sans réponse)"}\n`; }); });
+  let s = `CARNET DE DIAGNOSTIC YOKK\n${S.who.nom || ""}${S.who.tel ? ", " + S.who.tel : ""}\n`;
+  PARTS.forEach((p, i) => { s += `\n== PARTIE ${i + 1}, ${p.title.toUpperCase()} ==\n`; p.q.forEach(q => { const f = fmt(q, S.a[q.id]); s += `\n> ${q.t}\n${f || "(sans réponse)"}\n`; }); });
   return s;
 }
 function renderRecap() {
@@ -229,7 +229,7 @@ function renderRecap() {
     `<div class="recap">` + PARTS.map((p, i) => `<h3 data-go="${i}" style="cursor:pointer">${i + 1}. ${esc(p.title)} ✎</h3><dl>${p.q.map(q => { const f = fmt(q, S.a[q.id]); return `<dt>${esc(q.t)}</dt><dd class="${f ? "" : "empty"}">${f ? esc(f) : "Sans réponse"}</dd>`; }).join("")}</dl>`).join("") + `</div><div class="err" id="err"></div>`;
   app.querySelectorAll("[data-go]").forEach(h => h.onclick = () => go(+h.dataset.go));
   const api = (window.CARNET_API || "").trim();
-  nav.innerHTML = `<button class="btn sec" id="prev">←</button>` + (api ? `<button class="btn gold" id="send">Envoyer mes réponses</button>` : `<a class="btn gold" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>`);
+  nav.innerHTML = `<button class="btn sec" id="prev">Retour</button>` + (api ? `<button class="btn gold" id="send">Envoyer mes réponses</button>` : `<a class="btn gold" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>`);
   $("#prev").onclick = () => go(PARTS.length - 1);
   if (!api) { $("#wa").href = `https://wa.me/${WA}?text=` + encodeURIComponent(asText()); $("#wa").onclick = () => { S.sent = true; save(); }; return; }
   $("#send").onclick = async () => {

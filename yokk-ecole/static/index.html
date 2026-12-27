@@ -224,8 +224,8 @@ summary .c{font:500 15px var(--cond);color:var(--doux)}
   function afficher() {
     const l = L[cur], fait = !!E.fait[l.id], estPremiere = cur === premiere() && !fait;
     $("mot").textContent = estPremiere ? "Aujourd'hui" : fait ? "Terminée" : "Plus tard";
-    $("ou").innerHTML = "Leçon <em>" + (cur + 1) + "</em> sur " + N + " · semaine " + l.s + ", jour " + l.j;
-    $("etape").textContent = "Étape " + (etapeDe(l.s) + 1) + " · " + ETAPES[etapeDe(l.s)].n;
+    $("ou").innerHTML = "Leçon <em>" + (cur + 1) + "</em> sur " + N + ", semaine " + l.s + ", jour " + l.j;
+    $("etape").textContent = "Étape " + (etapeDe(l.s) + 1) + ", " + ETAPES[etapeDe(l.s)].n;
     $("titre").textContent = l.t;
     $("comprendre").textContent = l.c;
     $("faire").textContent = l.f;
@@ -259,7 +259,7 @@ summary .c{font:500 15px var(--cond);color:var(--doux)}
       const ls = L.filter(l => l.s >= e.s[0] && l.s <= e.s[1]);
       const f = ls.filter(l => E.fait[l.id]).length;
       const cls = f === ls.length ? "fait" : i === ici ? "ici" : "";
-      return '<li class="' + cls + '"><b>' + e.n + '</b><span>SEMAINES ' + e.s[0] + " À " + e.s[1] + " · " + f + " / " + ls.length +
+      return '<li class="' + cls + '"><b>' + e.n + '</b><span>SEMAINES ' + e.s[0] + " À " + e.s[1] + ", " + f + " / " + ls.length +
         '</span><div class="barre"><i style="width:' + Math.round(f / ls.length * 100) + '%"></i></div></li>';
     }).join("");
 

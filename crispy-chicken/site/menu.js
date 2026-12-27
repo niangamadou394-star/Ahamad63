@@ -7,7 +7,7 @@ window.CC_INFO = {
   email: "nirobsm4@gmail.com",
   adresse: "62 rue Fontgiève",
   ville: "63000 Clermont-Ferrand",
-  horaires: "",           // à compléter, ex. "Tous les jours · 11h30 – 23h30"
+  horaires: "",           // à compléter, ex. "Tous les jours, 11h30 - 23h30"
   instagram: "",          // à compléter, ex. "crispychicken"
   // Mentions légales : à compléter dès que le client les donne
   societe: "INDIAN SHOP",            // raison sociale, ex. "SAS CRISPY CHICKEN"

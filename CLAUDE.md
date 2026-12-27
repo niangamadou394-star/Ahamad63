@@ -4,6 +4,27 @@
 - Aucun tiret long (cadratin), ni dans les textes, ni comme trait décoratif. Tiret simple "-" uniquement.
 - Rien qui fasse "généré par l'IA" : pas de rangées d'icônes génériques, pas d'étoiles scintillantes, pas de cartes identiques alignées, pas de faux QR codes, pas de texte de remplissage, aucune info inventée.
 - Aucun encadrement autour du texte : pas de cadres, de bulles, de pastilles à contour, de cartes avec bordure ou ombre décalée. Le texte est posé sur le fond. La hiérarchie passe par la taille, la police, la couleur et l'espace.
+- Les 20 signes "site fait par l'IA", interdits partout (sites, apps, visuels) :
+  1. un rond vert qui clignote ("en ligne", "disponible") ;
+  2. des icônes étincelles (✦ ✨) ;
+  3. des bordures de couleur sur le côté gauche d'un bloc ;
+  4. des sections qui apparaissent au scroll ;
+  5. tout rangé dans des cartes ;
+  6. trois blocs avec icônes côte à côte ;
+  7. des fonds crème ;
+  8. l'effet pixel ;
+  9. des chiffres inventés (seulement des chiffres réels et vérifiés) ;
+  10. des surtitres partout (petit texte en capitales au-dessus des titres) ;
+  11. un halo flou derrière l'image principale ;
+  12. la police Instrument Serif ;
+  13. des phrases de deux mots ("Simple. Transparent.") ;
+  14. le mot "simple" ;
+  15. des petits points entre les mots (·) ;
+  16. des flèches sur chaque bouton (→) ;
+  17. des sections numérotées (01, 02, 03) ;
+  18. le mot "vrai" ;
+  19. un seul mot en italique dans le titre ;
+  20. des pastilles en haut de page (badges "Nouveau", "Studio - Paris").
 
 ## 2. Typographie (niveau Canva pro)
 - Un mot phare en très grand, en serif italique élégante ou en sans-serif très grasse.

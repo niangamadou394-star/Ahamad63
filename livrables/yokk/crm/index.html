@@ -118,14 +118,14 @@ function render(){
  const late=C.filter(c=>c.due&&c.due<today&&c.stage!=='Perdu');
  const won=C.filter(c=>c.stage==='Signé');const closed=won.length+C.filter(c=>c.stage==='Perdu').length;
  $('kp').innerHTML=[[F(active.reduce((a,c)=>a+Number(c.value||0),0)),'en cours dans le pipeline'],[F(won.reduce((a,c)=>a+Number(c.value||0),0)),'signé'],[active.length,'affaires ouvertes'],[late.length,'relances en retard']].map(([n,l])=>`<div><div class="num">${esc(n)}</div><small>${esc(l)}</small></div>`).join('');
- $('kan').innerHTML=STAGES.map(s=>{const xs=C.filter(c=>c.stage===s);return `<div><h3>${s} <span>${xs.length}</span></h3>${xs.map(c=>`<div class="it${c.id===sel?' sel':''}" data-id="${esc(c.id)}" tabindex="0"><b>${esc(c.name)}</b><span class="meta">${esc(c.comp||'')}${c.value?' · '+esc(F(c.value)):''}</span>${c.next?`<br><span class="meta${c.due&&c.due<today?' late':''}">${esc(c.next)}${c.due?' · '+esc(fr(c.due)):''}</span>`:''}</div>`).join('')}</div>`}).join('');
+ $('kan').innerHTML=STAGES.map(s=>{const xs=C.filter(c=>c.stage===s);return `<div><h3>${s} <span>${xs.length}</span></h3>${xs.map(c=>`<div class="it${c.id===sel?' sel':''}" data-id="${esc(c.id)}" tabindex="0"><b>${esc(c.name)}</b><span class="meta">${esc(c.comp||'')}${c.value?', '+esc(F(c.value)):''}</span>${c.next?`<br><span class="meta${c.due&&c.due<today?' late':''}">${esc(c.next)}${c.due?', '+esc(fr(c.due)):''}</span>`:''}</div>`).join('')}</div>`}).join('');
  const rel=C.filter(c=>c.stage!=='Perdu'&&c.stage!=='Signé'&&(c.next||c.due)).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
- $('rel').innerHTML=rel.map(c=>`<li><span class="t"><b>${esc(c.name)}</b> <span class="note">${esc(c.stage)}</span><br><span class="${c.due&&c.due<today?'late':'note'}" style="${c.due&&c.due<today?'color:var(--bad)':''}">${esc(c.next||'Action à définir')}${c.due?' · '+esc(fr(c.due)):''}</span></span><button class="btn ghost" data-open="${esc(c.id)}">Ouvrir la fiche</button></li>`).join('')||'<li class="note">Rien à relancer.</li>';
+ $('rel').innerHTML=rel.map(c=>`<li><span class="t"><b>${esc(c.name)}</b> <span class="note">${esc(c.stage)}</span><br><span class="${c.due&&c.due<today?'late':'note'}" style="${c.due&&c.due<today?'color:var(--bad)':''}">${esc(c.next||'Action à définir')}${c.due?', '+esc(fr(c.due)):''}</span></span><button class="btn ghost" data-open="${esc(c.id)}">Ouvrir la fiche</button></li>`).join('')||'<li class="note">Rien à relancer.</li>';
  renderFiche();build3D();
 }
 function renderFiche(){
  const c=C.find(x=>x.id===sel);$('fiche').classList.toggle('hide',!c);$('noSel').classList.toggle('hide',!!c);if(!c)return;
- $('fName').textContent=c.name;$('fSub').textContent=[c.comp,c.stage,c.value?F(c.value):''].filter(Boolean).join(' · ');
+ $('fName').textContent=c.name;$('fSub').textContent=[c.comp,c.stage,c.value?F(c.value):''].filter(Boolean).join(', ');
  if($('fiche').dataset.id!==c.id){$('fiche').dataset.id=c.id;$('eName').value=c.name||'';$('eComp').value=c.comp||'';$('eStage').value=c.stage;$('eVal').value=c.value||'';$('eZone').value=c.zone||'Dakar';$('eSvc').value=c.svc||SVC[0];$('eMail').value=c.mail||'';$('eSrc').value=c.src||'';$('eNext').value=c.next||'';$('eDue').value=c.due||'';$('mOut').classList.add('hide');$('mRow').classList.add('hide');$('eNote').textContent=''}
  $('hist').innerHTML=[...(c.hist||[])].reverse().map(h=>`<li><div class="d">${esc(fr(h.d))}</div>${esc(h.t)}</li>`).join('')||'<li class="note">Pas encore d\'historique.</li>';
 }
@@ -195,7 +195,7 @@ function build3D(){if(!group)return;while(group.children.length)group.remove(gro
 }
 const ray=self.THREE?new THREE.Raycaster():null,mp=self.THREE?new THREE.Vector2():null;
 function pick(e){const b=cv.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(coins)[0];hover=h?h.object:null;const tp=$('tip');
- if(hover){tp.textContent=hover.userData.name+' · '+hover.userData.stage;tp.style.display='block';tp.style.left=(e.clientX-b.left+14)+'px';tp.style.top=(e.clientY-b.top+10)+'px';cv.style.cursor='pointer'}else{tp.style.display='none';cv.style.cursor=''}}
+ if(hover){tp.textContent=hover.userData.name+', '+hover.userData.stage;tp.style.display='block';tp.style.left=(e.clientX-b.left+14)+'px';tp.style.top=(e.clientY-b.top+10)+'px';cv.style.cursor='pointer'}else{tp.style.display='none';cv.style.cursor=''}}
 function loop(){requestAnimationFrame(loop);if(!drag&&motion)ang+=vel;
  const mob=cv.clientWidth<700,d=mob?31:17;cam.position.set(Math.sin(ang)*d*Math.cos(tilt),Math.sin(tilt)*d+.6,Math.cos(ang)*d*Math.cos(tilt)+3);cam.lookAt(mob?0:-3.2,mob?3.2:1.6,1.5);
  const t=performance.now()/1000;coins.forEach((m,i)=>{if(m===hover)m.rotation.y+=.05;else if(motion)m.rotation.y+=.004});

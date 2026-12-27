@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F5F0E6,#0B0A09);--ink:light-dark(#1E1A15,#F2ECE1);--mut:light-dark(#6f6556,#a39a8b);--g:light-dark(#9C7536,#D4AF6A);--line:light-dark(#1e1a1522,#f2ece11c);--soft:light-dark(#ebe3d4,#171513);--ok:light-dark(#3d7a4c,#6fbf85);--bad:light-dark(#a8402b,#e07a62)}
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0B0A09);--ink:light-dark(#1E1A15,#F2ECE1);--mut:light-dark(#6f6556,#a39a8b);--g:light-dark(#9C7536,#D4AF6A);--line:light-dark(#1e1a1522,#f2ece11c);--soft:light-dark(#ebe3d4,#171513);--ok:light-dark(#3d7a4c,#6fbf85);--bad:light-dark(#a8402b,#e07a62)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -218,7 +218,7 @@ function render(){
  if(document.activeElement!==$('caGoal'))$('caGoal').value=goal||'';
  $('clients').innerHTML=cl.map(c=>`<li data-c="${esc(c.id)}"><span class="t"><b>${esc(c.name)}</b><br><span class="meta" style="white-space:normal">${esc(c.next||'')}</span></span><select data-act="clst" aria-label="Statut">${STAT.map(s=>`<option${s===c.st?' selected':''}>${s}</option>`).join('')}</select><button class="x" data-act="cldel" aria-label="Supprimer">×</button></li>`).join('')||'<li class="note">Aucun client.</li>';
  // contenu
- $('kan').innerHTML=STEPS.map((s,i)=>`<div><h3>${s} <span class="meta">${S.content.items.filter(c=>c.step===i).length}</span></h3>${S.content.items.filter(c=>c.step===i).map(c=>`<div class="it" data-ct="${esc(c.id)}"><b>${esc(c.title)}</b><span class="tag">${esc(c.pf)}</span><div class="acts">${i>0?'<button data-act="ctback">← retour</button>':''}${i<4?'<button data-act="ctnext">étape suivante →</button>':''}<button data-act="ctdel">supprimer</button></div></div>`).join('')}</div>`).join('');
+ $('kan').innerHTML=STEPS.map((s,i)=>`<div><h3>${s} <span class="meta">${S.content.items.filter(c=>c.step===i).length}</span></h3>${S.content.items.filter(c=>c.step===i).map(c=>`<div class="it" data-ct="${esc(c.id)}"><b>${esc(c.title)}</b><span class="tag">${esc(c.pf)}</span><div class="acts">${i>0?'<button data-act="ctback">← retour</button>':''}${i<4?'<button data-act="ctnext">étape suivante</button>':''}<button data-act="ctdel">supprimer</button></div></div>`).join('')}</div>`).join('');
  // dates
  $('dates').innerHTML=[...S.dates.items].sort((a,b)=>a.date<b.date?-1:1).map(dateLi).join('')||'<li class="note">Aucune date.</li>';
  // code
@@ -300,7 +300,7 @@ $('mailLoad').onclick=async()=>{
   const th=p.threads||[];$('mailNote').textContent=th.length?th.length+' mails non lus.':'Aucun mail non lu. Bien joué.';
   $('mails').innerHTML=th.map(t=>{const m=(t.messages||[])[0]||t;return `<div class="mail" data-th="${esc(t.id)}"><div class="from"></div><div class="subj"></div><div class="snip"></div>
    <div class="ctrl"><select aria-label="Intérêt"><option value="oui">Ça m'intéresse</option><option value="peut-etre">À voir, je veux plus d'infos</option><option value="non">Pas intéressé, refus poli</option></select><select aria-label="Langue"><option>français</option><option>anglais</option></select><button class="btn" data-mail="draft">Préparer la réponse</button></div><div class="out hide"><textarea aria-label="Réponse"></textarea><div class="ctrl"><button class="btn" data-mail="save">Garder en brouillon dans Gmail</button><span class="note"></span></div></div></div>`}).join('');
-  th.forEach(t=>{const m=(t.messages||[])[0]||t,el=document.querySelector(`[data-th="${CSS.escape(t.id)}"]`);el.querySelector('.from').textContent=nameOf(pick(m,'sender','from'))+(m.date?' · '+new Date(m.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'');el.querySelector('.subj').textContent=pick(m,'subject')||'(sans objet)';el.querySelector('.snip').textContent=pick(m,'snippet')||''});
+  th.forEach(t=>{const m=(t.messages||[])[0]||t,el=document.querySelector(`[data-th="${CSS.escape(t.id)}"]`);el.querySelector('.from').textContent=nameOf(pick(m,'sender','from'))+(m.date?', '+new Date(m.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'');el.querySelector('.subj').textContent=pick(m,'subject')||'(sans objet)';el.querySelector('.snip').textContent=pick(m,'snippet')||''});
  }catch(err){$('mailNote').textContent='Lecture impossible : '+(err.message||err.code||'erreur')}
 };
 const thr={};

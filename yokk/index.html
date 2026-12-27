@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YOKK · Agence de croissance pour entrepreneurs et commerçants au Sénégal</title>
+<title>YOKK - Agence de croissance pour entrepreneurs et commerçants au Sénégal</title>
 <meta name="description" content="YOKK accompagne les entrepreneurs et commerçants du Sénégal : site pour vendre, branding, vidéo de présentation, vidéo pub et stratégie de croissance. Yokk sa business.">
-<meta property="og:title" content="YOKK · Yokk sa business.">
+<meta property="og:title" content="YOKK - Yokk sa business.">
 <meta property="og:description" content="Site pour vendre, branding, vidéos et stratégie de croissance pour les entrepreneurs et commerçants du Sénégal.">
 <meta property="og:image" content="affiche-v2.jpg">
 <meta name="theme-color" content="#0A0A0A">
@@ -120,7 +120,7 @@ header.hide{transform:translateY(-100%)}
 .marquee{background:var(--gold-grad);color:var(--ink);overflow:hidden;padding:20px 0;transform:rotate(-1.5deg);margin:0 -10px;box-shadow:0 20px 40px #0006}
 .marquee .tr{display:flex;width:max-content;animation:mq 28s linear infinite}
 .marquee span{font-weight:800;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;padding:0 1.4rem;display:flex;align-items:center;gap:2.8rem;white-space:nowrap}
-.marquee span::after{content:"✦";font-size:1rem}
+.marquee span::after{content:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* services bento */
@@ -297,7 +297,7 @@ body::before{display:none}
 h2 .gold,.hero h1 .gold{font-style:italic;font-weight:500}
 .ti,.ti.g{background:transparent!important;box-shadow:none!important;border:1px solid #D4AF6A66;border-radius:50%}
 .ti::after{display:none}.ti svg,.ti.g svg{stroke:var(--gold)!important;stroke-width:6}
-.trust span+span::before{content:"·";color:var(--gold);margin-right:1.6rem;margin-left:-1rem}
+.trust span+span::before{content:none}
 .trust{gap:.6rem 1.6rem}
 .card{background:#121110}.card.big{background:#151413}
 .card::before{display:none}.card:hover{transform:none;box-shadow:none;border-color:#D4AF6A66}
@@ -355,6 +355,37 @@ section{padding:100px 0}
   details summary{padding:1.05rem 0}
 }
 </style>
+
+<style id="sans-signes-ia">
+/* Règles YOKK : aucun des 20 signes "fait par l'IA" */
+.kicker,.card .num,.step .sn,.pil .n,.ti,.badge,.rings,.giant,.scroll-cue,.for-who,.swipe{display:none!important}
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+.gold,h1 .gold,h2 .gold{font-style:normal!important;font-weight:inherit!important;color:inherit!important;background:none!important}
+.trust span+span::before{content:none!important}
+.trust{gap:.4rem 2rem}
+.marquee span::after{content:none!important}
+.card,.card.big,.offer,.offer.best,.col,.col.yes,.pil,.form,.direct a,.gal figure{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.card,.card.big,.card.half{padding:0 0 1.6rem!important}
+.offer,.offer.best{padding:0!important}
+.offer:hover,.card:hover{transform:none!important}
+.form{padding:0!important;backdrop-filter:none!important}
+.direct a{padding:.4rem 0!important}
+.bento{gap:44px 48px}
+.grid-o{gap:48px}
+.card h3{margin-top:0}
+.who{gap:.3rem 0}.who span{background:none!important;border:0!important;padding:0!important;border-radius:0!important;font-weight:500}
+.who span+span::before{content:", "}
+.gal figcaption{position:static!important;background:none!important;border:0!important;backdrop-filter:none!important;padding:.7rem 0 0!important;border-radius:0!important;color:var(--muted)}
+.gal figure{overflow:visible}
+.gal{grid-template-rows:auto!important;align-items:start}.gal .v{grid-row:auto!important}
+.gal figure:not(.v){aspect-ratio:auto!important}.gal figure:not(.v) img{aspect-ratio:16/10;height:auto!important}.gal .v video{aspect-ratio:9/16;height:auto!important}
+.phone3d{box-shadow:0 0 0 1.5px #555,0 0 0 3px #111,30px 40px 60px #0009!important}
+.hero{background:var(--deep)!important}
+.steps::before{display:none!important}
+summary i{border:0!important;background:none!important}
+.card .go{border-bottom:1px solid #D4AF6A66}
+.arrow{display:none!important}
+</style>
 </head>
 <body>
 
@@ -377,8 +408,7 @@ section{padding:100px 0}
 <section class="hero" id="accueil">
   <div class="wrap hero-grid">
     <div>
-      <div class="kicker rv">Entrepreneurs · Commerçants · Sénégal</div>
-      <h1 class="rv" style="--d:.08s">Votre business<br>mérite de <span class="gold">grandir.</span></h1>
+            <h1 class="rv" style="--d:.08s">Votre business<br>mérite de <span class="gold">grandir.</span></h1>
       <p class="lead rv" style="--d:.16s">On crée votre image et vos outils de vente : site pour vendre, branding, vidéos et stratégie de croissance. Vous, vous développez votre chiffre d'affaires.</p>
       <div class="ctas rv" style="--d:.24s">
         <a class="btn btn-gold" href="#projet">Démarrer mon projet <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -455,7 +485,7 @@ section{padding:100px 0}
 
 <section class="method" id="methode">
   <div class="wrap">
-    <div class="head"><div><div class="kicker rv">Notre méthode</div><h2 class="rv">Une méthode <span class="gold">en quatre étapes.</span></h2></div>
+    <div class="head"><div><div class="kicker rv">Notre méthode</div><h2 class="rv">Comment on avance avec vous.</h2></div>
       <p class="lead rv">Vous savez à chaque instant où en est votre projet.</p></div>
     <div class="steps">
       <div class="step rv"><div class="sn">01</div><h3>Diagnostic gratuit</h3><p>On échange sur votre activité, vos clients et vos objectifs.</p></div>
@@ -477,7 +507,7 @@ section{padding:100px 0}
         <a class="btn btn-ghost svc" data-svc="l'offre Lancement" href="#projet">Choisir Lancement</a>
       </div>
       <div class="offer best rv" style="--d:.08s">
-        <span class="badge">LE PLUS DEMANDÉ</span>
+        
         <h3>Visibilité</h3><div class="for">Vous voulez vendre en ligne</div>
         <ul><li>Site pour vendre (mobile)</li><li>Commande WhatsApp et paiement mobile</li><li>Vidéo de présentation</li><li>Vidéo publicitaire</li></ul>
         <a class="btn btn-gold svc" data-svc="l'offre Visibilité" href="#projet">Choisir Visibilité</a>
@@ -500,7 +530,6 @@ section{padding:100px 0}
     <div class="gal">
       <figure class="v rv"><video src="presentation-v2.mp4" muted loop playsinline preload="none" poster="poster-v2.jpg" class="lazyv"></video><figcaption>Vidéo de présentation</figcaption></figure>
       <figure class="rv" style="--d:.08s"><img src="logo-planche-v2.jpg" alt="Logo YOKK, le baobab, sur fond noir et sur fond clair" loading="lazy"><figcaption>Branding & logo</figcaption></figure>
-      <figure class="rv" style="--d:.16s"><img src="affiche-v2.jpg" alt="Affiche YOKK : votre business mérite de grandir" loading="lazy" style="object-position:top"><figcaption>Affiche réseaux sociaux</figcaption></figure>
     </div>
   </div>
 </section>
@@ -562,7 +591,7 @@ section{padding:100px 0}
 <section class="final">
   <div class="wrap">
     <p class="serif rv">Yokk sa business.</p>
-    <p class="sub rv">FAITES GRANDIR VOTRE BUSINESS</p>
+    <p class="sub rv">Le premier échange est gratuit, écrivez-nous sur WhatsApp.</p>
     <a class="btn rv" href="#projet">Démarrer mon projet <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
@@ -572,7 +601,7 @@ section{padding:100px 0}
   <div class="wrap">
     <a href="#" class="brand"><img src="logo-v2.svg" alt="" style="width:36px;height:36px"><div><b style="font-size:1rem">YOKK</b><small>AGENCE DE CROISSANCE</small></div></a>
     <nav aria-label="Pied de page"><a href="#services">Services</a><a href="#offres">Offres</a><a href="#creations">Créations</a><a href="#projet">Contact</a></nav>
-    <span>© <span id="y"></span> YOKK · Sénégal</span>
+    <span>© <span id="y"></span> YOKK, Sénégal</span>
   </div>
 </footer>
 
@@ -629,9 +658,6 @@ sound.onclick = () => { vid.muted = !vid.muted; if (!vid.muted) { vid.currentTim
 const lazy = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .3 });
 document.querySelectorAll(".lazyv").forEach(v => lazy.observe(v));
 
-/* apparitions au défilement */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll(".rv").forEach(el => io.observe(el));
 
 /* effets 3D (souris uniquement) */
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches;

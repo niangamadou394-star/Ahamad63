@@ -447,6 +447,22 @@ footer{background:#060607;border-top:1px solid var(--line);font-size:.82rem}
 .cbar{visibility:hidden;transform:translate(-50%,calc(100% + 140px))!important;transition:transform .45s var(--ease),visibility 0s .45s}
 .cbar.on{visibility:visible;transform:translate(-50%,0)!important;transition:transform .45s var(--ease)}
 </style>
+
+<style id="sans-signes-ia">
+/* Règles YOKK : aucun des 20 signes "fait par l'IA" */
+.kicker:not(#mb),.stats i,.use .em,.step .ic,.p .br,.p .nph{display:none!important}
+.step::after{content:none!important}
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+h1 em,h2 em{font-style:normal!important;color:inherit!important;background:none!important;-webkit-background-clip:initial!important}
+.hero{background:var(--bg)!important}
+.stats{gap:.4rem 1.8rem}.stats span{border:0!important;background:none!important;padding:0!important;border-radius:0!important}
+.use,.use:hover,.step{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;transform:none!important}
+.p,.p:hover{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;transform:none!important}
+.p .im{border-radius:0!important}.p .im::after{content:none!important}.p .bd{margin-top:0!important;padding:1rem 0 0!important}
+.p .sp span{border:0!important;background:none!important;padding:0!important;border-radius:0!important}.p .sp span+span::before{content:", "}.p .sp{gap:0!important}
+.shop{background:var(--bg)!important}
+.addr>a{background:none!important;border:0!important;padding:.3rem 0!important;border-radius:0!important}.addr .ic{background:none!important;width:auto!important;height:auto!important}
+</style>
 </head>
 <body>
 
@@ -468,11 +484,10 @@ footer{background:#060607;border-top:1px solid var(--line);font-size:.82rem}
   <div class="spot" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="kicker rv">PC · iPad · iPhone · Dakar</div>
-      <h1 class="rv">Le bon PC,<br>au <em>bon prix.</em></h1>
+            <h1 class="rv">Le bon PC,<br>au <em>bon prix.</em></h1>
       <p class="lead rv">PC portables HP, Dell, Lenovo ThinkPad, MacBook, Surface, mais aussi iPad et iPhone : pour étudiants, entrepreneurs et entreprises. Choisissez en ligne, commandez sur WhatsApp.</p>
       <div class="ctas rv">
-        <a class="btn btn-red" href="#catalogue">Voir le catalogue <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-red" href="#catalogue">Voir le catalogue</a>
         <a class="btn btn-wa wa" href="#"><svg class="ico wa-ico" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg>78 171 75 38</a>
       </div>
       <div class="stats rv"><span><i></i>En stock en boutique</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>87 Av. Lamine Guèye</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Conseil sur WhatsApp</span></div>
@@ -521,9 +536,9 @@ footer{background:#060607;border-top:1px solid var(--line);font-size:.82rem}
     <h2 class="rv">Quel PC <em>pour vous ?</em></h2>
     <p class="lead rv">Choisissez votre usage : on vous montre les produits adaptés.</p>
     <div class="uses">
-      <button class="use rv" type="button" data-use="Études & bureautique"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span><h3>Études & bureautique</h3><p>Cours, Word, Excel, Internet, visio. Léger et fiable pour tous les jours.</p><b>Voir les PC →</b></button>
-      <button class="use rv" type="button" data-use="Pro & multitâche"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Pro & multitâche</h3><p>Plusieurs logiciels ouverts, gestion, comptabilité, beaucoup d'onglets.</p><b>Voir les PC →</b></button>
-      <button class="use rv" type="button" data-use="Création"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></span><h3>Création</h3><p>Montage vidéo, retouche photo, design : plus de puissance et un bel écran.</p><b>Voir les PC →</b></button>
+      <button class="use rv" type="button" data-use="Études & bureautique"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span><h3>Études & bureautique</h3><p>Cours, Word, Excel, Internet, visio. Léger et fiable pour tous les jours.</p><b>Voir les PC</b></button>
+      <button class="use rv" type="button" data-use="Pro & multitâche"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Pro & multitâche</h3><p>Plusieurs logiciels ouverts, gestion, comptabilité, beaucoup d'onglets.</p><b>Voir les PC</b></button>
+      <button class="use rv" type="button" data-use="Création"><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></span><h3>Création</h3><p>Montage vidéo, retouche photo, design : plus de puissance et un bel écran.</p><b>Voir les PC</b></button>
     </div>
   </div>
 </section>
@@ -531,7 +546,7 @@ footer{background:#060607;border-top:1px solid var(--line);font-size:.82rem}
 <section class="how" id="commander">
   <div class="wrap">
     <div class="kicker rv">Comment commander</div>
-    <h2 class="rv">Simple comme <em>1, 2, 3.</em></h2>
+    <h2 class="rv">Commander en trois étapes.</h2>
     <div class="steps">
       <div class="step rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><h3>Ajoutez à votre sélection</h3><p>Un ou plusieurs produits, depuis le catalogue ou la fiche produit.</p></div>
       <div class="step rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></div><h3>Envoyez sur WhatsApp</h3><p>Votre message est déjà rédigé : on vous confirme la disponibilité et le prix.</p></div>
@@ -548,7 +563,7 @@ footer{background:#060607;border-top:1px solid var(--line);font-size:.82rem}
       <h2 class="rv">Passez nous <em>voir.</em></h2>
       <p class="lead rv">Venez voir votre futur PC avant de l'acheter.</p>
       <div class="addr rv">
-        <a href="https://www.google.com/maps/search/?api=1&query=87+Avenue+Lamine+Gu%C3%A8ye+Dakar" target="_blank" rel="noopener"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>87 Avenue Lamine Guèye</b><span>Dakar · Itinéraire Google Maps</span></div></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=87+Avenue+Lamine+Gu%C3%A8ye+Dakar" target="_blank" rel="noopener"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>87 Avenue Lamine Guèye</b><span>Dakar, itinéraire Google Maps</span></div></a>
         <a class="wa" href="#"><div class="ic" style="background:var(--wa)"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></div><div><b>WhatsApp : 78 171 75 38</b><span>Conseil et commande</span></div></a>
         <a href="tel:+221781717538"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><b>Appeler la boutique</b><span>+221 78 171 75 38</span></div></a>
       </div>
@@ -560,7 +575,7 @@ footer{background:#060607;border-top:1px solid var(--line);font-size:.82rem}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="y"></span> ORDI JAMBAAR · PC, iPad et iPhone à Dakar</span>
+    <span>© <span id="y"></span> ORDI JAMBAAR, PC, iPad et iPhone à Dakar</span>
     <span>Site réalisé par <a href="https://yokk.onrender.com" target="_blank" rel="noopener" style="color:#E9C46A;font-weight:700">YOKK</a></span>
   </div>
 </footer>
@@ -811,7 +826,7 @@ function draw() {
   grid.innerHTML = list.map((p, i) => `
     <article class="p tilt" style="animation-delay:${i * 40}ms"><button class="cmp" type="button" data-cmp="${p.id}"></button>
       <div class="im" data-open="${p.id}" role="button" tabindex="0" aria-label="Voir ${p.nom}"><img src="${photo(p.img)}" alt="${p.nom}" loading="lazy">${p.imgs.length > 1 ? `<img class="alt" src="${photo(p.imgs[1])}" alt="" loading="lazy">` : ""}<span class="br">${p.marque.toUpperCase()}</span>${p.imgs.length > 1 ? `<span class="nph">${p.imgs.length} photos</span>` : ""}</div>
-      <div class="bd"><h3 data-open="${p.id}">${p.nom}</h3>${p.usages.length ? `<div class="for">${p.usages.join(" · ")}</div>` : ""}
+      <div class="bd"><h3 data-open="${p.id}">${p.nom}</h3>${p.usages.length ? `<div class="for">${p.usages.join(", ")}</div>` : ""}
         <div class="sp">${short(p).map(s => `<span>${s}</span>`).join("") || "<span>Caractéristiques sur demande</span>"}</div>
         <div class="ft"><div class="pr">${p.prix || "Prix sur demande"}<small>En boutique</small></div>
         <button class="add" type="button" data-id="${p.id}"></button></div>
@@ -845,7 +860,7 @@ const cmodal = $("cmodal");
 function openCmp() {
   const ps = cmp.map(byId), skip = /^(config|modèle)/i;
   const keys = [...new Set(ps.flatMap(p => p.specs.map(s => s[0]).filter(k => !skip.test(k))))];
-  const cell = (v) => v ? `<td>${v}</td>` : `<td class="no">—</td>`;
+  const cell = (v) => v ? `<td>${v}</td>` : `<td class="no">-</td>`;
   const rows = [["Prix", p => p.prix || "Sur demande"], ["Catégorie", p => p.cat], ["Idéal pour", p => p.usages.join(", ")],
     ...keys.map(k => [k, p => (p.specs.find(s => s[0] === k) || [])[1]])];
   $("ctable").innerHTML = `<thead><tr><th></th>${ps.map(p => `<td><img src="${photo(p.img)}" alt="${p.nom}" data-copen="${p.id}"><small>${p.marque.toUpperCase()}</small><b>${p.nom}</b></td>`).join("")}</tr></thead>

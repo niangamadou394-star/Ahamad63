@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2B2118">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ivory:#F6F1E9; --sand:#EADFCF; --sand2:#D9C6AA; --clay:#B08A57; --brown:#6B4A2E; --ink:#2B2118; --muted:#6f6254;
@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:Montserrat,system-ui,sans-serif;font-weight:400;background:var(--ivory);color:var(--ink);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:Jost,system-ui,sans-serif;font-weight:400;background:var(--ivory);color:var(--ink);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--clay);outline-offset:3px}
@@ -72,7 +72,7 @@ header.s{background:#F6F1E9ee;backdrop-filter:blur(12px);box-shadow:0 1px 0 var(
 .band{background:var(--ink);color:var(--sand);padding:22px 0;overflow:hidden}
 .band .tr{display:flex;width:max-content;animation:mq 34s linear infinite}
 .band span{font-family:var(--serif);font-size:1.35rem;letter-spacing:.14em;padding:0 2rem;display:flex;align-items:center;gap:4rem;white-space:nowrap}
-.band span::after{content:"✦";font-size:.7rem;color:var(--clay)}
+.band span::after{content:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* appartements */
@@ -100,7 +100,7 @@ header.s{background:#F6F1E9ee;backdrop-filter:blur(12px);box-shadow:0 1px 0 var(
 .apt li{padding:.35rem 0;border-bottom:1px solid var(--line)}
 .apt .row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .apt .pr{font-family:var(--serif);font-size:1.3rem}
-.apt .pr small{display:block;font-family:Montserrat;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.apt .pr small{display:block;font-family:Jost;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .apt .btn{min-height:46px;padding:0 1.2rem;font-size:.7rem}
 
 /* entreprises */
@@ -379,6 +379,33 @@ h2 i,h1 i,h3 i{font-style:italic;color:var(--clay)}
  .mbar .a1{background:var(--ink);color:var(--ivory)}.mbar .a2{background:#fffdf8;color:var(--ink);border:1px solid #2b211822}
  body{padding-bottom:80px}.float{display:none!important}body.sb .mbar{display:none}}
 </style>
+
+<style id="sans-signes-ia">
+/* Règles YOKK : aucun des 20 signes "fait par l'IA" */
+:root{--ivory:#FFFFFF;--sand:#EFEDEA}
+body{font-family:Jost,system-ui,sans-serif}
+.hero{background:#fff!important}
+header.s{background:#ffffffee}
+.k,.kk,.chap,.uni .num,.tx .no,.mg .n,.three .n,.cue,.glow,.sun,.bt .spot,.apt .tag{display:none!important}
+.st::before{content:none!important}
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+h1 i,h2 i,h3 i,.ct1 h1 i,.ct2 h1 i,.ct3 h1 i{font-style:normal!important;color:inherit!important}
+.band span::after{content:none!important}
+.bg.has::before{filter:brightness(.75)!important;transform:none!important}
+.apt,.apt:hover{background:none!important;box-shadow:none!important;border-radius:0!important;transform:none!important}
+.apt .bd{padding:1.4rem 0 0!important}
+.inc{background:none!important;border:0!important;gap:28px 40px!important}.inc div{background:none!important;padding:0!important}
+.qs{background:none!important;border:0!important;gap:40px!important}.qs figure{background:none!important;padding:0!important}
+.mg{gap:40px!important}.mg article{background:none!important;border:0!important;padding:0!important}.mg article::after{content:none!important}
+.bt,.bt:hover{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;transform:none!important}
+.scores b::before{content:none!important}
+.float{box-shadow:none!important}
+.scent,.owners{background:#F1EFEC!important}.scent .hero-s::after{background:linear-gradient(180deg,#00000000 50%,#F1EFEC)!important}
+.contact{background:#fff!important}
+.scent .hero-s img{box-shadow:none!important}
+.bt .pic img{filter:none!important}
+.veil{display:none!important}
+</style>
 </head>
 <body>
 <div class="veil" aria-hidden="true"><div><img src="img/logo-tinado.png" alt="" class="vlogo"></div></div>
@@ -405,7 +432,7 @@ h2 i,h1 i,h3 i{font-style:italic;color:var(--clay)}
     <div class="bg b2" data-photo="1"><div class="glow g2"></div><div class="room"><i></i><i></i></div></div>
     <div class="bg b3" data-photo="2"><div class="glow g3"></div><div class="water"></div></div>
     <div class="grain"></div><div class="shade"></div>
-    <div class="ct1 cx on"><div class="kk">Séjours &amp; senteurs · Dakar</div><h1>Pour ceux qui<br><i>remarquent les détails.</i></h1>
+    <div class="ct1 cx on"><h1>Pour ceux qui<br><i>remarquent les détails.</i></h1>
       <a class="btn btn-ivory" href="#appartements">Découvrir</a></div>
     <div class="ct2 cx"><h1 class="huge"><i>Bienvenue.</i></h1></div>
     <div class="ct3 cx"><h1>Ici, on ne compte<br><i>plus les jours.</i></h1><p>Quelques nuits ou plusieurs mois : un appartement prêt à vivre, l'art de recevoir à l'Africaine.</p></div>
@@ -425,8 +452,8 @@ h2 i,h1 i,h3 i{font-style:italic;color:var(--clay)}
     <div class="k rv">Maison Tinado</div>
     <h2 class="rv">Deux façons <i>de vous recevoir.</i></h2>
     <div class="grid2">
-      <a class="rv" href="#visite"><img src="img/f3-p-salon.jpg" alt="Salon d'un appartement Maison Tinado" loading="lazy"><span><span class="num">I.</span><b>Séjourner</b><small>Appartements meublés · Dakar</small><br><span class="go">Visiter</span></span></a>
-      <a class="rv" href="#senteurs"><img src="img/senteurs-vrai-etagere.jpg" alt="La boutique Maison Tinado" loading="lazy" style="object-position:center 80%"><span><span class="num">II.</span><b>La boutique</b><small>Senteurs · Linge · Paniers</small><br><span class="go">Découvrir</span></span></a>
+      <a class="rv" href="#visite"><img src="img/f3-p-salon.jpg" alt="Salon d'un appartement Maison Tinado" loading="lazy"><span><span class="num">I.</span><b>Séjourner</b><small>Appartements meublés, Dakar</small><br><span class="go">Visiter</span></span></a>
+      <a class="rv" href="#senteurs"><img src="img/senteurs-vrai-etagere.jpg" alt="La boutique Maison Tinado" loading="lazy" style="object-position:center 80%"><span><span class="num">II.</span><b>La boutique</b><small>Senteurs, Linge, Paniers</small><br><span class="go">Découvrir</span></span></a>
     </div>
   </div>
 </section>
@@ -476,14 +503,14 @@ h2 i,h1 i,h3 i{font-style:italic;color:var(--clay)}
   <div class="wrap">
     <div class="k rv" style="text-align:center">Ils ont séjourné chez nous</div>
     <h2 class="rv" style="text-align:center">Ce que disent <i>nos voyageurs.</i></h2>
-    <div class="scores rv"><div><b>4,8</b><span>F3 · Airbnb</span></div><i></i><div><b>5,0</b><span>F2 · Airbnb</span></div><i></i><div><b>5,0</b><span>Propreté</span></div></div>
+    <div class="scores rv"><div><b>4,8</b><span>F3, Airbnb</span></div><i></i><div><b>5,0</b><span>F2, Airbnb</span></div><i></i><div><b>5,0</b><span>Propreté</span></div></div>
     <div class="qs">
-      <figure class="rv"><blockquote>« Je suis très maniaque, et pourtant je m'y suis sentie comme chez moi. »</blockquote><figcaption>Amayele · Paris</figcaption></figure>
+      <figure class="rv"><blockquote>« Je suis très maniaque, et pourtant je m'y suis sentie comme chez moi. »</blockquote><figcaption>Amayele, Paris</figcaption></figure>
       <figure class="rv"><blockquote>« C'est de loin l'un des meilleurs appartements dans lequel j'ai séjourné à Dakar. »</blockquote><figcaption>Maimouna</figcaption></figure>
-      <figure class="rv"><blockquote>« Propre, calme, sécurisé, accessible : vraiment un endroit cinq étoiles. »</blockquote><figcaption>Tidiany · Amsterdam</figcaption></figure>
+      <figure class="rv"><blockquote>« Propre, calme, sécurisé, accessible : vraiment un endroit cinq étoiles. »</blockquote><figcaption>Tidiany, Amsterdam</figcaption></figure>
       <figure class="rv"><blockquote>« Un des meilleurs rapports qualité-prix que j'ai connus sur Airbnb. »</blockquote><figcaption>Valentin</figcaption></figure>
       <figure class="rv"><blockquote>« Place is nicer than actual pictures, with a great view. My favorite so far in Dakar. »</blockquote><figcaption>Ibrahima</figcaption></figure>
-      <figure class="rv"><blockquote>« Point E is a great area. I really appreciated the location and feeling safe. »</blockquote><figcaption>David · Maryland</figcaption></figure>
+      <figure class="rv"><blockquote>« Point E is a great area. I really appreciated the location and feeling safe. »</blockquote><figcaption>David, Maryland</figcaption></figure>
     </div>
   </div>
 </section>
@@ -516,7 +543,7 @@ h2 i,h1 i,h3 i{font-style:italic;color:var(--clay)}
 <section class="biz" id="entreprises">
   <div class="wrap two">
     <div>
-      <div class="k rv">Entreprises · ONG · Ambassades</div>
+      <div class="k rv">Entreprises, ONG, Ambassades</div>
       <h2 class="rv">Vos équipes, <i>logées comme chez elles.</i></h2>
       <p class="lead rv">Un consultant pour trois semaines, une équipe pour six mois ? On loge vos collaborateurs dans nos appartements, avec le ménage deux fois par semaine et une seule personne à appeler s'il manque quoi que ce soit.</p>
       <div class="ctas rv"><a class="btn btn-dark ct" data-msg="Bonjour Maison Tinado, je souhaite connaître votre offre pour les entreprises (logement de collaborateurs)." href="#">Demander le tarif entreprise</a></div>
@@ -549,7 +576,7 @@ h2 i,h1 i,h3 i{font-style:italic;color:var(--clay)}
 <section class="how">
   <div class="wrap">
     <div class="k rv" style="text-align:center">Réserver</div>
-    <h2 class="rv" style="text-align:center">Simple, <i>en trois temps.</i></h2>
+    <h2 class="rv" style="text-align:center">Réserver se fait en trois temps.</h2>
     <div class="three">
       <div class="rv"><div class="n">1</div><h3>Écrivez-nous</h3><p>Vos dates, le nombre de personnes et l'appartement qui vous plaît.</p></div>
       <div class="rv"><div class="n">2</div><h3>Recevez le tarif</h3><p>On vous répond avec les dates libres et le prix.</p></div>
@@ -587,7 +614,7 @@ h2 i,h1 i,h3 i{font-style:italic;color:var(--clay)}
 <footer>
   <div class="wrap">
     <span class="mark"><span class="mono lg" aria-hidden="true" style="filter:brightness(0) invert(1) sepia(.4)"></span><span class="wm"><small>MAISON</small><b>TINADO</b><em>L'art de recevoir à l'Africaine</em></span></span>
-    <span>© <span id="y"></span> Maison Tinado · L'art de recevoir à l'Africaine</span>
+    <span>© <span id="y"></span> Maison Tinado</span>
   </div>
 </footer>
 
@@ -601,10 +628,10 @@ const contact = msg => WA ? `https://wa.me/${WA}?text=` + encodeURIComponent(msg
 
 /* Appartements : ajouter les vraies photos dans le dossier img/ et leur nom dans "photo" ; "prix" ex. "À partir de 45 000 F / nuit" */
 const APTS = [
-  { nom: "Seno Palel · F3 meublé", lieu: "Point E · Dakar", tag: "★ 4,8 · Vue sur la ville", prix: "65 000 F / nuit",
+  { nom: "Seno Palel, F3 meublé", lieu: "Point E, Dakar", tag: "★ 4,8, Vue sur la ville", prix: "65 000 F / nuit",
     photos: ["f3-p-salon", "f3-p-chambre-vue", "f3-p-repas", "f3-p-cuisine", "f3-p-chambre", "f3-p-chambre-bleue", "f3-p-sdb", "f3-p-sdb-2", "f3-p-couloir", "f3-p-detente", "f3-p-cafe", "f3-p-buanderie"],
     infos: ["2 chambres, dont une avec vue sur la ville", "2 salles de douche et WC, 1 toilette visiteur", "Salon et salle à manger spacieux et lumineux", "Cuisine entièrement équipée, machine à café", "Machine à laver, coin détente", "Ménage 2 fois par semaine", "1 place de parking"] },
-  { nom: "Kanel · F2 meublé", lieu: "Point E · Dakar", tag: "★ 5,0 · Coup de cœur des voyageurs", prix: "À partir de 40 000 F / nuit",
+  { nom: "Kanel, F2 meublé", lieu: "Point E, Dakar", tag: "★ 5,0, Coup de cœur des voyageurs", prix: "À partir de 40 000 F / nuit",
     photos: ["f2-sejour", "f2-chambre", "f2-salon", "f2-entree", "f2-coin-repas", "f2-cuisine", "f2-sdb", "f2-canape", "f2-tv", "f2-chambre-detail", "f2-accueil"],
     infos: ["1 chambre avec grand lit", "Salon, télévision et wifi", "Coin repas", "Cuisine équipée : four, plaques, micro-ondes", "Salle de douche", "Climatisation", "Kit d'accueil : chaussons et produits de bain"] },
 ];
@@ -643,7 +670,7 @@ const picked = new Set();
 document.getElementById("bottles").innerHTML = SCENTS.map(p => `
   <article class="bt rv" style="--tint:${p.tint}">
     <div class="pic"><div class="spot"></div><img src="img/tn3d-${p.id}.webp" alt="Spray d'ambiance ${p.nom}" loading="lazy"></div>
-    <h3>${p.nom}</h3><div class="notes">${p.notes}</div><div class="fmt">Spray · 100 ml</div>
+    <h3>${p.nom}</h3><div class="notes">${p.notes}</div><div class="fmt">Spray, 100 ml</div>
     <button class="add" type="button" data-s="${p.id}">Ajouter</button>
   </article>`).join("");
 if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".bt").forEach(c => { const im = c.querySelector(".pic img");

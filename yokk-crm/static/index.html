@@ -37,7 +37,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .stack{display:flex}
 .stack img{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);margin-left:-8px;background:var(--surface2)}
 .stack img:first-child{margin-left:0}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.dot{display:none!important;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
 .live span{font-size:12px;color:var(--muted);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--accent)}
@@ -293,7 +293,7 @@ td .who{display:flex;align-items:center;gap:6px}td .who img{width:22px;height:22
 </header>
 
 <section id="v3d" hidden aria-label="Bureau YOKK en 3D"><div id="v3dCanvas"></div><div id="v3dLabels"></div><div id="v3dKpi"></div>
-  <div id="v3dTools"><button class="btn sm" type="button" data-reset3>Recentrer</button><span class="hint">Glissez pour tourner · molette ou pincer pour zoomer · cliquez une salle, une boutique ou une personne</span></div>
+  <div id="v3dTools"><button class="btn sm" type="button" data-reset3>Recentrer</button><span class="hint">Glissez pour tourner, molette ou pincer pour zoomer, cliquez une salle, une boutique ou une personne</span></div>
   <aside id="v3dPanel" hidden></aside></section>
 <main class="wrap" id="main">
   <p class="note">Chargement du CRM… Les données sont partagées en direct avec toute l'équipe YOKK.</p>
@@ -307,15 +307,15 @@ td .who{display:flex;align-items:center;gap:6px}td .who img{width:22px;height:22
 <script>
 const STAGES=[["nouveau","Nouveau"],["contacte","Contacté"],["rdv","Échange / RDV"],["devis","Devis envoyé"],["gagne","Gagné"],["perdu","Perdu"]];
 const SN=Object.fromEntries(STAGES);
-const OFFRES=[["","—"],["Porte d'entrée",40000],["Lancement",100000],["Visibilité",250000],["Croissance (mensuel)",100000],["Service à l'unité",""]];
+const OFFRES=[["","-"],["Porte d'entrée",40000],["Lancement",100000],["Visibilité",250000],["Croissance (mensuel)",100000],["Service à l'unité",""]];
 const SOURCES=["Avant / après (réseaux)","Terrain","Parrainage","Site YOKK","Réseaux YOKK","Atelier / événement","Autre"];
 const SECTEURS=["Boutique / commerce","Électronique","Mode & cosmétiques","Restauration","Location meublée","Services","Autre"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const F=n=>(n||n===0)&&n!==""?Number(n).toLocaleString("fr-FR").replace(/ | /g," ")+" F":"—";
+const F=n=>(n||n===0)&&n!==""?Number(n).toLocaleString("fr-FR").replace(/ | /g," ")+" F":"-";
 const DAY=864e5, today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
 const ago=t=>{if(!t)return"";const s=(Date.now()-t)/1e3;if(s<60)return"à l'instant";if(s<3600)return`il y a ${Math.floor(s/60)} min`;if(s<86400)return`il y a ${Math.floor(s/3600)} h`;return new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})};
-const dueInfo=d=>{if(!d)return["",""];const t=new Date(d+"T00:00").getTime(),t0=today0();if(t<t0)return["late","En retard · "+new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})];if(t===t0)return["today","Aujourd'hui"];return["",new Date(t).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})]};
+const dueInfo=d=>{if(!d)return["",""];const t=new Date(d+"T00:00").getTime(),t0=today0();if(t<t0)return["late","En retard, "+new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})];if(t===t0)return["today","Aujourd'hui"];return["",new Date(t).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})]};
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1800)};
 
 let db=null,user=null,room=null,me=null,canWrite=true;
@@ -371,7 +371,7 @@ function kpis(){
   return `<div class="kpis">
    <div class="kpi"><small>Pipeline en cours</small><b class="num">${F(pipe)}</b><em>${act.length} prospect${act.length>1?"s":""} actif${act.length>1?"s":""}</em></div>
    <div class="kpi"><small>Signé ce mois</small><b class="num">${F(ca)}</b><em>${wonM.length} contrat${wonM.length>1?"s":""}</em></div>
-   <div class="kpi"><small>Taux de conversion</small><b class="num">${closed.length?Math.round(won/closed.length*100)+" %":"—"}</b><em>${won} gagné${won>1?"s":""} sur ${closed.length} clôturé${closed.length>1?"s":""}</em></div>
+   <div class="kpi"><small>Taux de conversion</small><b class="num">${closed.length?Math.round(won/closed.length*100)+" %":"-"}</b><em>${won} gagné${won>1?"s":""} sur ${closed.length} clôturé${closed.length>1?"s":""}</em></div>
    <div class="kpi ${late?"alert":""}"><small>Actions en retard</small><b class="num">${late}</b><em>tâches et relances</em></div>
   </div>`;
 }
@@ -383,7 +383,7 @@ function funnel(){
 function feedHtml(list,limit=60){
   if(!list.length)return `<p class="empty">Aucune activité pour l'instant. Chaque ajout, déplacement ou tâche terminée apparaîtra ici en direct.</p>`;
   return `<ul class="feed">${list.slice(0,limit).map(a=>{let t=esc(a.texte).replace(/\{u:([^}]+)\}/g,(_,id)=>esc(nm(id)));
-    if(a.pid&&P.some(p=>p.id===a.pid))t+=` · <a data-open="${esc(a.pid)}">ouvrir</a>`;
+    if(a.pid&&P.some(p=>p.id===a.pid))t+=`, <a data-open="${esc(a.pid)}">ouvrir</a>`;
     return `<li>${avImg(a.par)}<div><b>${esc(nm(a.par))}</b> ${t}<time>${ago(a.le)}</time></div></li>`}).join("")}</ul>`;
 }
 function liveHtml(){
@@ -413,7 +413,7 @@ function card(p){const[c,l]=dueInfo(p.dateAction);
 function vPipeline(){
   return `<h1>Pipeline</h1><p class="note">Glissez une carte d'une colonne à l'autre, ou ouvrez-la pour changer l'étape.</p>
   <div class="board">${STAGES.map(([k,l])=>{const ps=P.filter(p=>p.etape===k).sort((a,b)=>(b.majLe||0)-(a.majLe||0));const v=ps.reduce((s,p)=>s+(Number(p.montant)||0),0);
-   return `<section class="col" data-stage="${k}"><h3>${l} <span class="num">${ps.length}${v?" · "+F(v):""}</span></h3>${ps.map(card).join("")||`<p class="empty">Vide</p>`}</section>`}).join("")}</div>`;
+   return `<section class="col" data-stage="${k}"><h3>${l} <span class="num">${ps.length}${v?", "+F(v):""}</span></h3>${ps.map(card).join("")||`<p class="empty">Vide</p>`}</section>`}).join("")}</div>`;
 }
 let fQ="",fE="",fA="";
 function vProspects(){
@@ -425,8 +425,8 @@ function vProspects(){
    <select id="fE" aria-label="Étape"><option value="">Toutes les étapes</option>${STAGES.map(([k,l])=>`<option value="${k}" ${fE===k?"selected":""}>${l}</option>`).join("")}</select>
    <select id="fA" aria-label="Responsable"><option value="">Tous les responsables</option><option value="none" ${fA==="none"?"selected":""}>Non assigné</option>${ass.map(id=>`<option value="${esc(id)}" ${fA===id?"selected":""}>${esc(nm(id))}</option>`).join("")}</select></div>
   ${list.length?`<div class="tblw"><table><thead><tr><th>Entreprise</th><th>Contact</th><th>Étape</th><th>Offre</th><th>Montant</th><th>Prochaine action</th><th>Responsable</th><th>Mis à jour</th></tr></thead><tbody>
-  ${list.map(p=>{const[c,l]=dueInfo(p.dateAction);return `<tr class="row" data-open="${esc(p.id)}"><td><b>${esc(p.entreprise||"—")}</b><br><small style="color:var(--muted)">${esc(p.secteur||"")}</small></td><td>${esc(p.nom||"")}<br><small class="num" style="color:var(--muted)">${esc(p.telephone||"")}</small></td>
-   <td><span class="st st-${esc(p.etape)}">${esc(SN[p.etape]||p.etape)}</span></td><td>${esc(p.offre||"—")}</td><td class="num">${F(p.montant)}</td>
+  ${list.map(p=>{const[c,l]=dueInfo(p.dateAction);return `<tr class="row" data-open="${esc(p.id)}"><td><b>${esc(p.entreprise||"-")}</b><br><small style="color:var(--muted)">${esc(p.secteur||"")}</small></td><td>${esc(p.nom||"")}<br><small class="num" style="color:var(--muted)">${esc(p.telephone||"")}</small></td>
+   <td><span class="st st-${esc(p.etape)}">${esc(SN[p.etape]||p.etape)}</span></td><td>${esc(p.offre||"-")}</td><td class="num">${F(p.montant)}</td>
    <td>${esc(p.prochaineAction||"")}<br><span class="due ${c}">${esc(l)}</span></td><td><span class="who">${avImg(p.assigne)}${esc(nm(p.assigne))}</span></td><td style="color:var(--muted)">${ago(p.majLe)}</td></tr>`}).join("")}
   </tbody></table></div>`:`<p class="empty">${P.length?"Aucun prospect ne correspond à ces filtres.":"Aucun prospect pour l'instant. Cliquez sur « + Prospect » pour ajouter le premier."}</p>`}`;
 }
@@ -442,7 +442,7 @@ function vTaches(){
    <label class="full">Responsable<div id="tAssign"></div></label></div>
    <div class="acts"><button class="btn pri" type="submit">Ajouter la tâche</button></div></form>
   <div class="tasks">${g.map(([l,ts])=>`<section class="panel"><h2>${l} <span class="num" style="color:var(--muted)">${ts.length}</span></h2>${ts.length?`<ul class="tl">${ts.map(t=>{const[c,lb]=dueInfo(t.echeance);const p=P.find(x=>x.id===t.pid);
-    return `<li class="${t.statut==="fait"?"done":""}"><input type="checkbox" data-tdone="${esc(t.id)}" ${t.statut==="fait"?"checked":""} ${canWrite?"":"disabled"} aria-label="Terminer"><div><b>${esc(t.titre)}</b><small>${p?`<a data-open="${esc(p.id)}" style="color:var(--accent);cursor:pointer">${esc(p.entreprise||p.nom)}</a> · `:""}${t.statut==="fait"?"Faite "+ago(t.faitLe):""}</small></div><div class="r"><span class="due ${t.statut==="fait"?"":c}">${t.statut==="fait"?"":esc(lb)}</span>${avImg(t.assigne)}<button class="btn sm ghost danger wr" type="button" data-tdel="${esc(t.id)}" aria-label="Supprimer la tâche">✕</button></div></li>`}).join("")}</ul>`:`<p class="empty">Rien ici.</p>`}</section>`).join("")}</div>`;
+    return `<li class="${t.statut==="fait"?"done":""}"><input type="checkbox" data-tdone="${esc(t.id)}" ${t.statut==="fait"?"checked":""} ${canWrite?"":"disabled"} aria-label="Terminer"><div><b>${esc(t.titre)}</b><small>${p?`<a data-open="${esc(p.id)}" style="color:var(--accent);cursor:pointer">${esc(p.entreprise||p.nom)}</a>, `:""}${t.statut==="fait"?"Faite "+ago(t.faitLe):""}</small></div><div class="r"><span class="due ${t.statut==="fait"?"":c}">${t.statut==="fait"?"":esc(lb)}</span>${avImg(t.assigne)}<button class="btn sm ghost danger wr" type="button" data-tdel="${esc(t.id)}" aria-label="Supprimer la tâche">✕</button></div></li>`}).join("")}</ul>`:`<p class="empty">Rien ici.</p>`}</section>`).join("")}</div>`;
 }
 function vEquipe(){
   const on=onlinePeers();const t0=today0();
@@ -484,7 +484,7 @@ function openDrawer(id){
    <label>Secteur<select id="pSec">${SECTEURS.map(s=>`<option ${d.secteur===s?"selected":""}>${esc(s)}</option>`).join("")}</select></label>
    <label>Étape<select id="pEta">${STAGES.map(([k,l])=>`<option value="${k}" ${d.etape===k?"selected":""}>${l}</option>`).join("")}</select></label>
    <label>Source<select id="pSrc">${SOURCES.map(s=>`<option ${d.source===s?"selected":""}>${esc(s)}</option>`).join("")}</select></label>
-   <label>Offre<select id="pOff">${OFFRES.map(([o])=>`<option value="${esc(o)}" ${(d.offre||"")===o?"selected":""}>${esc(o||"—")}</option>`).join("")}</select></label>
+   <label>Offre<select id="pOff">${OFFRES.map(([o])=>`<option value="${esc(o)}" ${(d.offre||"")===o?"selected":""}>${esc(o||"-")}</option>`).join("")}</select></label>
    <label>Montant (F CFA)<input type="number" id="pMt" min="0" step="1000" value="${esc(d.montant??"")}" class="num"></label>
    <label>Prochaine action<input type="text" id="pAct" value="${esc(d.prochaineAction)}" placeholder="Ex. Relancer, envoyer le devis"></label>
    <label>Date<input type="date" id="pDate" value="${esc(d.dateAction)}"></label>
@@ -807,7 +807,7 @@ function labels3d(){
   Object.values(T3.labels).forEach(l=>l._used=false);
   {const S=plStats();place(label("z:planner",`<b>Planner 2027</b><span class="num">${S.gp} % des objectifs</span>`,"zone"),new THREE.Vector3(-8.4,3.4,5.5))}
   Object.entries(Z3).forEach(([k,z])=>{const ps=P.filter(p=>p.etape===k);const v=ps.reduce((s,p)=>s+(Number(p.montant)||0),0);
-    place(label("z:"+k,`<b>${esc(z.t)}</b><span class="num">${ps.length}${v?" · "+F(v):""}</span>`,"zone"),new THREE.Vector3(z.x,.2,z.z>0?z.z-z.d/2+1.2:z.z+z.d/2-.6))});
+    place(label("z:"+k,`<b>${esc(z.t)}</b><span class="num">${ps.length}${v?", "+F(v):""}</span>`,"zone"),new THREE.Vector3(z.x,.2,z.z>0?z.z-z.d/2+1.2:z.z+z.d/2-.6))});
   place(label("z:studio",`<b>${esc(STUDIO.t)}</b><span>${Object.keys(onlinePeers()).length} en ligne</span>`,"zone"),new THREE.Vector3(STUDIO.x-5.5,.2,STUDIO.z-STUDIO.d/2+1.2));
   const open=T.filter(t=>t.statut!=="fait");
   place(label("tasks",`<b>Tâches</b><span>${open.length} ouverte${open.length>1?"s":""}</span>`,"zone"),new THREE.Vector3(7.5,2.6,5.5));
@@ -821,7 +821,7 @@ function kpi3d(){
   const act=P.filter(p=>!["gagne","perdu"].includes(p.etape));const pipe=act.reduce((s,p)=>s+(Number(p.montant)||0),0);
   const m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);const ca=P.filter(p=>p.etape==="gagne"&&(p.gagneLe||p.majLe)>=m0.getTime()).reduce((s,p)=>s+(Number(p.montant)||0),0);
   const closed=P.filter(p=>["gagne","perdu"].includes(p.etape));const won=closed.filter(p=>p.etape==="gagne").length;
-  $("v3dKpi").innerHTML=`<div><small>Pipeline en cours</small><b class="num">${F(pipe)}</b></div><div><small>Signé ce mois</small><b class="num">${F(ca)}</b></div><div><small>Conversion</small><b class="num">${closed.length?Math.round(won/closed.length*100)+" %":"—"}</b></div><div><small>En ligne</small><b class="num">${Object.keys(onlinePeers()).length}</b></div>`;
+  $("v3dKpi").innerHTML=`<div><small>Pipeline en cours</small><b class="num">${F(pipe)}</b></div><div><small>Signé ce mois</small><b class="num">${F(ca)}</b></div><div><small>Conversion</small><b class="num">${closed.length?Math.round(won/closed.length*100)+" %":"-"}</b></div><div><small>En ligne</small><b class="num">${Object.keys(onlinePeers()).length}</b></div>`;
 }
 
 /* --- panneau de détail --- */
@@ -830,10 +830,10 @@ function panel3d(){
   if(!sel3){el.hidden=true;return}el.hidden=false;let h="";
   if(sel3.kind==="p"){const p=P.find(x=>x.id===sel3.id);if(!p){sel3=null;el.hidden=true;return}const[c,l]=dueInfo(p.dateAction);
     h=`<div class="ph"><span class="st st-${esc(p.etape)}">${esc(SN[p.etape])}</span><button class="btn sm ghost" data-x3 aria-label="Fermer">✕</button></div>
-    <h2>${esc(p.entreprise||p.nom)}</h2><p class="muted">${esc([p.nom,p.secteur].filter(Boolean).join(" · "))}</p>
-    <dl class="kv"><div><dt>Offre</dt><dd>${esc(p.offre||"—")}</dd></div><div><dt>Montant</dt><dd class="num">${F(p.montant)}</dd></div>
-    <div><dt>WhatsApp</dt><dd class="num">${esc(p.telephone||"—")}</dd></div><div><dt>Responsable</dt><dd><span class="who">${avImg(p.assigne)}${esc(nm(p.assigne))}</span></dd></div>
-    <div class="full"><dt>Prochaine action</dt><dd>${esc(p.prochaineAction||"—")} <span class="due ${c}">${esc(l)}</span></dd></div></dl>
+    <h2>${esc(p.entreprise||p.nom)}</h2><p class="muted">${esc([p.nom,p.secteur].filter(Boolean).join(", "))}</p>
+    <dl class="kv"><div><dt>Offre</dt><dd>${esc(p.offre||"-")}</dd></div><div><dt>Montant</dt><dd class="num">${F(p.montant)}</dd></div>
+    <div><dt>WhatsApp</dt><dd class="num">${esc(p.telephone||"-")}</dd></div><div><dt>Responsable</dt><dd><span class="who">${avImg(p.assigne)}${esc(nm(p.assigne))}</span></dd></div>
+    <div class="full"><dt>Prochaine action</dt><dd>${esc(p.prochaineAction||"-")} <span class="due ${c}">${esc(l)}</span></dd></div></dl>
     ${p.notes?`<p class="notes">${esc(p.notes)}</p>`:""}
     <div class="wr"><p class="muted" style="margin:12px 0 6px">Déplacer vers</p><div class="mv">${STAGES.filter(([k])=>k!==p.etape).map(([k,l])=>`<button class="btn sm" data-mv="${k}">${l}</button>`).join("")}</div></div>
     <div class="acts"><button class="btn pri" data-open="${esc(p.id)}">Ouvrir la fiche</button></div>
@@ -841,7 +841,7 @@ function panel3d(){
   else if(sel3.kind==="zone"){const z=Z3[sel3.id];
     if(!z){h=`<div class="ph"><b>${esc(STUDIO.t)}</b><button class="btn sm ghost" data-x3 aria-label="Fermer">✕</button></div>${liveHtml()}`}
     else{const ps=P.filter(p=>p.etape===sel3.id);h=`<div class="ph"><b>${esc(z.t)}</b><button class="btn sm ghost" data-x3 aria-label="Fermer">✕</button></div>
-      <p class="muted">${ps.length} prospect${ps.length>1?"s":""} · ${F(ps.reduce((s,p)=>s+(Number(p.montant)||0),0))}</p>
+      <p class="muted">${ps.length} prospect${ps.length>1?"s":""}, ${F(ps.reduce((s,p)=>s+(Number(p.montant)||0),0))}</p>
       ${ps.length?`<div class="zl">${ps.map(p=>`<button data-sel="${esc(p.id)}"><b>${esc(p.entreprise||p.nom)}</b><span class="num">${p.montant?F(p.montant):esc(p.offre||"")}</span></button>`).join("")}</div>`:`<p class="empty">Aucun prospect à cette étape.</p>`}`}}
   else if(sel3.kind==="person"){const id=sel3.id;const x=onlinePeers()[id];const mine=P.filter(p=>p.assigne===id);const won=mine.filter(p=>p.etape==="gagne");const acts=A.filter(a=>a.par===id);
     h=`<div class="ph"><span class="who">${avImg(id)}<b>${esc(nm(id))}${id===me?" (vous)":""}</b></span><button class="btn sm ghost" data-x3 aria-label="Fermer">✕</button></div>
@@ -913,7 +913,7 @@ function vPlanner(){
  const S=plStats(),t=pymd(new Date());
  const sub=[["resume","Objectifs"],["habitudes","Habitudes"],["todo","To-do perso"],["contenu","Contenu"],["ecole","École et code"],["repas","Repas et courses"]];
  let h=`<div class="plhead"><div><p class="plk">mon planner</p><h1 class="plh">2027</h1></div>
-  <div class="plnums"><div><b class="num">${S.gp}%</b><small>des objectifs</small></div><div><b class="num">${S.open}</b><small>tâches perso${S.late?` · ${S.late} en retard`:""}</small></div><div><b class="num">${S.hp}%</b><small>habitudes du jour</small></div><div><b class="num">${F(S.ca)}</b><small>signé par YOKK en 2027</small></div><div><b class="num">${S.left}</b><small>jours restants en 2027</small></div></div></div>
+  <div class="plnums"><div><b class="num">${S.gp}%</b><small>des objectifs</small></div><div><b class="num">${S.open}</b><small>tâches perso${S.late?`, ${S.late} en retard`:""}</small></div><div><b class="num">${S.hp}%</b><small>habitudes du jour</small></div><div><b class="num">${F(S.ca)}</b><small>signé par YOKK en 2027</small></div><div><b class="num">${S.left}</b><small>jours restants en 2027</small></div></div></div>
   <nav class="plsub">${sub.map(([k,l])=>`<button data-plv="${k}" class="${plView===k?"on":""}">${l}</button>`).join("")}</nav>`;
  if(plView==="resume"){const gs=PG("goals").items;
   h+=`<section class="pls">${gs.map(g=>{const st=g.steps||[];const p=st.length?Math.round(100*st.filter(s=>s.done).length/st.length):0;
@@ -922,7 +922,7 @@ function vPlanner(){
    <div class="pladd"><input id="st_${esc(g.id)}" placeholder="Ajouter une étape"><button class="btn" data-pl="gstepadd" data-g="${esc(g.id)}">Ajouter</button></div></div>`}).join("")||`<p class="empty">Aucun objectif.</p>`}
    ${gs.length?"":`<div class="pladd"><button class="btn pri" data-pl="seed">Importer mon planner de départ</button><span class="muted">Objectifs, tâches Tinado et YOKK, contenu et dates déjà notés pour toi.</span></div>`}<div class="pladd"><input id="plGoal" placeholder="Nouvel objectif 2027"><button class="btn pri" data-pl="gadd">Ajouter l'objectif</button></div></section>`}
  if(plView==="habitudes"){const hb=PG("habits");const m=new Date();m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7)+plWk*7);const days=[...Array(7)].map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);return d});
-  h+=`<section class="pls"><div class="pladd" style="margin-top:0"><button class="btn" data-pl="wk" data-d="-1">← Semaine d'avant</button><button class="btn" data-pl="wk" data-d="0">Cette semaine</button><button class="btn" data-pl="wk" data-d="1">Semaine d'après →</button></div>
+  h+=`<section class="pls"><div class="pladd" style="margin-top:0"><button class="btn" data-pl="wk" data-d="-1">Semaine d'avant</button><button class="btn" data-pl="wk" data-d="0">Cette semaine</button><button class="btn" data-pl="wk" data-d="1">Semaine d'après</button></div>
   <div style="overflow-x:auto"><table class="plhab"><tr><th></th>${days.map((d,i)=>`<th class="${pymd(d)===t?"now":""}">${PDAYS[i]}<br>${d.getDate()}</th>`).join("")}<th></th></tr>
   ${hb.items.map(x=>`<tr><td>${esc(x.name)}</td>${days.map(d=>{const k=pymd(d)+"|"+x.id;return `<td><input type="checkbox" data-pl="hab" data-k="${esc(k)}" ${hb.checks[k]?"checked":""} aria-label="${esc(x.name)}"></td>`}).join("")}<td><button class="plx" data-pl="habdel" data-id="${esc(x.id)}" aria-label="Supprimer">×</button></td></tr>`).join("")}</table></div>
   ${hb.items.length?"":`<p class="empty">Ajoute tes habitudes : sport, série de code, révision, contenu…</p>`}
@@ -933,7 +933,7 @@ function vPlanner(){
   <div class="pladd"><input id="plTodo" placeholder="Nouvelle tâche perso"><select id="plCat">${PCATS.map(c=>`<option${c===plFilter?" selected":""}>${c}</option>`).join("")}</select><input type="date" id="plDue" aria-label="Échéance"><button class="btn pri" data-pl="tadd">Ajouter</button></div>
   <p class="muted" style="margin-top:12px">Les tâches liées aux prospects restent dans l'onglet Tâches de l'équipe.</p></section>`}
  if(plView==="contenu"){const cs=PG("content").items;
-  h+=`<section class="pls"><div class="plkan">${PSTEPS.map((s,i)=>`<div><h3>${s} <span class="num">${cs.filter(c=>c.step===i).length}</span></h3>${cs.filter(c=>c.step===i).map(c=>`<div class="plit"><b>${esc(c.title)}</b><small class="pill">${esc(c.pf)}</small><div>${i>0?`<button data-pl="ctmv" data-id="${esc(c.id)}" data-d="-1">← retour</button>`:""}${i<4?`<button data-pl="ctmv" data-id="${esc(c.id)}" data-d="1">étape suivante →</button>`:""}<button data-pl="ctdel" data-id="${esc(c.id)}">supprimer</button></div></div>`).join("")}</div>`).join("")}</div>
+  h+=`<section class="pls"><div class="plkan">${PSTEPS.map((s,i)=>`<div><h3>${s} <span class="num">${cs.filter(c=>c.step===i).length}</span></h3>${cs.filter(c=>c.step===i).map(c=>`<div class="plit"><b>${esc(c.title)}</b><small class="pill">${esc(c.pf)}</small><div>${i>0?`<button data-pl="ctmv" data-id="${esc(c.id)}" data-d="-1">retour</button>`:""}${i<4?`<button data-pl="ctmv" data-id="${esc(c.id)}" data-d="1">étape suivante</button>`:""}<button data-pl="ctdel" data-id="${esc(c.id)}">supprimer</button></div></div>`).join("")}</div>`).join("")}</div>
   <div class="pladd"><input id="plCt" placeholder="Idée de contenu"><select id="plPf"><option>TikTok</option><option>Instagram</option><option>Medoq</option><option>YOKK</option></select><button class="btn pri" data-pl="ctadd">Ajouter</button></div></section>`}
  if(plView==="ecole"){const ds=[...PG("dates").items].sort((a,b)=>a.date<b.date?-1:1);const cs=[...PG("code").items].sort((a,b)=>a.date<b.date?1:-1);const l5=cs.slice(0,5);
   h+=`<section class="pls"><h2>Ma ligne de temps</h2><ul class="pltl">${ds.map(d=>`<li class="${d.date<t?"past":""}"><span class="num">${esc(pfr(d.date))}</span><span>${esc(d.label)} <small class="pill">${esc(d.type)}</small></span><button class="plx" data-pl="dtdel" data-id="${esc(d.id)}" aria-label="Supprimer">×</button></li>`).join("")||`<li class="empty">Ajoute tes partiels, rendus, semaines école et entreprise.</li>`}</ul>
