@@ -1,5 +1,6 @@
 // Scène 3D de « Cap ou pas cap ? » : une île où l'entreprise grandit selon les jauges.
-// Immeuble = clients, pièces = trésorerie, arbre + étoiles = réputation, soleil / pluie = énergie.
+// Le bâtiment dépend du projet (camion, téléphone géant, échoppe, tour de bureaux) et grandit avec les clients ;
+// pièces = trésorerie, arbre + étoiles = réputation, soleil / pluie = énergie.
 window.W3 = (() => {
   const stage = document.getElementById('stage');
   const cv = document.getElementById('cv');
@@ -46,6 +47,120 @@ window.W3 = (() => {
   const COLORS = { food: 0xffcc33, app: 0x4fb3e8, shop: 0xff8fab, agency: 0xf4f1ff };
   const bld = at(new THREE.Group(), -0.6, 0.27, -1.1);
   world.add(bld);
+  const holders = { agency: bld }, grow = [];
+  const holder = id => { const g = at(new THREE.Group(), -0.6, 0.27, -1.1); world.add(g); holders[id] = g; return g; };
+  // un élément qui apparaît (en grandissant) quand le niveau du projet atteint « min »
+  const add = (id, obj, min = 1, parent) => {
+    obj.userData.min = min; obj.userData.proj = id;
+    obj.scale.setScalar(0.001); obj.visible = false;
+    (parent || holders[id]).add(obj); grow.push(obj); return obj;
+  };
+  const box = (w, h, d, c, x, y, z) => at(mesh(new THREE.BoxGeometry(w, h, d), c.isMaterial ? c : M(c)), x, y, z);
+  const cyl = (r, h, c, x, y, z, seg = 16) => at(mesh(new THREE.CylinderGeometry(r, r, h, seg), c.isMaterial ? c : M(c)), x, y, z);
+  const grp = (x, y, z, ry = 0) => { const g = at(new THREE.Group(), x, y, z); g.rotation.y = ry; return g; };
+  const glow = (c, i = 0.6) => M(c, { emissive: c, emissiveIntensity: i });
+
+  // ===== Food truck : camion + burger géant, puis tables, parasols et 2e camion =====
+  const truck = (col, burger) => {
+    const g = new THREE.Group();
+    g.add(box(3.2, 1.7, 1.7, col, -0.3, 1.25, 0));
+    g.add(box(1.1, 1.25, 1.6, col, 1.85, 1.0, 0));
+    g.add(box(0.06, 0.6, 1.3, glow(0x9fd6ff, 0.3), 2.42, 1.25, 0));
+    g.add(box(1.9, 0.75, 0.08, glow(0xffb347, 0.5), -0.4, 1.35, 0.86));
+    g.add(box(2.1, 0.08, 0.5, 0xe5402a, -0.4, 1.86, 1.08));
+    g.add(box(3.25, 0.12, 1.75, 0xffffff, -0.3, 0.45, 0));
+    for (const [x, z] of [[-1.3, 0.8], [1.6, 0.8], [-1.3, -0.8], [1.6, -0.8]]) {
+      const w = cyl(0.36, 0.25, 0x1d1a33, x, 0.36, z); w.rotation.x = Math.PI / 2; g.add(w);
+    }
+    if (burger) {
+      [[0.62, 0.3, 0xe0a050, 2.25], [0.66, 0.08, 0x5db84a, 2.44], [0.64, 0.18, 0x6b3b1e, 2.57], [0.66, 0.06, 0xffcc33, 2.69], [0.6, 0.32, 0xe0a050, 2.86]]
+        .forEach(([r, h, c, y]) => g.add(cyl(r, h, c, -0.4, y, 0, 20)));
+    } else g.add(box(1.5, 0.5, 0.1, 0xe5402a, -0.4, 2.35, 0));
+    return g;
+  };
+  holder('food');
+  add('food', truck(0xffcc33, true), 1);
+  const table = (x, z, c) => {
+    const g = grp(x, 0, z);
+    g.add(box(1.1, 0.08, 0.7, 0xb07a4f, 0, 0.62, 0));
+    g.add(box(1.1, 0.06, 0.25, 0xb07a4f, 0, 0.38, 0.55), box(1.1, 0.06, 0.25, 0xb07a4f, 0, 0.38, -0.55));
+    g.add(box(0.1, 0.6, 0.1, 0x8a5a3b, 0, 0.3, 0));
+    g.add(cyl(0.035, 1.5, 0xffffff, 0, 1.2, 0, 6));
+    const u = mesh(new THREE.ConeGeometry(0.9, 0.4, 8), M(c)); u.position.y = 2.0; g.add(u);
+    return g;
+  };
+  [[-3.2, 1.4, 0xe5402a, 2], [-4.2, -0.6, 0x4fb3e8, 3], [-3.0, -2.6, 0xffffff, 4], [-1.2, -4.4, 0xe5402a, 5], [-4.6, 2.9, 0x2f9e6a, 6]]
+    .forEach(([x, z, c, m]) => add('food', table(x, z, c), m, world));
+  { const t2 = truck(0x4fb3e8, false); const g = grp(1.6, 0.27, -4.3, -0.4); g.add(t2); add('food', g, 8, world); }
+  { const g = grp(-3.6, 0.27, -0.6); g.add(box(0.12, 3, 0.12, 0x5d5873, -0.6, 1.5, 2.0), box(0.12, 3, 0.12, 0x5d5873, 0.6, 1.5, -2.6));
+    for (let i = 0; i < 9; i++) g.add(at(mesh(new THREE.SphereGeometry(0.09, 8, 6), glow([0xffcc33, 0xe5402a, 0x4fb3e8][i % 3], 1.2), false), -0.6 + i * 0.15, 2.9 - Math.sin(i / 8 * Math.PI) * 0.4, 2.0 - i * 0.575));
+    add('food', g, 10, world); }
+
+  // ===== Application mobile : téléphone géant dont l'écran se remplit d'apps, puis serveurs et antenne =====
+  holder('app');
+  { const g = new THREE.Group();
+    g.add(box(2.2, 0.3, 1.2, 0x5d5873, 0, 0.15, 0));
+    g.add(box(2.0, 3.8, 0.28, 0x1d1a33, 0, 2.2, 0));
+    g.add(box(1.8, 3.3, 0.04, glow(0x2b6fd6, 0.55), 0, 2.25, 0.15));
+    g.add(box(0.5, 0.08, 0.05, 0x5d5873, 0, 3.95, 0.15));
+    add('app', g, 1); }
+  const iconC = [0xe5402a, 0xffcc33, 0x2f9e6a, 0x9b5de5, 0xff8a00, 0x4fb3e8, 0xff8fab, 0xffffff];
+  for (let i = 0; i < 12; i++) {
+    const ic = box(0.4, 0.4, 0.08, glow(iconC[i % 8], 0.35), -0.55 + (i % 3) * 0.55, 3.55 - Math.floor(i / 3) * 0.62, 0.2);
+    add('app', ic, Math.max(1, Math.ceil((i + 1) * 10 / 12)));
+  }
+  const bubbles = [];
+  for (let i = 0; i < 3; i++) {
+    const b = at(mesh(new THREE.SphereGeometry(0.22, 14, 10), glow(0xe5402a, 0.5), false), 1.0 + i * 0.35, 4.3 + i * 0.35, 0.3);
+    bubbles.push(add('app', b, 3 + i * 2));
+  }
+  [[-3.4, 0.8, 4], [-3.4, -0.4, 6], [-3.4, -1.6, 7]].forEach(([x, z, m]) => {
+    const g = grp(x, 0.27, z, Math.PI / 2);
+    g.add(box(0.9, 1.9, 0.9, 0x2a2540, 0, 0.95, 0));
+    for (let k = 0; k < 5; k++) g.add(box(0.7, 0.06, 0.02, glow(k % 2 ? 0x5fd497 : 0x4fb3e8, 1), 0, 0.4 + k * 0.32, 0.46));
+    add('app', g, m, world);
+  });
+  { const g = grp(-2.4, 0.27, -3.6);
+    for (let k = 0; k < 4; k++) g.add(box(0.08, 4.2, 0.08, 0xc0c4d0, Math.cos(k * Math.PI / 2) * 0.3, 2.1, Math.sin(k * Math.PI / 2) * 0.3));
+    const tip = at(mesh(new THREE.SphereGeometry(0.15, 10, 8), glow(0xff3b2f, 1.2), false), 0, 4.35, 0);
+    g.add(tip); g.userData.tip = tip; add('app', g, 9, world); var antenna = g; }
+
+  // ===== Boutique artisanale : échoppe à auvent rayé, puis étals de marché, étage et atelier =====
+  const shopH = holder('shop');
+  const roofShop = (w, y) => {
+    const sh = new THREE.Shape(); sh.moveTo(-1.45, 0); sh.lineTo(1.45, 0); sh.lineTo(0, 1.0); sh.lineTo(-1.45, 0);
+    const r = mesh(new THREE.ExtrudeGeometry(sh, { depth: w, bevelEnabled: false }), M(0x9b4a2e));
+    r.rotation.y = Math.PI / 2; const g = new THREE.Group(); r.position.x = -w / 2; g.add(r); g.position.y = y; return g;
+  };
+  { const g = new THREE.Group();
+    g.add(box(3, 1.7, 2.4, 0xffe3c2, 0, 0.85, 0));
+    g.add(box(1.5, 0.85, 0.06, glow(0xffd28a, 0.5), -0.5, 0.95, 1.22));
+    g.add(box(0.6, 1.1, 0.06, 0x2f7a5a, 0.9, 0.55, 1.22));
+    for (let k = 0; k < 6; k++) { const st = box(0.36, 0.05, 0.8, k % 2 ? 0xffffff : 0xff8fab, -1.25 + k * 0.5, 1.75, 1.55); st.rotation.x = 0.45; g.add(st); }
+    g.add(box(1.4, 0.4, 0.08, 0x2f7a5a, 0, 2.15, 1.22));
+    add('shop', g, 1); }
+  const upper = add('shop', box(3, 1.3, 2.4, 0xffd7a8, 0, 2.35, 0), 5);
+  for (let k = 0; k < 3; k++) upper.add(box(0.4, 0.5, 0.04, glow(0xffd28a, 0.4), -0.9 + k * 0.9, 0, 1.22));
+  const sRoof = roofShop(3.3, 1.7); shopH.add(sRoof);
+  const stall = (x, z, c) => {
+    const g = grp(x, 0.27, z, Math.atan2(x + 0.6, z + 1.1));
+    for (const [px, pz] of [[-0.6, -0.4], [0.6, -0.4], [-0.6, 0.4], [0.6, 0.4]]) g.add(box(0.06, 1.4, 0.06, 0x8a5a3b, px, 0.7, pz));
+    g.add(box(1.4, 0.08, 1.0, c, 0, 1.42, 0));
+    g.add(box(1.2, 0.08, 0.8, 0xb07a4f, 0, 0.7, 0));
+    for (let k = 0; k < 4; k++) g.add(box(0.22, 0.2, 0.22, iconC[(k + 2) % 8], -0.4 + k * 0.27, 0.85, 0));
+    return g;
+  };
+  [[-3.4, 1.2, 0xff8fab, 2], [-3.9, -0.9, 0x4fb3e8, 3], [-2.8, -3.1, 0xffcc33, 4], [-4.4, 2.9, 0x2f9e6a, 6], [-0.6, -4.5, 0x9b5de5, 7]]
+    .forEach(([x, z, c, m]) => add('shop', stall(x, z, c), m, world));
+  { const g = grp(1.8, 0.27, -4.2, -0.3);
+    g.add(box(2, 1.3, 1.6, 0xc9a27a, 0, 0.65, 0));
+    const r = mesh(new THREE.ConeGeometry(1.5, 0.7, 4), M(0x6b3b1e)); r.rotation.y = Math.PI / 4; r.position.y = 1.65; g.add(r);
+    g.add(box(0.3, 0.9, 0.3, 0x5d5873, 0.5, 2.0, 0));
+    for (let k = 0; k < 3; k++) { const p = at(mesh(new THREE.SphereGeometry(0.18 + k * 0.07, 10, 8), M(0xdddddd, { transparent: true, opacity: 0.8 }), false), 0.5, 2.6 + k * 0.45, 0); p.userData.puff = k; g.add(p); }
+    add('shop', g, 8, world); var workshop = g; }
+  { const g = grp(0.5, 0.27, 0.9);
+    for (let k = 0; k < 5; k++) g.add(box(0.42, 0.3, 0.42, 0xc9a27a, (k % 3) * 0.45 - 2.4, 0.15 + Math.floor(k / 3) * 0.3, 0.2));
+    add('shop', g, 10, world); }
   const wallM = M(0xffffff), wall2M = M(0xf2efe8);
   const winM = M(0xfff2b8, { emissive: 0xffc940, emissiveIntensity: 0.25 });
   const trimM = M(0xffcc33);
@@ -165,7 +280,7 @@ window.W3 = (() => {
   };
   const sky = new THREE.Color(SKY[0]);
   sc.background = sky.clone();
-  sc.fog = new THREE.Fog(SKY[0], 30, 60);
+  sc.fog = new THREE.Fog(SKY[0], 45, 95);
 
   // --- État visé et animation douce ---
   const T = { floors: 1, coins: 8, tree: 1, stars: 2, people: 5, energy: 70, month: 0, proj: 'food', low: false };
@@ -181,7 +296,7 @@ window.W3 = (() => {
     T.energy = S.e;
     T.month = Math.max(0, Math.min(12, month || 0));
     T.low = S.t < 3;
-    if (proj !== T.proj) { T.proj = proj; }
+    T.proj = holders[proj] ? proj : 'food';
     wallM.color.setHex(0xffffff);
     roofM.color.setHex(proj === 'app' ? 0x1d1a33 : 0xe5402a);
     flag.material.color.setHex(COLORS[proj] || 0xffcc33);
@@ -220,8 +335,9 @@ window.W3 = (() => {
     if (!drag && !reduce && idle > 2) theta += dt * 0.12;
 
     // caméra : recule si l'écran est étroit ou l'immeuble haut
-    const dist = (17 + T.floors * 0.55) * (cam.aspect < 1 ? 1.35 / Math.max(0.6, cam.aspect) : 1);
-    const lookY = 1.4 + T.floors * 0.3;
+    const tall = T.proj === 'agency' ? T.floors : T.proj === 'shop' ? 3 + T.floors * 0.15 : 3.5 + T.floors * 0.15;
+    const dist = (17 + tall * 0.55) * (cam.aspect < 1 ? 1.35 / Math.max(0.6, cam.aspect) : 1);
+    const lookY = 1.4 + tall * 0.3;
     cam.position.set(Math.sin(theta) * Math.cos(phi) * dist, lookY + Math.sin(phi) * dist, Math.cos(theta) * Math.cos(phi) * dist);
     cam.lookAt(0, lookY, 0);
 
@@ -252,8 +368,20 @@ window.W3 = (() => {
     }
 
     // immeuble
+    for (const k in holders) holders[k].visible = k === T.proj;
+    for (const o of grow) {
+      const want = o.userData.proj === T.proj && T.floors >= o.userData.min ? 1 : 0.001;
+      const sv = o.scale.x + (want - o.scale.x) * 0.1;
+      o.scale.setScalar(sv);
+      o.visible = sv > 0.01;
+    }
+    // détails animés : bulles de notification, antenne, fumée de l'atelier, toit de l'échoppe
+    bubbles.forEach((b, i) => { b.position.y = 4.3 + i * 0.35 + Math.sin(time * 2 + i) * 0.1; });
+    antenna.userData.tip.visible = Math.sin(time * 5) > -0.3;
+    workshop.children.forEach(p => { if (p.userData.puff !== undefined) { const k = (time * 0.4 + p.userData.puff / 3) % 1; p.position.y = 2.5 + k * 1.6; p.material.opacity = 0.8 * (1 - k); } });
+    sRoof.position.y += ((T.floors >= 5 ? 3.0 : 1.7) - sRoof.position.y) * 0.08;
     floors.forEach((f, i) => {
-      const want = i < T.floors ? 1 : 0.001;
+      const want = T.proj === 'agency' && i < T.floors ? 1 : 0.001;
       f.scale.y += (want - f.scale.y) * 0.08;
       f.visible = f.scale.y > 0.01;
     });
