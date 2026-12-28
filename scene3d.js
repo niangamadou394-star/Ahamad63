@@ -1,9 +1,8 @@
 // Scène 3D de « Cap ou pas cap ? » : une île où l'entreprise grandit selon les jauges.
 // Le bâtiment dépend du projet (camion, téléphone géant, échoppe, tour de bureaux) et grandit avec les clients ;
 // pièces = trésorerie, arbre + étoiles = réputation, soleil / pluie = énergie.
-window.W3 = (() => {
-  const stage = document.getElementById('stage');
-  const cv = document.getElementById('cv');
+// makeIsland(stage, canvas, { lite }) crée une île ; lite = rendu allégé quand plusieurs îles tournent ensemble.
+window.makeIsland = (stage, cv, opts = {}) => {
   const fail = msg => { stage.insertAdjacentHTML('beforeend', `<div class="nogl">${msg}</div>`); return null; };
   if (!window.THREE) return fail('La vue 3D n’a pas pu se charger. Le jeu fonctionne quand même : jouez à droite.');
   let R;
@@ -11,7 +10,7 @@ window.W3 = (() => {
   catch (e) { return fail('Votre navigateur ne permet pas la 3D. Le jeu fonctionne quand même.'); }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  R.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  R.setPixelRatio(Math.min(opts.lite ? 1.5 : 2, devicePixelRatio || 1));
   R.shadowMap.enabled = true;
   R.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -22,7 +21,7 @@ window.W3 = (() => {
   const sun = new THREE.DirectionalLight(0xfff1d0, 1);
   sun.position.set(9, 15, 7);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(opts.lite ? 512 : 1024, opts.lite ? 512 : 1024);
   Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 });
   sc.add(sun);
 
@@ -285,7 +284,7 @@ window.W3 = (() => {
   // --- État visé et animation douce ---
   const T = { floors: 1, coins: 8, tree: 1, stars: 2, people: 5, energy: 70, month: 0, proj: 'food', low: false };
   const cur = { tree: 1, energy: 70 };
-  let theta = 0.6, phi = 0.5, drag = null, idle = 0;
+  let theta = 0.6 + (opts.turn || 0), phi = 0.5, drag = null, idle = 0;
 
   function update(S, d = {}, month = 0, proj = 'food') {
     T.floors = Math.max(1, Math.min(10, 1 + Math.floor(S.c / 5)));
@@ -439,4 +438,8 @@ window.W3 = (() => {
   resize();
   requestAnimationFrame(frame);
   return { update };
-})();
+};
+
+window.W3 = document.getElementById('stage') && document.getElementById('cv')
+  ? makeIsland(document.getElementById('stage'), document.getElementById('cv'))
+  : null;

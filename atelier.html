@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cap ou pas cap atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: animateur de formation, clair et entraînant, lisible au fond d'une salle
+   IDEA: une table de jeu commune : la carte du mois au centre, une île 3D par équipe autour
+   PICTURE: les îles des équipes côte à côte, qui grandissent différemment selon leurs choix
+   COLOUR and TYPE: même tapis tomate que le jeu solo, une couleur franche par équipe ; Fredoka + Nunito
+   LAYOUT: bandeau carte du mois + minuteur, puis colonnes d'équipes ; barre d'action en bas ; empilé sur mobile */
+:root{color-scheme:light dark;--bg:light-dark(#e5402a,#5c160d);--bg2:light-dark(#c9321f,#43100a);--card:light-dark(#ffffff,#1f1b2e);--ink:light-dark(#1d1a33,#f4f1ff);--soft:light-dark(#5d5873,#b9b3d1);--line:light-dark(#ece8f4,#36304a);--chip:light-dark(#f6f3fb,#2a2540);--tip:light-dark(#fff6d6,#3a3218);--acc:#ffcc33;--good:light-dark(#178a4c,#5fd497);--bad:light-dark(#c9321f,#ff8a78);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.10),transparent 40%),radial-gradient(circle at 90% 90%,rgba(0,0,0,.18),transparent 50%)}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+button,select,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1600px;margin:0 auto;padding:clamp(14px,2.4vw,30px) max(3vw,12px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;color:var(--on);margin-bottom:18px}
+.top h1{font-size:clamp(30px,4vw,44px)}
+.top p{margin:2px 0 0;opacity:.9}
+.pill{font-family:Fredoka;font-size:20px;background:var(--acc);color:#1d1a33;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.panel{background:var(--card);border-radius:22px;padding:clamp(18px,2.4vw,30px);box-shadow:0 12px 0 var(--bg2),0 22px 44px rgba(0,0,0,.22)}
+.btn{background:var(--ink);color:var(--card);border:0;border-radius:999px;padding:12px 24px;min-height:48px;font-family:Fredoka;font-size:18px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;min-width:56px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--tip)}
+label{font-weight:700;display:block;margin:14px 0 6px}
+input,select{font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px}
+.setup ul{color:var(--soft);padding-left:18px;margin:10px 0 0}
+.trow{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}
+.dot{width:18px;height:18px;border-radius:50%;display:inline-block;flex:none}
+.deal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
+.head{display:flex;gap:14px;align-items:center}
+.ico{flex:none;width:64px;height:64px}
+.cat{font-weight:700;color:var(--soft);font-size:14px}
+.deal h2{font-size:clamp(26px,3vw,38px)}
+.deal p.txt{font-size:clamp(17px,1.5vw,20px);margin:10px 0 12px;max-width:75ch}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{background:var(--chip);border-radius:14px;padding:10px 14px;font-weight:700}
+.opt small{display:block;font-weight:400;color:var(--soft)}
+.L{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);font-family:Fredoka;margin-right:8px;flex:none}
+.timer{text-align:center;background:var(--chip);border-radius:18px;padding:12px 16px;min-width:170px}
+.timer b{display:block;font-family:Fredoka;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}
+.timer.over b{color:var(--bad)}
+.timer .seg{justify-content:center;margin-top:6px}
+.timer .seg button{min-width:44px;padding:6px 12px}
+.teams{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px;margin-top:22px}
+.team{background:var(--card);border-radius:20px;overflow:hidden;border-top:8px solid var(--tc);box-shadow:0 10px 0 var(--bg2);display:flex;flex-direction:column}
+.th{padding:12px 14px 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.th h3{font-size:22px;overflow-wrap:anywhere}
+.th small{white-space:nowrap}
+.th small{color:var(--soft);font-weight:700;text-align:right}
+.stage{position:relative;height:clamp(200px,22vw,280px);background:#bfe7ff;touch-action:pan-y;cursor:grab}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;color:#1d1a33;font-weight:700;font-size:14px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 12px;font-size:13px}
+.mini div{background:var(--chip);border-radius:10px;padding:6px 8px}
+.mini b{display:block;font-family:Fredoka;font-size:17px;white-space:nowrap}
+.mini i{display:block;height:5px;border-radius:5px;background:var(--line);margin-top:4px;overflow:hidden}
+.mini i s{display:block;height:100%;background:var(--tc)}
+.body{padding:4px 12px 14px;display:grid;gap:8px;flex:1;align-content:start}
+.pick{display:flex;align-items:center;text-align:left;background:var(--chip);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:8px 10px;min-height:48px;font-weight:700;font-size:15px}
+.pick:hover{border-color:var(--tc)}
+.lock{background:var(--tip);border-radius:14px;padding:10px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.lock button{background:none;border:0;color:var(--ink);text-decoration:underline;min-height:44px;padding:0 4px}
+.note{font-size:14px;background:var(--chip);border-radius:12px;padding:8px 10px}
+.note em{font-style:normal;font-weight:700;display:block}
+.res{font-size:15px}
+.res b{font-family:Fredoka;font-weight:600;font-size:17px}
+.fx{display:flex;flex-wrap:wrap;gap:6px}
+.fx span{padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;background:var(--chip);white-space:nowrap}
+.fx .p{color:var(--good)}.fx .n{color:var(--bad)}
+.bar{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.tips{display:grid;gap:10px}
+.tip{border-radius:16px;background:var(--tip);padding:12px 14px;display:flex;gap:12px}
+.tip svg{flex:none;width:32px;height:32px}
+.q{font-family:Fredoka;font-size:20px;margin:0 0 6px}
+.rank{display:grid;gap:10px;margin-top:14px}
+.rank div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--chip);border-radius:14px;padding:10px 14px;border-left:8px solid var(--tc)}
+.rank b{font-family:Fredoka;font-size:26px}
+.rank strong{font-family:Fredoka;font-size:22px;white-space:nowrap}
+.rank small{color:var(--soft);display:block}
+.foot{font-size:13px;opacity:.85;color:var(--on);margin-top:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:1000px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.setup{grid-template-columns:1fr}}
+@media(max-width:640px){.teams{grid-template-columns:1fr}.deal,.bar{grid-template-columns:1fr}.trow{grid-template-columns:18px minmax(0,1fr)}.trow select{grid-column:2}}
+@media(prefers-reduced-motion:no-preference){.panel.in{animation:deal .45s cubic-bezier(.2,.8,.3,1.2)}@keyframes deal{from{opacity:0;transform:perspective(1400px) rotateX(-25deg) translateY(20px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div><h1>Cap ou pas cap&nbsp;? Mode atelier</h1><p id="sub">Plusieurs équipes, la même décision, des îles qui grandissent différemment.</p></div>
+  <div class="pill" id="month">Préparation</div>
+ </header>
+ <div id="app"></div>
+ <p class="foot">Jeu pédagogique : les situations et les chiffres sont simplifiés pour faire réfléchir, pas pour prédire. <a href="jeu-3d.html" style="color:inherit">Jouer seul</a></p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-money" viewBox="0 0 72 72"><circle cx="36" cy="38" r="28" fill="#ffcc33"/><circle cx="36" cy="38" r="21" fill="#ffdd6e"/><path d="M36 22v32M43 28c-2-3-12-4-13 1s13 4 13 10-11 6-14 2" stroke="#1d1a33" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="68" rx="22" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-team" viewBox="0 0 72 72"><circle cx="24" cy="26" r="10" fill="#4fb3e8"/><circle cx="48" cy="26" r="10" fill="#e5402a"/><path d="M8 58c0-12 8-18 16-18s16 6 16 18z" fill="#4fb3e8"/><path d="M32 58c0-12 8-18 16-18s16 6 16 18z" fill="#e5402a"/><ellipse cx="36" cy="62" rx="28" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-client" viewBox="0 0 72 72"><path d="M10 26h52l-6 30H16z" fill="#ffcc33"/><path d="M24 26c0-10 5-16 12-16s12 6 12 16" stroke="#1d1a33" stroke-width="4" fill="none"/><path d="M16 56h40l2-8H14z" fill="#e8b21f"/><circle cx="36" cy="40" r="6" fill="#e5402a"/><ellipse cx="36" cy="62" rx="24" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-product" viewBox="0 0 72 72"><path d="M36 8c10 0 18 8 18 18 0 8-6 12-8 18H26c-2-6-8-10-8-18 0-10 8-18 18-18z" fill="#ffcc33"/><path d="M26 26c0-6 4-10 10-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="27" y="46" width="18" height="6" rx="2" fill="#5d5873"/><rect x="29" y="54" width="14" height="5" rx="2" fill="#5d5873"/><ellipse cx="36" cy="66" rx="16" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-life" viewBox="0 0 72 72"><path d="M36 60S10 44 10 26c0-8 6-14 13-14 6 0 10 4 13 8 3-4 7-8 13-8 7 0 13 6 13 14 0 18-26 34-26 34z" fill="#e5402a"/><path d="M20 24c0-4 3-6 6-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="66" rx="20" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-event" viewBox="0 0 72 72"><path d="M36 6l8 20 22 2-17 14 6 22-19-12-19 12 6-22L6 28l22-2z" fill="#ffcc33"/><path d="M36 18l4 10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="36" cy="68" rx="20" ry="3" fill="#000" opacity=".12"/></symbol>
+  <symbol id="i-start" viewBox="0 0 72 72"><path d="M36 6c10 8 14 20 12 34l-6 10H30l-6-10C22 26 26 14 36 6z" fill="#f4f1ff" stroke="#1d1a33" stroke-width="3"/><circle cx="36" cy="26" r="6" fill="#4fb3e8"/><path d="M24 40l-10 10 12 2zM48 40l10 10-12 2z" fill="#e5402a"/><path d="M31 52c0 8 5 14 5 14s5-6 5-14z" fill="#ffcc33"/></symbol>
+  <symbol id="i-owl" viewBox="0 0 34 34"><circle cx="17" cy="18" r="15" fill="#ffcc33"/><circle cx="11" cy="15" r="5" fill="#fff"/><circle cx="23" cy="15" r="5" fill="#fff"/><circle cx="11" cy="15" r="2.4" fill="#1d1a33"/><circle cx="23" cy="15" r="2.4" fill="#1d1a33"/><path d="M15 21l2 3 2-3z" fill="#e5402a"/></symbol>
+ </defs>
+</svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="cartes.js"></script>
+<script src="scene3d.js"></script>
+<script>
+{
+const {PROJ,CAT,LAB,CARDS,LATER,EVENTS,PROF}=window.JEU;
+const TEAMC=[['Jaune','#ffcc33'],['Bleue','#4fb3e8'],['Verte','#5fd497'],['Rose','#ff8fab']];
+const QUESTIONS=['Qu\'est-ce qui a fait pencher votre équipe ? Un chiffre, une intuition, une expérience vécue ?','Quelle équipe a pris le plus de risque ? Était-ce un risque mesuré ?','Avec le résultat sous les yeux, referiez-vous le même choix ?','Dans la vraie vie, quelle information vous aurait aidés à mieux décider ?','Qui, dans votre équipe, n\'était pas d\'accord ? Qu\'est-ce qu\'il ou elle voyait ?','Ce choix vous rapproche-t-il ou vous éloigne-t-il du projet que vous voulez vraiment construire ?'];
+const KEY='cap-atelier-v1';
+const SHORT={food:'Food truck',app:'Appli mobile',shop:'Boutique',agency:'Agence'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(k,v)=>k==='t'?(v>0?'+':'')+v.toLocaleString('fr-FR',{maximumFractionDigits:1})+' k€':(v>0?'+':'')+v+(k==='c'?' clients':' pts');
+const chips=fx=>Object.keys(fx).filter(k=>fx[k]&&LAB[k]).map(k=>`<span class="${fx[k]>0?'p':'n'}">${LAB[k]} ${fmt(k,Math.round(fx[k]*10)/10)}</span>`).join('')||'<span>Aucun effet</span>';
+const ico=c=>`<svg class="ico" aria-hidden="true"><use href="#${CAT[c][0]}"/></svg>`;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const card=id=>CARDS.find(c=>c.id===id);
+const LET='ABC';
+let G=null,setup={n:3,months:6,teams:TEAMC.map(([n,c],i)=>({name:'Équipe '+n,color:c,proj:PROJ[i%4].id}))},islands=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const score=t=>Math.max(0,Math.round(t.S.t*4+t.S.c*6+t.S.r*2+t.S.e*1.5)-80*t.rescues);
+function apply(t,fx){for(const k in fx){if(!fx[k]||!(k in t.S))continue;t.S[k]=Math.round((t.S[k]+fx[k])*10)/10}t.S.e=Math.max(0,Math.min(100,t.S.e));t.S.r=Math.max(0,Math.min(100,t.S.r));t.S.c=Math.max(0,t.S.c)}
+
+/* ---------- Préparation ---------- */
+function renderSetup(){
+ const saved=load();$('month').textContent='Préparation';
+ $('app').innerHTML=`<section class="panel in"><div class="setup"><div>
+  <h2>Préparer l'atelier</h2>
+  <ul><li>Chaque équipe dirige son entreprise ; son île 3D grandit avec ses clients.</li><li>Chaque mois, <b>toutes les équipes reçoivent la même carte</b>. Elles débattent, puis votent en secret.</li><li>L'animateur révèle les choix : on compare les conséquences et les conseils du mentor, puis on en discute.</li><li>Une équipe en faillite ou en burn-out bénéficie d'un plan de redressement… qui lui coûte 80 points.</li><li>Projetez cette page sur grand écran ; une seule personne manipule.</li></ul>
+  ${saved&&saved.phase!=='final'?`<p style="margin-top:18px"><button class="btn" id="resume">Reprendre l'atelier en cours (mois ${saved.month} sur ${saved.months})</button></p>`:''}
+ </div><div>
+  <label>Nombre d'équipes</label><div class="seg" id="sn">${[2,3,4].map(n=>`<button data-n="${n}" aria-pressed="${n===setup.n}">${n}</button>`).join('')}</div>
+  <label>Durée de la partie</label><div class="seg" id="sm">${[[6,'6 mois · ≈ 45 min'],[9,'9 mois · ≈ 1 h 10'],[12,'12 mois · ≈ 1 h 30']].map(([m,l])=>`<button data-m="${m}" aria-pressed="${m===setup.months}">${l}</button>`).join('')}</div>
+  <label>Les équipes et leur projet</label>
+  ${setup.teams.slice(0,setup.n).map((t,i)=>`<div class="trow"><span class="dot" style="background:${t.color}"></span><input data-i="${i}" class="tn" maxlength="24" value="${esc(t.name)}" aria-label="Nom de l'équipe ${i+1}"><select data-i="${i}" class="tp" aria-label="Projet de l'équipe ${i+1}">${PROJ.map(p=>`<option value="${p.id}" ${p.id===t.proj?'selected':''}>${p.n}</option>`).join('')}</select></div>`).join('')}
+  <p class="row" style="margin-top:20px"><button class="btn" id="go">Lancer l'atelier</button></p>
+ </div></div></section>`;
+ $('sn').onclick=e=>{const n=+e.target.dataset.n;if(n){setup.n=n;renderSetup()}};
+ $('sm').onclick=e=>{const m=+e.target.dataset.m;if(m){setup.months=m;renderSetup()}};
+ document.querySelectorAll('.tn').forEach(x=>x.oninput=()=>setup.teams[+x.dataset.i].name=x.value);
+ document.querySelectorAll('.tp').forEach(x=>x.onchange=()=>setup.teams[+x.dataset.i].proj=x.value);
+ $('go').onclick=start;
+ if($('resume'))$('resume').onclick=()=>{G=saved;buildTable();render()};
+}
+function start(){
+ const ids=shuffle(CARDS.map(c=>c.id));
+ G={months:setup.months,month:1,phase:'choose',deck:ids.slice(0,setup.months),
+  teams:setup.teams.slice(0,setup.n).map(t=>{const p=PROJ.find(x=>x.id===t.proj);return{name:(t.name||'').trim()||'Équipe',color:t.color,proj:p.id,S:{...p.s,fixed:p.fixed},tags:{a:0,p:0,h:0,v:0},pending:[],choice:null,last:null,end:null,note:null,rescues:0}})};
+ G.cardId=G.deck[0];dueLater();save();buildTable();render();
+}
+
+/* ---------- Table de jeu : colonnes d'équipes créées une fois (les îles 3D y restent) ---------- */
+function buildTable(){
+ $('app').innerHTML=`<section class="panel in" id="dealp"></section><section class="teams" id="teams" style="--n:${G.teams.length}">${G.teams.map((t,i)=>`<article class="team" style="--tc:${t.color}"><div class="th"><h3>${esc(t.name)}</h3><small>${SHORT[t.proj]}</small></div><div class="stage" id="st${i}" aria-label="Île 3D de ${esc(t.name)}"><canvas id="cv${i}"></canvas></div><div class="mini" id="g${i}"></div><div class="body" id="b${i}"></div></article>`).join('')}</section><section class="bar" id="bar"></section>`;
+ islands=G.teams.map((t,i)=>window.makeIsland?makeIsland($('st'+i),$('cv'+i),{lite:true,turn:i*0.9}):null);
+ if(!window.THREE)G.teams.forEach((t,i)=>$('st'+i).style.display='none');
+}
+function gauges(i,d={}){
+ const t=G.teams[i],S=t.S;
+ $('g'+i).innerHTML=[['Trésorerie',S.t.toLocaleString('fr-FR',{maximumFractionDigits:1})+' k€',Math.min(100,S.t*3)],['Énergie',Math.round(S.e),S.e],['Clients',S.c,Math.min(100,S.c*2)],['Réputation',Math.round(S.r),S.r]].map(([n,v,w])=>`<div>${n}<b>${v}</b><i><s style="width:${Math.max(2,w)}%"></s></i></div>`).join('');
+ if(islands[i])try{islands[i].update(S,d,Math.round(G.month/G.months*12),t.proj)}catch(e){}
+}
+function dueLater(){
+ G.teams.forEach((t,i)=>{t.note=null;const due=t.pending.filter(p=>p.at<=G.month);t.pending=t.pending.filter(p=>p.at>G.month);
+  due.forEach(p=>{const L=LATER[p.id],fx=L.auto||(L.atelier&&L.atelier.fx)||{};apply(t,fx);t.note={t:L.t,res:L.res||(L.atelier&&L.atelier.res)||'',fx}})});
+}
+function render(){
+ $('month').textContent=G.phase==='final'?'Bilan':'Mois '+G.month+' / '+G.months;
+ $('sub').textContent=G.teams.length+' équipes · même carte pour tous, conséquences différentes.';
+ const c=card(G.cardId);
+ if(G.phase==='final'){renderFinal();return}
+ $('dealp').innerHTML=`<div class="deal"><div><div class="head">${ico(c.cat)}<div><div class="cat">${CAT[c.cat][1]} · Décision du mois ${G.month}</div><h2>${c.t}</h2></div></div><p class="txt">${c.x}</p><div class="opts">${c.o.map((o,k)=>`<div class="opt"><span class="L">${LET[k]}</span>${o.l}<small>${o.s}</small></div>`).join('')}</div></div>${G.phase==='choose'?timerHTML():''}</div>`;
+ if(G.phase==='choose')bindTimer();
+ G.teams.forEach((t,i)=>{gauges(i);$('b'+i).innerHTML=teamBody(t,i,c)});
+ G.teams.forEach((t,i)=>bindTeam(i,c));
+ const n=G.teams.filter(t=>t.choice!==null).length;
+ if(G.phase==='choose')$('bar').innerHTML=`<p style="color:var(--on);margin:0;font-weight:700">${n===G.teams.length?'Toutes les équipes ont voté.':`Votes : ${n} / ${G.teams.length}. Chaque équipe clique sur son choix ; il reste caché jusqu'à la révélation.`}</p><button class="btn" style="background:var(--acc);color:#1d1a33" id="reveal" ${n<G.teams.length?'disabled':''}>Révéler les choix</button>`;
+ if(G.phase==='reveal'){
+  const seen=new Set(),tips=[];G.teams.forEach(t=>{if(!seen.has(t.choice)){seen.add(t.choice);tips.push(c.o[t.choice])}});
+  $('bar').innerHTML=`<div class="panel tips"><p class="q">À débattre : ${QUESTIONS[(G.month-1)%QUESTIONS.length]}</p>${tips.map(o=>`<div class="tip"><svg aria-hidden="true"><use href="#i-owl"/></svg><div><b>Conseil du mentor · ${LET[c.o.indexOf(o)]}. ${o.l}</b><br>${o.tip}</div></div>`).join('')}</div><button class="btn" style="background:var(--acc);color:#1d1a33" id="close">Clôturer le mois</button>`;
+  $('close').onclick=closeMonth;
+ }
+ if(G.phase==='end')$('bar').innerHTML=`<p style="color:var(--on);margin:0;font-weight:700">Comparez les îles : qui grandit, qui s'essouffle, et pourquoi ?</p><button class="btn" style="background:var(--acc);color:#1d1a33" id="next">${G.month>=G.months?'Voir le classement':'Piocher la carte suivante'}</button>`;
+ if($('reveal'))$('reveal').onclick=reveal;
+ if($('next'))$('next').onclick=next;
+}
+function teamBody(t,i,c){
+ const note=t.note&&G.phase==='choose'?`<div class="note"><em>Conséquence d'un choix passé : ${t.note.t}</em>${t.note.res}<div class="fx" style="margin-top:6px">${chips(t.note.fx)}</div></div>`:'';
+ if(G.phase==='choose')return note+(t.choice===null?c.o.map((o,k)=>`<button class="pick" data-k="${k}"><span class="L">${LET[k]}</span>${o.l}</button>`).join(''):`<div class="lock"><span>Choix enregistré, caché</span><button data-un="1">Modifier</button></div>`);
+ if(G.phase==='reveal'&&t.last)return`<div class="res"><b>${LET[t.choice]}. ${c.o[t.choice].l}</b><br>${t.last.res}</div><div class="fx">${chips(t.last.fx)}</div>`;
+ if(G.phase==='end'&&t.end){const e=t.end;return`<div class="res"><b>Bilan du mois</b><br>Ventes ${e.rev.toLocaleString('fr-FR')} k€, charges ${e.cost.toLocaleString('fr-FR')} k€.${e.ev?` Imprévu : ${e.ev.t}. ${e.ev.res}`:''}</div><div class="fx">${chips(e.fx)}</div>${e.rescue?`<div class="note"><em>Plan de redressement</em>${e.rescue} (−80 pts)</div>`:''}`}
+ return'';
+}
+function bindTeam(i,c){
+ const t=G.teams[i];
+ $('b'+i).querySelectorAll('.pick').forEach(b=>b.onclick=()=>{t.choice=+b.dataset.k;save();render()});
+ const u=$('b'+i).querySelector('[data-un]');if(u)u.onclick=()=>{t.choice=null;save();render()};
+}
+function reveal(){
+ const c=card(G.cardId);stopTimer();
+ G.teams.forEach((t,i)=>{const o=c.o[t.choice];t.tags[o.tag]++;let fx={...o.fx},res=o.res;
+  if(o.risk){const ok=Math.random()<o.risk.p,r=ok?o.risk.win:o.risk.lose;for(const k in r)fx[k]=(fx[k]||0)+r[k];res=(ok?'Pari gagné. ':'Pari perdu. ')+(ok?o.risk.w:o.risk.f)}
+  if(o.fixed)t.S.fixed+=o.fixed;if(o.later)t.pending.push({at:G.month+o.later.in,id:o.later.id});
+  apply(t,fx);t.last={fx,res}});
+ G.phase='reveal';save();render();
+ G.teams.forEach((t,i)=>gauges(i,t.last.fx));
+}
+function closeMonth(){
+ G.teams.forEach((t,i)=>{const p=PROJ.find(x=>x.id===t.proj);
+  const rev=Math.round(t.S.c*p.arpu*(0.7+t.S.r/165)*10)/10,cost=Math.round(t.S.fixed*10)/10;
+  const fx={t:Math.round((rev-cost)*10)/10,e:-3};let ev=null;
+  if(G.month>1&&Math.random()<.35){ev=EVENTS[Math.floor(Math.random()*EVENTS.length)];for(const k in ev.fx)fx[k]=(fx[k]||0)+ev.fx[k]}
+  if(t.S.r>65)fx.c=(fx.c||0)+1;
+  apply(t,fx);let rescue='';
+  if(t.S.t<0){rescue='Trésorerie dans le rouge : la banque accepte un découvert de secours, à condition de tout revoir.';t.S.t=3;t.rescues++}
+  else if(t.S.e<=0){rescue='Burn-out : l\'équipe lève le pied deux semaines pour se reposer.';t.S.e=35;t.rescues++}
+  t.end={rev,cost,ev,fx,rescue}});
+ G.phase='end';save();render();
+ G.teams.forEach((t,i)=>gauges(i,t.end.fx));
+}
+function next(){
+ stopTimer();tm.left=tm.dur;
+ if(G.month>=G.months){G.phase='final';save();render();return}
+ G.month++;G.cardId=G.deck[G.month-1];G.phase='choose';G.teams.forEach(t=>{t.choice=null;t.last=null;t.end=null});
+ dueLater();save();render();
+}
+function profile(t){const k=Object.keys(t.tags).sort((a,b)=>t.tags[b]-t.tags[a])[0];return PROF[k]}
+function renderFinal(){
+ const order=G.teams.map((t,i)=>({t,i,s:score(t)})).sort((a,b)=>b.s-a.s);
+ const recap=`Cap ou pas cap ? Atelier · ${G.months} mois\n`+order.map((o,k)=>`${k+1}. ${o.t.name} (${PROJ.find(p=>p.id===o.t.proj).n}) : ${o.s} pts · ${profile(o.t)[0]} · trésorerie ${o.t.S.t} k€, ${o.t.S.c} clients, réputation ${Math.round(o.t.S.r)}, énergie ${Math.round(o.t.S.e)}${o.t.rescues?` · ${o.t.rescues} redressement(s)`:''}`).join('\n');
+ $('dealp').innerHTML=`<div class="head">${ico('start')}<div><div class="cat">Fin de l'atelier · ${G.months} mois</div><h2>Le classement des équipes</h2></div></div>
+ <div class="rank">${order.map((o,k)=>`<div style="--tc:${o.t.color}"><b>${k+1}</b><span><strong>${esc(o.t.name)}</strong> · ${profile(o.t)[0]}<small>${profile(o.t)[1]}</small></span><strong>${o.s} pts</strong></div>`).join('')}</div>
+ <p class="q" style="margin-top:18px">Pour conclure : quelle décision de la partie referiez-vous autrement, et laquelle allez-vous appliquer dans votre vrai projet ?</p>
+ <div class="row"><button class="btn" id="copy">Copier le récapitulatif</button><button class="btn alt" id="again">Nouvel atelier</button></div>`;
+ G.teams.forEach((t,i)=>{gauges(i);$('b'+i).innerHTML=`<div class="res"><b>${score(t)} pts</b> · ${profile(t)[0]}${t.rescues?`<br>${t.rescues} plan(s) de redressement`:''}</div>`});
+ $('bar').innerHTML='';
+ $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(recap);e.target.textContent='Copié !'}catch(x){e.target.textContent='Copie impossible'}};
+ $('again').onclick=()=>{try{localStorage.removeItem(KEY)}catch(x){}G=null;islands=[];renderSetup()};
+}
+
+/* ---------- Minuteur de débat ---------- */
+let tm={dur:120,left:120,run:false,id:null};
+function timerHTML(){return`<div class="timer ${tm.left<=0?'over':''}" id="timer"><div class="cat">Temps de débat</div><b id="tl">${tl()}</b><div class="seg"><button id="tgo">${tm.run?'Pause':'Démarrer'}</button><button id="tre" aria-label="Remettre à zéro">↺</button></div><div class="seg">${[1,2,3,5].map(m=>`<button data-d="${m}" aria-pressed="${tm.dur===m*60}">${m} min</button>`).join('')}</div></div>`}
+const tl=()=>tm.left<=0?'Temps !':String(Math.floor(tm.left/60))+':'+String(tm.left%60).padStart(2,'0');
+function bindTimer(){
+ $('tgo').onclick=()=>{tm.run?stopTimer():startTimer();refreshTimer()};
+ $('tre').onclick=()=>{stopTimer();tm.left=tm.dur;refreshTimer()};
+ $('timer').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{stopTimer();tm.dur=tm.left=+b.dataset.d*60;refreshTimer()});
+}
+function refreshTimer(){const el=$('timer');if(!el)return;el.outerHTML=timerHTML();bindTimer()}
+function startTimer(){if(tm.left<=0)tm.left=tm.dur;tm.run=true;tm.id=setInterval(()=>{tm.left--;if(tm.left<=0){stopTimer()}const b=$('tl');if(b)b.textContent=tl();if(tm.left<=0)refreshTimer()},1000)}
+function stopTimer(){tm.run=false;clearInterval(tm.id)}
+
+renderSetup();
+}
+</script>
+</body>
+</html>
