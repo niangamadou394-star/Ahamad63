@@ -232,7 +232,11 @@ const nights = (a, b) => a && b ? Math.max(0, Math.round((D(b) - D(a)) / 864e5))
 const fmtD = s => s ? D(s).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "";
 const ago = t => { if (!t) return ""; const s = (Date.now() - t) / 1e3; if (s < 60) return "à l'instant"; if (s < 3600) return `il y a ${Math.floor(s / 60)} min`; if (s < 86400) return `il y a ${Math.floor(s / 3600)} h`; return new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); };
 
-const APTS = [{ id: "f3", nom: "F3, Point E", court: "F3", nuit: 65000, mois: 1000000, menage: 2 }, { id: "cs", nom: "F2, Chambre-salon", court: "F2", nuit: 45000, mois: 850000, menage: 1 }];
+const APTS = [{ id: "f3", nom: "F3, Point E (loué à l'année)", court: "F3", nuit: 65000, mois: 800000, menage: 2 }, { id: "c5", nom: "Le 5e (nom à confirmer)", court: "5e", nuit: 60000, mois: null, menage: 1 }, { id: "cs", nom: "F2, Chambre-salon", court: "F2", nuit: 45000, mois: 850000, menage: 1, fin: "2027-01-18" }];
+/* fin : date où l'appartement est rendu (bail résilié). Plus de réservation après ce jour. */
+const monthStart = m => { const [y, mo] = m.split("-").map(Number); return new Date(y, mo - 1, 1); };
+const availDays = (a, m) => { const days = monthDays(m); if (!a.fin) return days; const s = monthStart(m), f = D(a.fin); return Math.max(0, Math.min(days, Math.round((f - s) / 864e5))); };
+const aptsIn = m => APTS.filter(a => availDays(a, m) > 0);;
 const SOURCES = ["Direct / WhatsApp", "Airbnb", "Entreprise", "Association diaspora", "Expat-Dakar", "Bouche-à-oreille", "Instagram", "Site internet"];
 const RSTAT = ["Demande", "Confirmée", "Payée", "Annulée"];
 const RPILL = { "Demande": "p-gold", "Confirmée": "p-info", "Payée": "p-ok", "Annulée": "p-bad" };
@@ -262,11 +266,11 @@ function nightsInMonth(r, m) { // nuits de la réservation qui tombent dans le m
 const revInMonth = (r, m) => { const n = nights(r.arrivee, r.depart); return n ? (Number(r.prix) || 0) * nightsInMonth(r, m) / n : 0; };
 function stats(m) {
   const days = monthDays(m), act = R.filter(active);
-  const per = APTS.map(a => { const rs = act.filter(r => r.apt === a.id); const n = rs.reduce((s, r) => s + nightsInMonth(r, m), 0); return { ...a, nuits: n, occ: Math.min(1, n / days), ca: rs.reduce((s, r) => s + revInMonth(r, m), 0) }; });
+  const per = aptsIn(m).map(a => { const rs = act.filter(r => r.apt === a.id); const n = rs.reduce((s, r) => s + nightsInMonth(r, m), 0); return { ...a, nuits: n, occ: Math.min(1, n / availDays(a, m)), ca: rs.reduce((s, r) => s + revInMonth(r, m), 0) }; });
   const ca = per.reduce((s, a) => s + a.ca, 0), nu = per.reduce((s, a) => s + a.nuits, 0);
   const [y, mo] = m.split("-").map(Number); const s0 = new Date(y, mo - 1, 1).getTime(), e0 = new Date(y, mo, 1).getTime();
   const cmds = O.filter(o => o.date && D(o.date).getTime() >= s0 && D(o.date).getTime() < e0);
-  return { per, ca, nu, occ: nu / (days * APTS.length), sca: cmds.reduce((s, o) => s + (Number(o.montant) || 0), 0), sn: cmds.reduce((s, o) => s + Object.values(o.qte || {}).reduce((a, b) => a + (Number(b) || 0), 0), 0) };
+  return { per, ca, nu, occ: nu / Math.max(1, per.reduce((s, a) => s + availDays(a, m), 0)), sca: cmds.reduce((s, o) => s + (Number(o.montant) || 0), 0), sn: cmds.reduce((s, o) => s + Object.values(o.qte || {}).reduce((a, b) => a + (Number(b) || 0), 0), 0) };
 }
 function overlap(r, skipId) { return R.find(x => x.id !== skipId && active(x) && x.apt === r.apt && D(x.arrivee) < D(r.depart) && D(r.arrivee) < D(x.depart)); }
 
@@ -309,7 +313,7 @@ function vCal() {
   const cols = `grid-template-columns:130px repeat(${days},minmax(22px,1fr))`;
   let h = `<div></div>`;
   for (let d = 1; d <= days; d++) { const dt = new Date(y, mo - 1, d); const we = dt.getDay() === 0 || dt.getDay() === 6; h += `<div class="h ${we ? "we" : ""}">${"dlmmjvs"[dt.getDay()]}<br>${d}</div>`; }
-  for (const a of APTS) {
+  for (const a of aptsIn(ym)) {
     h += `<div class="apt" style="grid-row:span 1">${esc(a.court)}</div>`;
     const rs = R.filter(r => active(r) && r.apt === a.id && nightsInMonth(r, ym) > 0).sort((p, q) => p.arrivee.localeCompare(q.arrivee));
     let day = 1;
@@ -396,7 +400,7 @@ function formResa(id, preset = {}) {
    <label class="full">Client<input id="fc" required value="${esc(r.client)}" placeholder="Nom du voyageur"></label>
    <label>Téléphone<input id="ft" type="tel" value="${esc(r.telephone)}" placeholder="+221 …"></label>
    <label>Entreprise<input id="fe" value="${esc(r.entreprise)}" placeholder="Si séjour d'entreprise"></label>
-   <label>Appartement<select id="fa">${APTS.map(a => `<option value="${a.id}" ${r.apt === a.id ? "selected" : ""}>${a.nom}</option>`).join("")}</select></label>
+   <label>Appartement<select id="fa">${APTS.map(a => `<option value="${a.id}" ${r.apt === a.id ? "selected" : ""}>${a.nom}${a.fin ? ` (rendu le ${fmtD(a.fin)})` : ""}</option>`).join("")}</select></label>
    <label>Source<select id="fs">${SOURCES.map(s => `<option ${r.source === s ? "selected" : ""}>${s}</option>`).join("")}</select></label>
    <label>Arrivée<input id="fd1" type="date" required value="${esc(r.arrivee)}"></label>
    <label>Départ<input id="fd2" type="date" required value="${esc(r.depart)}"></label>
@@ -405,14 +409,15 @@ function formResa(id, preset = {}) {
    <div class="full calc" id="calc"></div>
    <label class="full">Notes<textarea id="fn" rows="3" placeholder="Heure d'arrivée, demandes particulières…">${esc(r.notes)}</textarea></label>
   </div><p class="err" id="er" hidden></p><div class="acts"><button class="btn pri" type="submit">${id ? "Enregistrer" : "Ajouter"}</button>${id ? `<button class="btn danger" type="button" id="del">Supprimer</button>` : ""}</div></fieldset></form>`);
-  const upd = () => { const n = nights($("fd1").value, $("fd2").value), a = APTS.find(x => x.id === $("fa").value); const sug = n >= 28 ? a.mois * n / 30 : a.nuit * n;
+  const upd = () => { const n = nights($("fd1").value, $("fd2").value), a = APTS.find(x => x.id === $("fa").value); const auMois = n >= 28 && a.mois; const sug = auMois ? a.mois * n / 30 : a.nuit * n;
     const men = n >= 7 ? Math.ceil(n / 7 * a.menage) : 0;
-    $("calc").innerHTML = n ? `${n} nuit${n > 1 ? "s" : ""}, tarif de référence ${F(sug)} ${n >= 28 ? "(au mois)" : `(${F(a.nuit)} / nuit)`} <button class="btn sm" type="button" id="use">Utiliser</button>${men ? `<br><small>Ménage inclus : ${men} passage${men > 1 ? "s" : ""} (${a.menage} par semaine dans le ${a.court}, séjour de 7 nuits ou plus)</small>` : ""}` : "Choisissez les dates pour voir le nombre de nuits.";
+    $("calc").innerHTML = n ? `${n} nuit${n > 1 ? "s" : ""}, tarif de référence ${F(sug)} ${auMois ? "(au mois)" : `(${F(a.nuit)} / nuit)`} <button class="btn sm" type="button" id="use">Utiliser</button>${men ? `<br><small>Ménage inclus : ${men} passage${men > 1 ? "s" : ""} (${a.menage} par semaine dans le ${a.court}, séjour de 7 nuits ou plus)</small>` : ""}` : "Choisissez les dates pour voir le nombre de nuits.";
     $("use")?.addEventListener("click", () => $("fp").value = Math.round(sug)); };
   ["fd1", "fd2", "fa"].forEach(k => $(k).addEventListener("change", upd)); upd();
   $("fm").onsubmit = async e => { e.preventDefault();
     const d = { client: $("fc").value.trim(), telephone: $("ft").value.trim(), entreprise: $("fe").value.trim(), apt: $("fa").value, source: $("fs").value, arrivee: $("fd1").value, depart: $("fd2").value, prix: $("fp").value === "" ? null : Number($("fp").value), statut: $("fst").value, notes: $("fn").value };
     if (!d.client || nights(d.arrivee, d.depart) < 1) { $("er").hidden = false; $("er").textContent = "Indiquez le client et un départ après l'arrivée."; return; }
+    const fa = APTS.find(x => x.id === d.apt); if (fa?.fin && d.statut !== "Annulée" && d.depart > fa.fin) { $("er").hidden = false; $("er").textContent = `Le ${fa.court} est rendu le ${fmtD(fa.fin)} : départ au plus tard ce jour-là.`; return; }
     const ov = d.statut !== "Annulée" && overlap(d, id); if (ov) { $("er").hidden = false; $("er").textContent = `Ces dates chevauchent la réservation de ${ov.client} (${fmtD(ov.arrivee)} au ${fmtD(ov.depart)}).`; return; }
     if (await save("reservations", id, d, `la réservation de ${d.client}`)) closeDrawer(); };
   $("del")?.addEventListener("click", async e => { const b = e.currentTarget; if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = "Confirmer la suppression"; return; } if (await remove("reservations", id, `la réservation de ${r.client}`)) closeDrawer(); });
