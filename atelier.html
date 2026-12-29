@@ -88,6 +88,19 @@ input,select{font-size:16px;padding:10px 12px;border-radius:12px;border:2px soli
 .rank b{font-family:Fredoka;font-size:26px}
 .rank strong{font-family:Fredoka;font-size:22px;white-space:nowrap}
 .rank small{color:var(--soft);display:block}
+.vbtn{background:rgba(0,0,0,.22);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(20,16,40,.72);display:grid;place-items:center;padding:16px;z-index:10}
+.ov .panel{max-width:620px;width:100%;text-align:center}
+.qr{background:#fff;border-radius:16px;padding:14px;width:min(360px,80vw);margin:14px auto}
+.qr svg{display:block;width:100%;height:auto}
+.code{font-family:Fredoka;font-size:clamp(34px,6vw,52px);letter-spacing:.12em}
+.url{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.votes{font-size:14px;font-weight:700;color:var(--soft)}
+.tie{background:var(--tip);border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px}
+.ph{max-width:560px;margin:0 auto}
+.ph .pick{width:100%;font-size:17px;min-height:60px;margin-top:10px}
+.ph .pick[aria-pressed=true]{border-color:var(--tc,var(--acc));background:var(--tip)}
+.tbtn{display:flex;gap:12px;align-items:center;width:100%;margin-top:10px;background:var(--chip);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:14px;min-height:60px;font-family:Fredoka;font-size:20px;text-align:left}
 .foot{font-size:13px;opacity:.85;color:var(--on);margin-top:20px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media(max-width:1000px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.setup{grid-template-columns:1fr}}
@@ -119,12 +132,16 @@ input,select{font-size:16px;padding:10px 12px;border-radius:12px;border:2px soli
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="cartes.js"></script>
 <script src="scene3d.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 {
 const {PROJ,CAT,LAB,CARDS,LATER,EVENTS,PROF}=window.JEU;
 const TEAMC=[['Jaune','#ffcc33'],['Bleue','#4fb3e8'],['Verte','#5fd497'],['Rose','#ff8fab']];
 const QUESTIONS=['Qu\'est-ce qui a fait pencher votre équipe ? Un chiffre, une intuition, une expérience vécue ?','Quelle équipe a pris le plus de risque ? Était-ce un risque mesuré ?','Avec le résultat sous les yeux, referiez-vous le même choix ?','Dans la vraie vie, quelle information vous aurait aidés à mieux décider ?','Qui, dans votre équipe, n\'était pas d\'accord ? Qu\'est-ce qu\'il ou elle voyait ?','Ce choix vous rapproche-t-il ou vous éloigne-t-il du projet que vous voulez vraiment construire ?'];
 const KEY='cap-atelier-v1';
+const ART='https://claude.ai/artifact/FaKHZ6xEQrvM4H35WFVTtx';
+const voteUrl=code=>ART+'#vote-'+code;
+const newCode=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let c='';for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];return c};
 const SHORT={food:'Food truck',app:'Appli mobile',shop:'Boutique',agency:'Agence'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -159,13 +176,13 @@ function renderSetup(){
  document.querySelectorAll('.tn').forEach(x=>x.oninput=()=>setup.teams[+x.dataset.i].name=x.value);
  document.querySelectorAll('.tp').forEach(x=>x.onchange=()=>setup.teams[+x.dataset.i].proj=x.value);
  $('go').onclick=start;
- if($('resume'))$('resume').onclick=()=>{G=saved;buildTable();render()};
+ if($('resume'))$('resume').onclick=()=>{G=saved;if(!G.code)G.code=newCode();buildTable();render();connectHost()};
 }
 function start(){
  const ids=shuffle(CARDS.map(c=>c.id));
- G={months:setup.months,month:1,phase:'choose',deck:ids.slice(0,setup.months),
+ G={code:newCode(),months:setup.months,month:1,phase:'choose',deck:ids.slice(0,setup.months),
   teams:setup.teams.slice(0,setup.n).map(t=>{const p=PROJ.find(x=>x.id===t.proj);return{name:(t.name||'').trim()||'Équipe',color:t.color,proj:p.id,S:{...p.s,fixed:p.fixed},tags:{a:0,p:0,h:0,v:0},pending:[],choice:null,last:null,end:null,note:null,rescues:0}})};
- G.cardId=G.deck[0];dueLater();save();buildTable();render();
+ G.cardId=G.deck[0];dueLater();save();buildTable();render();connectHost();
 }
 
 /* ---------- Table de jeu : colonnes d'équipes créées une fois (les îles 3D y restent) ---------- */
@@ -187,7 +204,8 @@ function render(){
  $('month').textContent=G.phase==='final'?'Bilan':'Mois '+G.month+' / '+G.months;
  $('sub').textContent=G.teams.length+' équipes · même carte pour tous, conséquences différentes.';
  const c=card(G.cardId);
- if(G.phase==='final'){renderFinal();return}
+ voteButton();
+ if(G.phase==='final'){renderFinal();pushHost();return}
  $('dealp').innerHTML=`<div class="deal"><div><div class="head">${ico(c.cat)}<div><div class="cat">${CAT[c.cat][1]} · Décision du mois ${G.month}</div><h2>${c.t}</h2></div></div><p class="txt">${c.x}</p><div class="opts">${c.o.map((o,k)=>`<div class="opt"><span class="L">${LET[k]}</span>${o.l}<small>${o.s}</small></div>`).join('')}</div></div>${G.phase==='choose'?timerHTML():''}</div>`;
  if(G.phase==='choose')bindTimer();
  G.teams.forEach((t,i)=>{gauges(i);$('b'+i).innerHTML=teamBody(t,i,c)});
@@ -202,22 +220,27 @@ function render(){
  if(G.phase==='end')$('bar').innerHTML=`<p style="color:var(--on);margin:0;font-weight:700">Comparez les îles : qui grandit, qui s'essouffle, et pourquoi ?</p><button class="btn" style="background:var(--acc);color:#1d1a33" id="next">${G.month>=G.months?'Voir le classement':'Piocher la carte suivante'}</button>`;
  if($('reveal'))$('reveal').onclick=reveal;
  if($('next'))$('next').onclick=next;
+ pushHost();
 }
 function teamBody(t,i,c){
  const note=t.note&&G.phase==='choose'?`<div class="note"><em>Conséquence d'un choix passé : ${t.note.t}</em>${t.note.res}<div class="fx" style="margin-top:6px">${chips(t.note.fx)}</div></div>`:'';
- if(G.phase==='choose')return note+(t.choice===null?c.o.map((o,k)=>`<button class="pick" data-k="${k}"><span class="L">${LET[k]}</span>${o.l}</button>`).join(''):`<div class="lock"><span>Choix enregistré, caché</span><button data-un="1">Modifier</button></div>`);
- if(G.phase==='reveal'&&t.last)return`<div class="res"><b>${LET[t.choice]}. ${c.o[t.choice].l}</b><br>${t.last.res}</div><div class="fx">${chips(t.last.fx)}</div>`;
+ const tv=TALLY[i]||{},nv=Object.values(tv).reduce((a,b)=>a+b,0);
+ const vl=nv?`<div class="votes">${nv} vote${nv>1?'s':''} reçu${nv>1?'s':''} par téléphone</div>`:'';
+ const tie=nv&&t.choice===null&&!t.manual?`<div class="tie">Égalité entre les votes : à vous de trancher avec l'équipe.</div>`:'';
+ if(G.phase==='choose')return note+vl+(t.choice===null?tie+c.o.map((o,k)=>`<button class="pick" data-k="${k}"><span class="L">${LET[k]}</span>${o.l}</button>`).join(''):`<div class="lock"><span>${t.manual||!nv?'Choix enregistré, caché':'Majorité trouvée, choix caché'}</span><button data-un="1">Modifier</button></div>`);
+ const br=t.tally&&Object.keys(t.tally).length?`<div class="votes">Votes : ${Object.keys(t.tally).sort().map(k=>LET[k]+' '+t.tally[k]).join(' · ')}${t.manual?' · tranché par l\'animateur':''}</div>`:'';
+ if(G.phase==='reveal'&&t.last)return`<div class="res"><b>${LET[t.choice]}. ${c.o[t.choice].l}</b><br>${t.last.res}</div>${br}<div class="fx">${chips(t.last.fx)}</div>`;
  if(G.phase==='end'&&t.end){const e=t.end;return`<div class="res"><b>Bilan du mois</b><br>Ventes ${e.rev.toLocaleString('fr-FR')} k€, charges ${e.cost.toLocaleString('fr-FR')} k€.${e.ev?` Imprévu : ${e.ev.t}. ${e.ev.res}`:''}</div><div class="fx">${chips(e.fx)}</div>${e.rescue?`<div class="note"><em>Plan de redressement</em>${e.rescue} (−80 pts)</div>`:''}`}
  return'';
 }
 function bindTeam(i,c){
  const t=G.teams[i];
- $('b'+i).querySelectorAll('.pick').forEach(b=>b.onclick=()=>{t.choice=+b.dataset.k;save();render()});
- const u=$('b'+i).querySelector('[data-un]');if(u)u.onclick=()=>{t.choice=null;save();render()};
+ $('b'+i).querySelectorAll('.pick').forEach(b=>b.onclick=()=>{t.choice=+b.dataset.k;t.manual=true;save();render()});
+ const u=$('b'+i).querySelector('[data-un]');if(u)u.onclick=()=>{t.choice=null;t.manual=true;save();render()};
 }
 function reveal(){
  const c=card(G.cardId);stopTimer();
- G.teams.forEach((t,i)=>{const o=c.o[t.choice];t.tags[o.tag]++;let fx={...o.fx},res=o.res;
+ G.teams.forEach((t,i)=>{t.tally={...(TALLY[i]||{})};const o=c.o[t.choice];t.tags[o.tag]++;let fx={...o.fx},res=o.res;
   if(o.risk){const ok=Math.random()<o.risk.p,r=ok?o.risk.win:o.risk.lose;for(const k in r)fx[k]=(fx[k]||0)+r[k];res=(ok?'Pari gagné. ':'Pari perdu. ')+(ok?o.risk.w:o.risk.f)}
   if(o.fixed)t.S.fixed+=o.fixed;if(o.later)t.pending.push({at:G.month+o.later.in,id:o.later.id});
   apply(t,fx);t.last={fx,res}});
@@ -240,7 +263,7 @@ function closeMonth(){
 function next(){
  stopTimer();tm.left=tm.dur;
  if(G.month>=G.months){G.phase='final';save();render();return}
- G.month++;G.cardId=G.deck[G.month-1];G.phase='choose';G.teams.forEach(t=>{t.choice=null;t.last=null;t.end=null});
+ G.month++;G.cardId=G.deck[G.month-1];G.phase='choose';G.teams.forEach(t=>{t.choice=null;t.last=null;t.end=null;t.manual=false;t.tally=null});TALLY=[];
  dueLater();save();render();
 }
 function profile(t){const k=Object.keys(t.tags).sort((a,b)=>t.tags[b]-t.tags[a])[0];return PROF[k]}
@@ -270,7 +293,110 @@ function refreshTimer(){const el=$('timer');if(!el)return;el.outerHTML=timerHTML
 function startTimer(){if(tm.left<=0)tm.left=tm.dur;tm.run=true;tm.id=setInterval(()=>{tm.left--;if(tm.left<=0){stopTimer()}const b=$('tl');if(b)b.textContent=tl();if(tm.left<=0)refreshTimer()},1000)}
 function stopTimer(){tm.run=false;clearInterval(tm.id)}
 
-renderSetup();
+/* ---------- Vote sur téléphone (capacité « room ») ----------
+   L'animateur publie l'état de la partie dans sa présence ; chaque téléphone publie
+   { rôle votant, équipe, mois, carte, option }. Rien n'est stocké : l'écran de l'animateur fait foi. */
+let ROOM=null,TALLY=[],peersNow=[],phones=0;
+async function getRoom(){
+ if(!window.claude||!claude.use)return null;
+ try{const r=await claude.use('room');return r}catch(e){return null}
+}
+function voteButton(){
+ const top=document.querySelector('.top');let b=$('vbtn');
+ if(!b){top.insertAdjacentHTML('beforeend',`<button class="vbtn" id="vbtn">Vote sur téléphone</button>`);b=$('vbtn');b.onclick=showQR}
+ b.textContent=ROOM?`Vote sur téléphone · ${phones} connecté${phones>1?'s':''}`:'Vote sur téléphone';
+}
+function showQR(){
+ const url=voteUrl(G.code);let svg='';
+ try{const q=qrcode(0,'M');q.addData(url);q.make();svg=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){svg=''}
+ document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Rejoindre le vote"><div class="panel"><h2>Votez depuis votre téléphone</h2>
+ <p>Scannez le code, choisissez votre équipe, puis votez à chaque carte. Le choix de l'équipe est celui de la majorité.</p>
+ ${svg?`<div class="qr">${svg}</div>`:''}<div class="cat">Code de la salle</div><div class="code">${esc(G.code.toUpperCase())}</div><p class="url">${esc(url)}</p>
+ <p style="font-size:14px;color:var(--soft)">${ROOM?`${phones} téléphone${phones>1?'s':''} connecté${phones>1?'s':''}.`:'La salle de vote n\'est pas joignable depuis cet écran : ouvrez cette page dans Claude, connecté.'} Chaque participant doit être connecté à Claude et invité sur cette page.</p>
+ <button class="btn" id="ovx">Fermer</button></div></div>`);
+ $('ovx').onclick=()=>$('ov').remove();$('ovx').focus();
+ $('ov').onclick=e=>{if(e.target.id==='ov')$('ov').remove()};
+}
+async function connectHost(){
+ const room=await getRoom();if(!room||!G)return;
+ try{ROOM=await room.join('atelier-'+G.code)}catch(e){ROOM=null;return}
+ ROOM.onPeers(ch=>{peersNow=ch.peers;onVotes()},()=>{ROOM=null;voteButton()});
+ pushHost();voteButton();
+}
+function hostState(){
+ const st={role:'host',code:G.code,m:G.month,M:G.months,ph:G.phase,card:G.cardId,teams:G.teams.map(t=>({n:String(t.name).slice(0,24),c:t.color,p:t.proj}))};
+ if(G.phase==='reveal')st.out=G.teams.map(t=>({k:t.choice,res:String(t.last?t.last.res:'').slice(0,240),fx:t.last?t.last.fx:{}}));
+ if(G.phase==='end')st.out=G.teams.map(t=>({fx:t.end?t.end.fx:{},ev:t.end&&t.end.ev?t.end.ev.t:'',rs:t.end&&t.end.rescue?1:0}));
+ if(G.phase==='final')st.out=G.teams.map(t=>({s:score(t),pr:profile(t)[0]}));
+ return st;
+}
+function pushHost(){if(ROOM&&G)ROOM.presence({host:hostState()}).catch(()=>{})}
+function onVotes(){
+ if(!G)return;
+ const c=card(G.cardId),T=G.teams.map(()=>({}));let n=0;
+ for(const p of peersNow){
+  if(p.sameTab||p.kind!=='viewer')continue;const v=p.presence&&p.presence.voter;if(!v||typeof v!=='object')continue;
+  if(v.code!==G.code)continue;n++;
+  if(G.phase!=='choose'||v.m!==G.month||v.card!==G.cardId)continue;
+  const ti=v.team,k=v.v;if(!Number.isInteger(ti)||ti<0||ti>=G.teams.length||!Number.isInteger(k)||k<0||k>=c.o.length)continue;
+  T[ti][k]=(T[ti][k]||0)+1;
+ }
+ phones=n;
+ const before=JSON.stringify(TALLY);
+ if(G.phase==='choose'){
+  TALLY=T;
+  G.teams.forEach((t,i)=>{if(t.manual)return;const e=Object.entries(T[i]);if(!e.length)return;
+   e.sort((a,b)=>b[1]-a[1]);t.choice=e.length>1&&e[0][1]===e[1][1]?null:+e[0][0]});
+ }
+ if(JSON.stringify(TALLY)!==before&&G.phase==='choose'){save();render()}else voteButton();
+}
+
+/* ---------- Vue téléphone : atelier.html#vote-code ---------- */
+async function phoneMode(code){
+ document.querySelector('.foot').style.display='none';
+ $('month').textContent='Code '+code.toUpperCase();
+ $('sub').textContent='Votez pour votre équipe depuis votre téléphone.';
+ const TK='cap-vote-team-'+code;let team=null;try{const x=localStorage.getItem(TK);team=x===null?null:+x}catch(e){}
+ let host=null,my={m:0,card:'',v:null},R=null;
+ const box=html=>{$('app').innerHTML=`<section class="panel ph">${html}</section>`};
+ box(`<h2>Connexion à la salle…</h2><p>Un instant.</p>`);
+ const room=await getRoom();
+ if(!room){box(`<h2>Vote indisponible ici</h2><p>Ouvrez ce lien dans Claude en étant connecté, avec le compte invité sur cette page. Sinon, votez avec votre équipe sur l'écran de l'animateur.</p>`);return}
+ try{R=await room.join('atelier-'+code)}catch(e){box(`<h2>Impossible de rejoindre la salle</h2><p>Vérifiez le code avec l'animateur, puis rechargez la page.</p>`);return}
+ const send=()=>R.presence({voter:{code,team,m:my.m,card:my.card,v:my.v}}).catch(()=>{});
+ const draw=()=>{
+  if(!host){box(`<h2>En attente de l'animateur…</h2><p>La salle <b>${esc(code.toUpperCase())}</b> est ouverte. Le vote apparaîtra dès que l'écran de l'animateur sera connecté.</p>`);return}
+  const H=host,teams=Array.isArray(H.teams)?H.teams:[];
+  if(team===null||!teams[team]){box(`<h2>Quelle est votre équipe ?</h2>${teams.map((t,i)=>`<button class="tbtn" data-t="${i}" style="border-color:${/^#[0-9a-f]{6}$/i.test(t.c)?t.c:'#ccc'}"><span class="dot" style="background:${/^#[0-9a-f]{6}$/i.test(t.c)?t.c:'#ccc'}"></span>${esc(t.n)}</button>`).join('')}`);
+   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{team=+b.dataset.t;try{localStorage.setItem(TK,team)}catch(e){}send();draw()});return}
+  const T=teams[team],col=/^#[0-9a-f]{6}$/i.test(T.c)?T.c:'#ffcc33',c=card(H.card);
+  const head=`<div class="row" style="justify-content:space-between"><span class="row"><span class="dot" style="background:${col}"></span><b>${esc(T.n)}</b></span><button class="lock" style="background:none;padding:0;border:0" id="chg"><span style="text-decoration:underline">Changer d'équipe</span></button></div>`;
+  const O=Array.isArray(H.out)?H.out[team]:null;
+  if(H.ph==='final'){const order=teams.map((t,i)=>({t,i,o:(H.out||[])[i]||{}})).sort((a,b)=>(b.o.s||0)-(a.o.s||0));
+   box(head+`<h2 style="margin-top:12px">Fin de l'atelier</h2><div class="rank">${order.map((x,k)=>`<div style="--tc:${/^#[0-9a-f]{6}$/i.test(x.t.c)?x.t.c:'#ccc'}"><b>${k+1}</b><span><strong>${esc(x.t.n)}</strong><small>${esc(x.o.pr||'')}</small></span><strong>${Number(x.o.s)||0} pts</strong></div>`).join('')}</div>`)}
+  else if(!c){box(head+`<p>Carte inconnue : rechargez la page.</p>`)}
+  else if(H.ph==='choose'){
+   if(my.m!==H.m||my.card!==H.card){my={m:H.m,card:H.card,v:null};send()}
+   box(head+`<div class="cat" style="margin-top:12px">Mois ${Number(H.m)||''} / ${Number(H.M)||''} · ${CAT[c.cat][1]}</div><h2>${c.t}</h2><p>${c.x}</p>${c.o.map((o,k)=>`<button class="pick" style="--tc:${col}" data-k="${k}" aria-pressed="${my.v===k}"><span class="L">${LET[k]}</span>${o.l}</button>`).join('')}<p style="color:var(--soft);font-size:14px">${my.v===null?'Touchez votre choix. Il reste secret jusqu\'à la révélation.':'Vote envoyé. Vous pouvez changer d\'avis jusqu\'à la révélation.'}</p>`);
+   document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{my.v=+b.dataset.k;send();draw()});
+  } else if(H.ph==='reveal'&&O){
+   const k=Number.isInteger(O.k)?O.k:null;
+   box(head+`<div class="cat" style="margin-top:12px">Résultat de votre équipe · ${c.t}</div><h2>${k!==null&&c.o[k]?LET[k]+'. '+c.o[k].l:''}</h2><p>${esc(O.res||'')}</p><div class="fx">${chips(O.fx&&typeof O.fx==='object'?O.fx:{})}</div>${k!==null&&c.o[k]?`<div class="tip" style="margin-top:12px"><svg aria-hidden="true"><use href="#i-owl"/></svg><div><b>Conseil du mentor</b><br>${c.o[k].tip}</div></div>`:''}`);
+  } else if(H.ph==='end'&&O){
+   box(head+`<div class="cat" style="margin-top:12px">Bilan du mois ${Number(H.m)||''}</div><h2>${O.ev?esc(O.ev):'Un mois sans surprise'}</h2><div class="fx">${chips(O.fx&&typeof O.fx==='object'?O.fx:{})}</div>${O.rs?'<p>Plan de redressement pour votre équipe (−80 pts).</p>':''}<p style="color:var(--soft)">Regardez votre île sur l'écran de l'animateur.</p>`);
+  } else box(head+`<p>En attente de l'animateur…</p>`);
+  const ch=$('chg');if(ch)ch.onclick=()=>{team=null;try{localStorage.removeItem(TK)}catch(e){}send();draw()};
+ };
+ R.onPeers(chg=>{
+  const hs=chg.peers.filter(p=>p.kind==='viewer'&&!p.sameTab&&p.presence&&p.presence.host&&p.presence.host.code===code).sort((a,b)=>b.updatedAt-a.updatedAt);
+  const h=hs.length?hs[0].presence.host:null;
+  if(JSON.stringify(h)!==JSON.stringify(host)){host=h;draw()}
+ },()=>box(`<h2>Connexion perdue</h2><p>Rechargez la page pour revenir dans la salle.</p>`));
+ send();draw();
+}
+
+const vm=/^#vote-([a-z0-9]{4,12})$/.exec(location.hash);
+if(vm)phoneMode(vm[1]);else renderSetup();
 }
 </script>
 </body>
