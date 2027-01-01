@@ -51,7 +51,6 @@ window.CC_MENU = [
     { n: "Crousti Original", img: "crousti-bowl-cc", p: 10.0, d: "Riz thaï parfumé, poulet ultra croustillant, sauce maison au choix, oignons frits et persil frais.", i: ["poulet", "sauce", "oignons"], star: true },
     { n: "Crousti Max", img: "crousti-bowl-cc", p: 12.5, d: "La grande taille pour les gros appétits : riz thaï parfumé, poulet ultra croustillant, sauce maison et oignons frits.", i: ["poulet", "poulet", "sauce", "oignons"] } ] },
   { id: "formules", titre: "Formules", sous: "Boisson comprise dans tous nos menus.", items: [
-    { n: "Ultra Crispy Box", img: "ultra-crispy-box", p: 10.0, d: "1 tacos au poulet tenders, 3 wings, 1 portion de frites et 1 boisson au choix, tout dans une seule boîte." },
     { n: "Menu Étudiant", img: "naan-tenders", p: 10.0, d: "Naan Tenders ou 10 Wings, avec frites et boisson." },
     { n: "Menu Enfant", img: "menu-enfant", p: 7.0, d: "Mini Wrap, frites et boisson." },
     { n: "Menu Crousti Mini", img: "menu-crousti-mini-cc", p: 8.5, d: "1 Crousti Mini, frites et boisson au choix." },

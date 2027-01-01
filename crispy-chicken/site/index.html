@@ -297,6 +297,39 @@ header.s{background:#ffffffee}
 .promo .where{color:var(--muted);margin-top:1rem}
 @media (max-width:900px){.promo{padding:60px 0 40px}.promo .pg{grid-template-columns:1fr;gap:20px}}
 </style>
+
+<style id="pub-box-css">
+/* hero : les photos au premier plan */
+.hero .grid{grid-template-columns:.8fr 1.2fr}
+.hero h1{font-size:clamp(2.6rem,4.8vw,4.8rem)}
+.stage{max-width:760px}
+@media (max-width:1000px){
+ .hero .grid{display:flex;flex-direction:column-reverse;gap:6px}
+ .hero{padding-top:84px}
+ .stage{max-width:520px;width:100%}
+ .hero h1{font-size:clamp(2.3rem,10vw,3.4rem);margin-bottom:1rem}
+ .badges{margin-top:1.4rem}
+}
+/* pub flottante de l'Ultra Crispy Box, visible en permanence */
+.fbox{position:fixed;right:22px;bottom:22px;z-index:60;width:270px;display:block;text-decoration:none;color:var(--ink);transition:opacity .4s var(--ease),translate .4s var(--ease)}
+.fbox img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px #4a2a0050);animation:fbob 3.6s ease-in-out infinite}
+.fbox .ft{display:flex;align-items:baseline;justify-content:flex-end;gap:.5rem;margin-top:-18px;text-shadow:0 0 10px #fff,0 0 4px #fff}
+.fbox .ft b{font-family:WH,Impact,sans-serif;font-weight:400;font-size:1.35rem;line-height:1;text-transform:uppercase}
+.fbox .ft i{font-style:normal;font-family:Cond,Impact,sans-serif;color:var(--red);font-size:2.6rem;line-height:1}
+.fbox .fs{display:block;text-align:right;font-family:Brush,cursive;color:var(--red);font-size:1.25rem;line-height:1.1;text-shadow:0 0 8px #fff}
+.fbox.off{opacity:0;translate:0 30px;pointer-events:none}
+@keyframes fbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@media (max-width:680px){
+ .fbox{width:158px;right:8px;bottom:calc(86px + env(safe-area-inset-bottom))}
+ .fbox .ft{margin-top:-10px}.fbox .ft b{font-size:.95rem}.fbox .ft i{font-size:1.9rem}.fbox .fs{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.fbox img{animation:none}}
+.fbox::before{content:"";position:absolute;inset:-34px -30px -26px -46px;z-index:-1;background:radial-gradient(closest-side,#fff 72%,#fff0);pointer-events:none}
+.hero .hcap{left:0;right:auto;text-align:left}
+@media (max-width:1000px){.hero .hcap{left:2%;right:auto;bottom:6%}}
+@media (max-width:680px){.fbox::before{inset:-20px -14px -14px -26px}}
+@media (max-width:680px){.fbox{width:170px}.fbox .ft{flex-direction:column;align-items:flex-end;gap:0;margin-top:-14px}.fbox .ft b,.fbox .ft i{white-space:nowrap}.fbox .ft b{font-size:.9rem}.fbox .ft i{font-size:2rem}.fbox .fs{display:none}}
+</style>
 </head>
 <body>
 <header id="hd"><div class="wrap nav">
@@ -308,7 +341,6 @@ header.s{background:#ffffffee}
 <section class="hero"><div class="wrap grid">
   <div>
     <h1 class="H rv">Le croustillant,<br><span class="gold">c'est sérieux.</span></h1>
-    <p class="rv">Des naans cuits au tandoor, des tenders panés et croustillants, des wings et des burgers généreux. Préparés à la commande, servis chauds.</p>
     <div class="ctas rv"><a class="btn btn-gold" href="#carte">Voir la carte</a><a class="btn btn-line js-tel" href="#infos">Nous appeler</a></div>
     <div class="badges rv"><span>100 % poulet halal</span><span>Naan au tandoor</span><span>Préparé à la commande</span><span>Sur place et à emporter</span></div>
   </div>
@@ -323,7 +355,7 @@ header.s{background:#ffffffee}
 </div></section>
 
 <section class="promo" id="ultra-box" aria-label="Ultra Crispy Box"><div class="wrap pg">
-  <img src="img/p/ultra-crispy-box.webp" width="1100" height="768" loading="lazy" alt="L'Ultra Crispy Box : une canette, des frites, 3 wings et un tacos dans une boîte Crispy Chicken">
+  <img src="img/p/ultra-crispy-box.webp" width="1100" height="768" alt="L'Ultra Crispy Box : une canette, des frites, 3 wings et un tacos dans une boîte Crispy Chicken">
   <div>
     <h2 class="H rv">L'Ultra Crispy Box<span class="gold">tout dans une seule boîte.</span></h2>
     <div class="pr"><small>La formule</small>10 €</div>
@@ -375,6 +407,7 @@ header.s{background:#ffffffee}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="sbox"></div></div>
 
 <footer><div class="wrap"><a class="brand" href="#"><img src="img/icone.svg" alt=""><b><span>Crispy</span><span>Chicken</span></b></a><span>© <span id="y"></span> Crispy Chicken</span><nav class="legal"><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a><a href="mentions-legales.html#allergenes">Allergènes</a></nav></div></footer>
+<a class="fbox" id="fbox" href="#ultra-box" aria-label="L'Ultra Crispy Box à 10 euros : voir la formule"><img src="img/p/ultra-crispy-box.webp" width="1100" height="768" alt=""><span class="ft"><b>Ultra Crispy Box</b><i>10 €</i></span><span class="fs">tout dans une seule boîte</span></a>
 <div class="call" id="call"><a class="js-order" href="#carte"><b>Commander</b><small>sur Uber Eats</small></a><a class="js-tel ink" href="#infos"><b>Appeler</b><small id="ctel"></small></a></div>
 
 <script src="menu.js"></script>
@@ -516,6 +549,10 @@ const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll(".cat").forEach(c => so.observe(c));
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
+</script>
+<script>
+(()=>{const f=document.getElementById("fbox"),sec=document.getElementById("ultra-box");if(!f||!sec||!("IntersectionObserver"in window))return;
+new IntersectionObserver(e=>f.classList.toggle("off",e[0].intersectionRatio>.35),{threshold:[0,.35,.6]}).observe(sec)})();
 </script>
 </body>
 </html>
