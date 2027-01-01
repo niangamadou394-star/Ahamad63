@@ -557,8 +557,8 @@ document.querySelectorAll(".rv").forEach(el => io.observe(el));
 </script>
 <script>
 (()=>{const f=document.getElementById("fbox"),sec=document.getElementById("ultra-box");if(!f||!sec||!("IntersectionObserver"in window))return;
-try{if(sessionStorage.getItem("ccPubFermee"))f.classList.add("gone")}catch(_){}
-document.getElementById("fx").addEventListener("click",()=>{f.classList.add("gone");try{sessionStorage.setItem("ccPubFermee","1")}catch(_){}});
+try{sessionStorage.removeItem("ccPubFermee")}catch(_){}
+document.getElementById("fx").addEventListener("click",()=>f.classList.add("gone"));
 new IntersectionObserver(e=>f.classList.toggle("off",e[0].intersectionRatio>.35),{threshold:[0,.35,.6]}).observe(sec)})();
 </script>
 </body>
