@@ -94,8 +94,17 @@ body.pljour-on .plsub button.on{background:#f4f7fb;color:#0d1626}
 @media (prefers-reduced-motion:reduce){.pj-wave{animation:none}.pj-wl,.pj-bar i{transition:none}}
 </style>
 </head><body>
-<title>YOKK - CRM et planner 2027</title>
+<title>YOKK</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/app-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planner"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f1a2e">
+<script>(()=>{const P=new URLSearchParams(location.search).get("app")==="planner";window.APP=P?"planner":"crm";
+if(!P&&/^#planner/.test(location.hash)){location.replace("./?app=planner#planner");return}
+document.title=P?"Planner 2027":"YOKK - CRM";
+document.querySelector('link[rel=manifest]').href=P?"manifest-planner.webmanifest":"manifest.webmanifest";
+document.querySelector('link[rel=apple-touch-icon]').href=P?"img/app-180.png":"img/crm-180.png";
+document.querySelector('meta[name=apple-mobile-web-app-title]').content=P?"Planner":"YOKK CRM";
+document.querySelector('meta[name=theme-color]').content=P?"#0f1a2e":"#0b1a15";
+document.documentElement.classList.add("app-"+window.APP)})()</script>
+<style>.app-planner #tabs,.app-planner #addBtn,.app-planner #live{display:none}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat+Brush&display=swap">
@@ -356,7 +365,7 @@ td .who{display:flex;align-items:center;gap:6px}td .who img{width:22px;height:22
   function showLogin() {
     if (document.getElementById("login")) return;
     const d = document.createElement("div"); d.id = "login";
-    d.innerHTML = `<form id="lf"><div class="lb">${LOGO}YOKK</div><small>CRM et planner 2027</small>
+    d.innerHTML = `<form id="lf"><div class="lb">${LOGO}YOKK</div><small>${window.APP==="planner"?"Planner 2027":"CRM"}</small>
       <label>Votre prénom<input id="ln" required autocomplete="given-name"></label>
       <button class="btn" type="submit">Entrer</button><p id="le" class="err" hidden></p></form>`;
     document.body.appendChild(d); document.getElementById("ln").value = who() === "Équipe" ? "" : who();
@@ -373,13 +382,12 @@ td .who{display:flex;align-items:center;gap:6px}td .who img{width:22px;height:22
 
 <header>
   <div class="wrap bar">
-    <div class="brand"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="var(--gold)" stroke-width="8"/><g fill="none" stroke="var(--gold)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M100 160 V112 L74 80"/><path d="M100 112 L141 56"/><path d="M116 52 H144 V80"/></g><circle cx="58" cy="59" r="12" fill="var(--gold)"/></svg>YOKK <small>CRM</small></div>
+    <div class="brand"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="var(--gold)" stroke-width="8"/><g fill="none" stroke="var(--gold)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M100 160 V112 L74 80"/><path d="M100 112 L141 56"/><path d="M116 52 H144 V80"/></g><circle cx="58" cy="59" r="12" fill="var(--gold)"/></svg>YOKK <small id="brandSub">CRM</small></div><script>if(window.APP==="planner")document.getElementById("brandSub").textContent="Planner 2027"</script>
     <div class="live" id="live" title="Membres de l'équipe connectés"><i class="dot"></i><div class="stack" id="stack"></div><span id="liveTxt">Connexion…</span></div>
     <button class="btn pri wr" id="addBtn" type="button">+ Prospect</button>
   </div>
   <div class="wrap"><nav class="tabs" id="tabs">
     <a href="#bureau" data-v="bureau">Bureau 3D</a>
-    <a href="#planner" data-v="planner">Planner 2027</a>
     <a href="#tableau" data-v="tableau">Tableau de bord</a>
     <a href="#pipeline" data-v="pipeline">Pipeline</a>
     <a href="#prospects" data-v="prospects">Prospects</a>
@@ -392,7 +400,7 @@ td .who{display:flex;align-items:center;gap:6px}td .who img{width:22px;height:22
   <div id="v3dTools"><button class="btn sm" type="button" data-reset3>Recentrer</button><span class="hint">Glissez pour tourner, molette ou pincer pour zoomer, cliquez une salle, une boutique ou une personne</span></div>
   <aside id="v3dPanel" hidden></aside></section>
 <main class="wrap" id="main">
-  <p class="note">Chargement du CRM… Les données sont partagées en direct avec toute l'équipe YOKK.</p>
+  <p class="note">Chargement…</p>
 </main>
 
 <div class="drawer" id="drawer" aria-hidden="true"><div class="ov" data-close></div>
@@ -646,7 +654,7 @@ document.addEventListener("change",async e=>{const c=e.target.closest("[data-tdo
   if(await guard(()=>db.doc("taches/"+t.id).update({statut:done?"fait":"a_faire",faitLe:done?Date.now():null,faitPar:done?me:null})))log("tache",done?`a terminé la tâche « ${t.titre} »`:`a rouvert la tâche « ${t.titre} »`,t.pid)});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
 $("addBtn").addEventListener("click",()=>openDrawer(null));
-function route(){const h=location.hash.slice(1);view=VIEWN[h]?h:"bureau";render();setPresence()}
+function route(){const h=location.hash.slice(1);if(window.APP!=="planner"&&/^planner/.test(h)){location.replace("./?app=planner#planner");return}view=window.APP==="planner"?"planner":(VIEWN[h]&&h!=="planner"?h:"bureau");render();setPresence()}
 addEventListener("hashchange",route);
 setInterval(()=>{if(view==="tableau"||view==="equipe")renderLive()},30e3);
 
@@ -720,7 +728,6 @@ function buildStatic(){
   pts.slice(0,4).forEach(([x,z])=>{const n=box(.5,.06,.5,gm,x,.05,z,{cast:false});n.rotation.y=Math.PI/4});
   T3.path=pts;
   buildInterior();
-  buildPlanBoard();
   T3.flow=[...Array(14)].map((_,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),mat("#fff3cf",{emissive:new THREE.Color("#ffd27a"),emissiveIntensity:1}));m.position.y=.15;T3.scene.add(m);return{m,o:i/14}});
 }
 function pathAt(u){const p=T3.path;const segs=[];let tot=0;for(let i=0;i<p.length-1;i++){const l=Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]);segs.push(l);tot+=l}
@@ -902,7 +909,7 @@ function place(l,v3){const v=v3.clone().project(T3.cam);const w=T3.host.clientWi
   if(v.z>1||v.x<-1.2||v.x>1.2||v.y<-1.2||v.y>1.2){l.style.display="none";return}l.style.display="";l.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-100%)`}
 function labels3d(){
   Object.values(T3.labels).forEach(l=>l._used=false);
-  {const S=plStats();place(label("z:planner",`<b>Planner 2027</b><span class="num">${S.gp} % des objectifs</span>`,"zone"),new THREE.Vector3(-8.4,3.4,5.5))}
+  
   Object.entries(Z3).forEach(([k,z])=>{const ps=P.filter(p=>p.etape===k);const v=ps.reduce((s,p)=>s+(Number(p.montant)||0),0);
     place(label("z:"+k,`<b>${esc(z.t)}</b><span class="num">${ps.length}${v?", "+F(v):""}</span>`,"zone"),new THREE.Vector3(z.x,.2,z.z>0?z.z-z.d/2+1.2:z.z+z.d/2-.6))});
   place(label("z:studio",`<b>${esc(STUDIO.t)}</b><span>${Object.keys(onlinePeers()).length} en ligne</span>`,"zone"),new THREE.Vector3(STUDIO.x-5.5,.2,STUDIO.z-STUDIO.d/2+1.2));
