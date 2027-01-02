@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amadou Niang - Portfolio YOKK</title>
+<meta name="description" content="Le portfolio d'Amadou Niang, fondateur de YOKK : sites, affiches et vidéos pour les commerces de Dakar et de la diaspora.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="logo-v2.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#D4AF6A;--ink:#F2EEE6;--muted:#F2EEE6b3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0A0A0A;color:var(--ink);font-family:Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{height:1100vh}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.brand{position:fixed;top:22px;left:24px;z-index:10;display:flex;align-items:center;gap:.7rem}
+.brand img{width:34px;height:34px}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:1.3rem;letter-spacing:.24em}
+.top-wa{position:fixed;top:26px;right:24px;z-index:10;font-weight:500;border-bottom:1px solid #D4AF6A90;padding-bottom:2px}
+
+.say{position:fixed;left:0;right:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .5s;padding:0 24px;text-shadow:0 2px 24px #000}
+.say.on{opacity:1}
+.say .hand{font-family:"Caveat Brush",cursive;color:var(--gold);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1}
+.say h1,.say h2{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:.95;letter-spacing:-.01em}
+.say h1{font-size:clamp(3.4rem,9vw,7.5rem)}
+.say h2{font-size:clamp(2.8rem,7vw,5.6rem)}
+.say p{color:var(--muted);font-size:1.08rem;max-width:34ch;margin-top:1rem}
+#s-intro{top:15vh;left:max(24px,6vw)}
+#s-intro p{max-width:30ch}
+#s-intro .go{pointer-events:auto;margin-top:1.8rem}
+.bottom{bottom:9vh;text-align:center}
+.bottom p{margin-inline:auto}
+#s-end{top:12vh;text-align:center}
+#s-end h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+#s-end p{margin:.8rem auto 0}
+#s-end .row{position:fixed;left:0;right:0;bottom:8vh}
+#s-end .row{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 30px;align-items:center;pointer-events:auto}
+.go{display:inline-flex;align-items:center;min-height:54px;padding:0 1.9rem;border-radius:999px;background:var(--gold);color:#0A0A0A;font-weight:600;font-size:1rem;border:0;cursor:pointer;font-family:inherit}
+.go:hover{background:#e2c07e}
+.lnk{font-weight:500;border-bottom:1px solid #D4AF6A90;padding-bottom:2px}
+.hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:8;color:var(--muted);font-size:.9rem;transition:opacity .4s}
+#fade{position:fixed;inset:0;background:#0A0A0A;z-index:7;pointer-events:none;opacity:0}
+
+#box{position:fixed;inset:0;z-index:20;background:#050505f2;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:70px 20px 30px}
+#box.on{display:flex}
+#box .media{max-width:min(1100px,94vw);max-height:72vh;display:flex;justify-content:center}
+#box img,#box video{max-width:100%;max-height:72vh;object-fit:contain;border-radius:6px}
+#box h3{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,4vw,3rem);line-height:1}
+#box p{color:var(--muted);text-align:center;max-width:52ch}
+#box .x{position:absolute;top:22px;right:24px;background:none;border:0;color:var(--ink);font:inherit;font-weight:500;cursor:pointer;border-bottom:1px solid #ffffff50}
+#loader{position:fixed;inset:0;z-index:30;background:#0A0A0A;display:flex;align-items:center;justify-content:center;font-family:"Caveat Brush",cursive;color:var(--gold);font-size:2rem;transition:opacity .6s}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="fade"></div>
+<div id="loader">un instant</div>
+
+<a class="brand" href="#" aria-label="Retour au début"><img src="logo-v2.svg" alt=""><b>YOKK</b></a>
+<a class="top-wa wa" href="#">Me contacter</a>
+
+<div class="say on" id="s-intro">
+  <h1>Amadou<br>Niang</h1>
+  <p class="hand" style="margin-top:.8rem">portfolio YOKK</p>
+  <p>Je crée des sites, des affiches et des vidéos pour les commerces de Dakar et de la diaspora.</p>
+  <button class="go" id="enter" type="button">Entrer</button>
+</div>
+<div class="say bottom" id="s-dive"><p class="hand">tu fais défiler, et tu entres dans mon écran</p></div>
+<div class="say bottom" id="s-sites"><h2>Mes sites</h2><p>Maison Tinado, Crispy Chicken et ORDI JAMBAAR. Touche un écran pour l'ouvrir.</p></div>
+<div class="say bottom" id="s-docs"><h2>Mes affiches</h2><p>La carte de Crispy Chicken, le livret d'accueil et l'offre entreprises de Maison Tinado.</p></div>
+<div class="say bottom" id="s-vids"><h2>Mes vidéos</h2><p>Les pubs et les reels que je monte pour mes clients et pour YOKK.</p></div>
+<div class="say" id="s-end">
+  <h2>Un projet ?</h2>
+  <p>Du logo à la pub, une seule personne à appeler. Le premier échange est gratuit.</p>
+  <div class="row"><a class="go wa" href="#">Écrire sur WhatsApp</a><a class="lnk" href="https://yokk-agence.netlify.app" target="_blank" rel="noopener">Voir l'agence YOKK</a></div>
+</div>
+<div class="hint" id="hint">Fais défiler pour avancer</div>
+
+<div id="box" role="dialog" aria-modal="true" aria-labelledby="bt">
+  <button class="x" id="bx" type="button">Fermer</button>
+  <div class="media" id="bm"></div>
+  <h3 id="bt"></h3>
+  <p id="bd"></p>
+  <a class="go" id="bl" href="#" target="_blank" rel="noopener">Voir le site</a>
+</div>
+
+<script src="three.min.js"></script>
+<script>
+const WA = "33617566342";
+document.querySelectorAll(".wa").forEach(a => { a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour Amadou, j'ai vu ton portfolio et j'ai un projet."); a.target = "_blank"; a.rel = "noopener"; });
+
+/* ---------- Contenu : uniquement des travaux réels ---------- */
+const WORKS = [
+  { zone:"sites", kind:"img", src:"media/real-tinado.jpg", w:1920, h:1200, title:"Maison Tinado", text:"Appartements meublés et senteurs à Dakar : le site, les livrets d'accueil et l'outil de gestion.", url:"https://maison-tinado.netlify.app" },
+  { zone:"sites", kind:"img", src:"media/real-crispy.jpg", w:1920, h:1200, title:"Crispy Chicken", text:"Restaurant à Clermont-Ferrand : le site avec toute la carte, les écrans du comptoir et les vidéos.", url:"https://crispychicken-hql8.onrender.com" },
+  { zone:"sites", kind:"img", src:"media/real-ordi.jpg", w:1920, h:1200, title:"ORDI JAMBAAR", text:"Boutique d'ordinateurs à Dakar : le catalogue en ligne, avec la commande sur WhatsApp.", url:"https://ordijambaar.onrender.com" },
+  { zone:"docs", kind:"img", src:"media/affiche-crispy.jpg", w:580, h:819, title:"Carte Crispy Chicken", text:"La carte complète au format A4, pour le comptoir et les réseaux." },
+  { zone:"docs", kind:"img", src:"media/livret-kanel.jpg", w:409, h:579, title:"Livret d'accueil Kanel", text:"Le livret remis aux voyageurs de l'appartement Kanel, Maison Tinado." },
+  { zone:"docs", kind:"img", src:"media/offre-tinado.jpg", w:579, h:819, title:"Offre entreprises", text:"L'offre de Maison Tinado pour loger les équipes des entreprises à Dakar." },
+  { zone:"vids", kind:"vid", src:"media/v-yokk.mp4", w:360, h:640, title:"Pub YOKK, 5 missions", text:"La pub qui présente les cinq missions de YOKK." },
+  { zone:"vids", kind:"vid", src:"media/v-kanel.mp4", w:360, h:640, title:"Reel Kanel", text:"Le reel de l'appartement Kanel pour Maison Tinado." },
+  { zone:"vids", kind:"vid", src:"media/v-senteurs.mp4", w:360, h:640, title:"Senteurs Maison Tinado", text:"Les quatre parfums de Maison Tinado, en 3D." },
+  { zone:"vids", kind:"vid", src:"media/v-crispy.mp4", w:296, h:640, title:"Crispy Burger en 3D", text:"Le burger signature de Crispy Chicken, animé en 3D." },
+  { zone:"vids", kind:"vid", src:"media/v-ordi.mp4", w:360, h:640, title:"Pub ORDI JAMBAAR", text:"La pub 3D de la boutique ORDI JAMBAAR." }
+];
+
+/* ---------- Three.js ---------- */
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = .95;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0A0A0A);
+scene.fog = new THREE.Fog(0x0A0A0A, 14, 46);
+const cam = new THREE.PerspectiveCamera(50, 1, 0.05, 120);
+const galCam = new THREE.PerspectiveCamera(50, 16/9, 0.05, 120);
+
+const GOLD = 0xD4AF6A;
+const M = (c, o={}) => new THREE.MeshStandardMaterial(Object.assign({ color:c, roughness:.75, metalness:0, flatShading:true }, o));
+const box = (w,h,d,mat) => new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+const cyl = (rt,rb,h,mat,s=16) => new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s), mat);
+const sph = (r,mat,s=18) => new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.round(s*.7)), mat);
+const at = (o,x,y,z) => (o.position.set(x,y,z), o);
+
+scene.add(new THREE.HemisphereLight(0xfff1dc, 0x1a1712, .28));
+
+/* ===== Le bureau ===== */
+const office = new THREE.Group(); scene.add(office);
+const warm = new THREE.PointLight(0xffd49a, .9, 12, 2); at(warm, -1.6, 2.6, 1.2); office.add(warm);
+const key = new THREE.DirectionalLight(0xffffff, .38); key.position.set(4,6,5); office.add(key);
+
+const floor = box(12, .1, 12, M(0x1a1816)); at(floor, 0, -.05, 0); office.add(floor);
+const rug = cyl(1.9, 1.9, .02, M(0x2a2520), 40); at(rug, 0, .01, .6); office.add(rug);
+const wallB = box(12, 6, .1, M(0x161514)); at(wallB, 0, 3, -2.2); office.add(wallB);
+const wallL = box(.1, 6, 12, M(0x1b1a18)); at(wallL, -4.5, 3, 0); office.add(wallL);
+// étagère et logo doré au mur
+const shelf = box(2.2, .06, .3, M(0x3d2f22)); at(shelf, -2.4, 2.3, -2.0); office.add(shelf);
+for (let i=0;i<5;i++){ const b = box(.12, .32 + (i%2)*.08, .22, M([0x8c6a3f,0x2b2b2b,GOLD,0x5a4632,0x1f1f1f][i])); at(b, -3.2+i*.17, 2.5+(i%2)*.04, -2.0); office.add(b); }
+const ring = new THREE.Mesh(new THREE.TorusGeometry(.42,.035,10,48), M(GOLD,{metalness:.8,roughness:.3,flatShading:false})); at(ring, 2.3, 3.0, -2.12); office.add(ring);
+
+// bureau
+const wood = M(0x3b2a1d, {roughness:.6});
+const deskTop = box(2.6, .08, 1.1, wood); at(deskTop, 0, .76, -.75); office.add(deskTop);
+[[-1.2,-.3],[1.2,-.3],[-1.2,-1.2],[1.2,-1.2]].forEach(([x,z])=>{ const l=box(.07,.76,.07,M(0x1a1a1a)); at(l,x,.38,z); office.add(l); });
+// écran
+const SW=1.5, SH=.84;
+const mon = new THREE.Group(); at(mon, 0, 1.33, -1.0); office.add(mon);
+mon.add(at(box(SW+.08, SH+.08, .05, M(0x111111,{roughness:.4})), 0, 0, -.01));
+const rt = new THREE.WebGLRenderTarget(1024, 576);
+rt.texture.encoding = THREE.sRGBEncoding;
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: rt.texture, toneMapped:false }));
+screen.position.z = .016; mon.add(screen);
+mon.add(at(box(.08,.42,.06,M(0x111111)), 0, -.6, -.06));
+mon.add(at(box(.5,.03,.3,M(0x111111)), 0, -.8, -.02));
+const screenGlow = new THREE.PointLight(0xffe2b0, .9, 3, 2); at(screenGlow, 0, 1.3, -.6); office.add(screenGlow);
+// clavier, tasse, lampe
+const kb = box(.62, .03, .2, M(0x222222)); at(kb, 0, .815, -.45); office.add(kb);
+const mug = cyl(.06,.055,.13,M(0xF2EEE6)); at(mug, .75, .865, -.5); office.add(mug);
+const lampA = cyl(.012,.012,.6,M(0x1a1a1a)); at(lampA, -1.05, 1.1, -1.05); lampA.rotation.z=.25; office.add(lampA);
+const lampH = cyl(.05,.14,.16,M(GOLD,{metalness:.7,roughness:.35})); at(lampH, -.95, 1.42, -1.0); office.add(lampH);
+// plante
+const pot = cyl(.22,.17,.42,M(0x2b2620)); at(pot, -2.0, .21, -1.4); office.add(pot);
+const leafM = M(0x3f6b3a);
+for (let i=0;i<9;i++){ const lf = new THREE.Mesh(new THREE.ConeGeometry(.09,.9,5), leafM); const a=i/9*Math.PI*2; lf.position.set(-2.0+Math.cos(a)*.08, .85, -1.4+Math.sin(a)*.08); lf.rotation.set(Math.sin(a)*.5, 0, -Math.cos(a)*.5); office.add(lf); }
+
+// chaise, tournée vers le visiteur
+const CH = new THREE.Vector3(-1.05, 0, .15), CHR = .75;
+const chair = new THREE.Group(); chair.position.copy(CH); chair.rotation.y = CHR; office.add(chair);
+const dark = M(0x1c1c1c,{flatShading:false});
+chair.add(at(box(.56,.07,.52,dark),0,.46,0));
+chair.add(at(box(.54,.62,.07,dark),0,.84,-.27));
+chair.add(at(cyl(.035,.035,.4,M(0x333333)),0,.24,0));
+chair.add(at(box(.6,.04,.06,M(0x333333)),0,.04,0));
+chair.add(at(box(.06,.04,.6,M(0x333333)),0,.04,0));
+
+/* ---------- L'avatar d'Amadou ---------- */
+function makeAvatar(pose){
+  const S = { flatShading:false, roughness:.6 };
+  const skin = M(0x4e321f,S), navy = M(0x1f2a44,S), shirt = M(0xF4F1EA,S), tie = M(0x6b3a22,S), cream = M(0xE6DCC6,S), shoe = M(0x0d0d0d,{flatShading:false,roughness:.3}), hairM = M(0x0c0a09,{flatShading:false,roughness:.9}), eyeW = M(0xffffff,S), eyeD = M(0x120d0a,{flatShading:false,roughness:.2});
+  const root = new THREE.Group();
+  const seated = pose === "seated";
+  const hipY = seated ? .5 : .98;
+  const body = new THREE.Group(); body.position.y = hipY; root.add(body);
+  // bassin
+  const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.18,20), cream); pelvis.scale.z=.7; body.add(pelvis);
+  // buste (veste)
+  const chest = new THREE.Mesh(new THREE.CylinderGeometry(.22,.18,.58,24), navy); chest.scale.z=.62; chest.position.y=.36; body.add(chest);
+  const shoulders = new THREE.Mesh(new THREE.SphereGeometry(.22,24,12,0,Math.PI*2,0,Math.PI/2), navy); shoulders.scale.set(1.12,.42,.66); shoulders.position.y=.64; body.add(shoulders);
+  // chemise et cravate dans le V de la veste
+  const vee = new THREE.Mesh(new THREE.CircleGeometry(.1,3), shirt); vee.rotation.z = -Math.PI/2; vee.scale.set(1.9,.75,1); vee.position.set(0,.52,.137); body.add(vee);
+  const tieM = new THREE.Mesh(new THREE.BoxGeometry(.045,.26,.012), tie); tieM.position.set(0,.45,.142); body.add(tieM);
+  const knot = new THREE.Mesh(new THREE.BoxGeometry(.05,.04,.02), tie); knot.position.set(0,.6,.14); body.add(knot);
+  [-1,1].forEach(s=>{ const lap = new THREE.Mesh(new THREE.BoxGeometry(.05,.3,.012), M(0x18213a,S)); lap.position.set(s*.075,.47,.14); lap.rotation.z = s*.32; body.add(lap); });
+  const btn = sph(.012, M(0x0d0d0d,S), 8); btn.position.set(0,.22,.13); body.add(btn);
+  // cou et tête
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.055,.065,.12,14), skin); neck.position.y=.72; body.add(neck);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(.075,.08,.05,16), shirt); collar.position.y=.68; body.add(collar);
+  const head = new THREE.Group(); head.position.y=.88; body.add(head);
+  const skull = sph(.14, skin, 32); skull.scale.set(.9,1.1,.98); head.add(skull);
+  const jaw = sph(.11, skin, 24); jaw.scale.set(.9,.75,.9); jaw.position.set(0,-.07,.025); head.add(jaw);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.143,32,16,0,Math.PI*2,0,Math.PI*.42), hairM); hair.scale.set(.93,1.12,1.0); hair.position.y=.012; hair.rotation.x=-.18; head.add(hair);
+  [-1,1].forEach(s=>{
+    const ear = sph(.028, skin, 10); ear.scale.set(.5,1,.8); ear.position.set(s*.128,-.005,-.005); head.add(ear);
+    const ew = sph(.026, eyeW, 14); ew.scale.set(1,.72,.5); ew.position.set(s*.048,.012,.128); head.add(ew);
+    const ed = sph(.015, eyeD, 12); ed.position.set(s*.048,.012,.139); head.add(ed);
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(.05,.011,.012), hairM); brow.position.set(s*.05,.05,.133); brow.rotation.z = s*-.08; head.add(brow);
+  });
+  const nose = sph(.024, skin, 12); nose.scale.set(1,.85,.9); nose.position.set(0,-.028,.145); head.add(nose);
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(.028,.006,6,16,Math.PI), M(0x2a1810,S)); mouth.rotation.z = Math.PI; mouth.position.set(0,-.07,.128); head.add(mouth);
+  // bras
+  const arms = [];
+  [-1,1].forEach(s=>{
+    const sh = new THREE.Group(); sh.position.set(s*.25,.6,0); body.add(sh);
+    const up = new THREE.Mesh(new THREE.CylinderGeometry(.058,.05,.32,14), navy); up.position.y=-.16; sh.add(up);
+    const el = new THREE.Group(); el.position.y=-.32; sh.add(el);
+    const fo = new THREE.Mesh(new THREE.CylinderGeometry(.05,.044,.28,14), navy); fo.position.y=-.14; el.add(fo);
+    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(.044,.044,.03,12), shirt); cuff.position.y=-.285; el.add(cuff);
+    const hand = sph(.045, skin, 14); hand.scale.set(.85,1.1,.6); hand.position.y=-.33; el.add(hand);
+    sh.rotation.z = s*.08;
+    arms.push({sh, el, s});
+  });
+  // jambes
+  [-1,1].forEach(s=>{
+    const hp = new THREE.Group(); hp.position.set(s*.095,-.03,0); body.add(hp);
+    const th = new THREE.Mesh(new THREE.CylinderGeometry(.075,.065,.46,14), cream); th.position.y=-.23; hp.add(th);
+    const kn = new THREE.Group(); kn.position.y=-.46; hp.add(kn);
+    const sn = new THREE.Mesh(new THREE.CylinderGeometry(.062,.055,.44,14), cream); sn.position.y=-.22; kn.add(sn);
+    const sho = new THREE.Mesh(new THREE.BoxGeometry(.1,.07,.24), shoe); sho.position.set(0,-.47,.05); kn.add(sho);
+    if (seated){ hp.rotation.x = -1.5; kn.rotation.x = 1.5; hp.rotation.z = s*-.06; }
+  });
+  root.userData = { body, head, arms };
+  root.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return root;
+}
+
+// assis au bureau, tourné vers le visiteur
+const me = makeAvatar("seated"); me.position.copy(CH); me.position.y = .0; me.rotation.y = CHR; office.add(me);
+const meA = me.userData;
+meA.arms[0].sh.rotation.x = -.35; meA.arms[0].el.rotation.x = -1.1; // main gauche posée
+meA.arms[1].sh.rotation.x = -.2;
+/* ===== La galerie (dans l'écran) ===== */
+const G = new THREE.Vector3(300, 0, 0);
+const gal = new THREE.Group(); gal.position.copy(G); scene.add(gal);
+const W = 9, H = 5.2;
+const zoneLen = { sites: 3, docs: 3, vids: 5 };
+const SPACING = 5.2;
+const L = (WORKS.length + 4) * SPACING;
+const gFloor = box(W, .1, L, M(0x121110,{roughness:.35,metalness:.2,flatShading:false})); at(gFloor, 0, -.05, -L/2+4); gal.add(gFloor);
+const gCeil = box(W, .1, L, M(0x0d0c0b)); at(gCeil, 0, H, -L/2+4); gal.add(gCeil);
+const wallM = M(0x121110,{flatShading:false});
+const gl = box(.1, H, L, wallM); at(gl, -W/2, H/2, -L/2+4); gal.add(gl);
+const gr = box(.1, H, L, wallM); at(gr, W/2, H/2, -L/2+4); gal.add(gr);
+// lignes de lumière au sol et au plafond
+const lineM = new THREE.MeshBasicMaterial({ color:GOLD });
+[-2.6,-1.3,1.3,2.6].forEach((x,i)=>{ const s=box(.04,.012,L,lineM); at(s,x,.01,-L/2+4); gal.add(s); });
+for (let z=2; z>-L+4; z-=3.2){ const p=box(2.4,.03,.18,new THREE.MeshBasicMaterial({color:0xfff3dc})); at(p,0,H-.06,z); gal.add(p); }
+// arches dorées qui séparent les salles
+const arch = z => { const a = new THREE.Mesh(new THREE.TorusGeometry(3.2,.07,10,60,Math.PI), M(GOLD,{metalness:.8,roughness:.3,flatShading:false})); a.position.set(0,.02,z); gal.add(a); };
+gal.add(at(new THREE.PointLight(0xffe7c0, .6, 30, 2), 0, H-.6, -4));
+
+// accrochage des travaux : alternance gauche / droite
+const loader = new THREE.TextureLoader();
+const pickables = [];
+let z = -3;
+let lastZone = null;
+const zoneStart = {};
+WORKS.forEach((wk, i) => {
+  if (wk.zone !== lastZone){ if (lastZone) z -= 2.4; arch(z + 1.6); zoneStart[wk.zone] = i; lastZone = wk.zone; }
+  const side = i % 2 === 0 ? -1 : 1;
+  const aspect = wk.w / wk.h;
+  const fh = aspect > 1 ? 2.3 : 3.0;
+  const fw = fh * aspect;
+  let tex;
+  if (wk.kind === "vid"){
+    const v = document.createElement("video");
+    Object.assign(v, { src:wk.src, muted:true, loop:true, playsInline:true, autoplay:true, crossOrigin:"anonymous", preload:"auto" });
+    v.setAttribute("playsinline",""); v.setAttribute("muted","");
+    v.play().catch(()=>{});
+    wk.el = v;
+    tex = new THREE.VideoTexture(v);
+  } else tex = loader.load(wk.src);
+  tex.encoding = THREE.sRGBEncoding;
+  tex.anisotropy = 4;
+  const holder = new THREE.Group();
+  holder.position.set(side * (W/2 - .08), 2.35, z);
+  holder.rotation.y = -side * Math.PI/2;
+  gal.add(holder);
+  holder.add(at(box(fw+.14, fh+.14, .06, M(0x0c0c0c,{roughness:.3})), 0, 0, 0));
+  holder.add(at(box(fw+.2, .03, .07, M(GOLD,{metalness:.7,roughness:.35})), 0, -fh/2-.12, 0));
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), new THREE.MeshBasicMaterial({ map:tex, toneMapped:false }));
+  pic.position.z = .035; holder.add(pic);
+  pic.userData.work = wk; pickables.push(pic);
+  const spot = new THREE.SpotLight(0xfff0d6, .9, 8, .5, .6, 1.5);
+  spot.position.set(side * (W/2 - 2.2), H - .3, z); spot.target = holder; gal.add(spot);
+  wk.holder = holder; wk.fw = fw; wk.fh = fh; wk.side = side; wk.z = z;
+  z -= SPACING;
+});
+const endZ = z - 2;
+arch(endZ + 1.2);
+const portal = new THREE.Mesh(new THREE.CircleGeometry(2.4, 48), new THREE.MeshBasicMaterial({ color:0x2a2116 }));
+portal.position.set(0, 2.4, endZ - 3); gal.add(portal);
+const pRing = new THREE.Mesh(new THREE.TorusGeometry(2.45,.06,10,72), M(GOLD,{metalness:.8,roughness:.3,flatShading:false})); pRing.position.copy(portal.position); gal.add(pRing);
+gal.add(at(new THREE.PointLight(0xffe2b0, 2, 14, 2), 0, 2.4, endZ - 1));
+gal.add(at(new THREE.PointLight(0xfff0d6, 1.3, 6, 2), 0, 2.2, endZ + 1.5));
+// Amadou debout, ses projets tournent autour de lui
+const meEnd = makeAvatar("stand"); meEnd.position.set(0, 0, endZ - .8); gal.add(meEnd);
+const endA = meEnd.userData;
+endA.arms[0].sh.rotation.z = -.12; endA.arms[0].el.rotation.x = -.25;
+const orbit = new THREE.Group(); orbit.position.set(0, 1.25, endZ - .8); gal.add(orbit);
+const orbitSrc = WORKS.filter(w => w.kind === "img");
+orbitSrc.forEach((wk, i) => {
+  const a = i / orbitSrc.length * Math.PI * 2;
+  const asp = wk.w / wk.h, h = asp > 1 ? .42 : .55;
+  const tx = loader.load(wk.src); tx.encoding = THREE.sRGBEncoding;
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(h*asp, h), new THREE.MeshBasicMaterial({ map:tx, toneMapped:false, side:THREE.DoubleSide }));
+  pl.position.set(Math.cos(a)*1.25, Math.sin(i*1.7)*.35 + .15, Math.sin(a)*1.25);
+  orbit.add(pl);
+});
+
+/* ---------- Trajet de la caméra ---------- */
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+const officePath = new THREE.CatmullRomCurve3([V(3.4,2.4,3.8), V(1.6,2.0,2.2), V(.35,1.85,1.1), V(0,1.45,.2), V(0,1.34,-.35)]);
+const officeLook = new THREE.CatmullRomCurve3([V(-.5,1.0,-.3), V(0,1.15,-.8), V(0,1.25,-1.0), V(0,1.33,-1.0), V(0,1.33,-1.0)]);
+let galPath, galLook, stopsT = [];
+function buildGalleryPath(){
+  const aspect = innerWidth / innerHeight;
+  const vfov = cam.fov * Math.PI/180;
+  const pts = [V(0,2.1,3)], look = [V(0,2.1,-6)];
+  WORKS.forEach(wk => {
+    const dH = (wk.fh/2 + .55) / Math.tan(vfov/2);
+    const dW = (wk.fw/2 + .3) / (Math.tan(vfov/2) * aspect);
+    const d = Math.min(Math.max(dH, dW, 2.2), W - .9);
+    const wallX = wk.side * (W/2 - .08);
+    pts.push(V(wallX - wk.side * d, 2.25, wk.z));
+    look.push(V(wallX, 2.25, wk.z));
+  });
+  pts.push(V(0,2.0,endZ + 5)); look.push(V(0,1.4,endZ - .8));
+  pts.push(V(0,1.55,endZ + (aspect < 1 ? 3.6 : 2.7))); look.push(V(0,1.2,endZ - .8));
+  galPath = new THREE.CatmullRomCurve3(pts.map(p => p.clone().add(G)), false, "centripetal");
+  galLook = new THREE.CatmullRomCurve3(look.map(p => p.clone().add(G)), false, "centripetal");
+  stopsT = pts.map((_, i) => i / (pts.length - 1));
+}
+
+/* Le défilement : 0 -> 0.16 on plonge dans l'écran, ensuite la galerie */
+const DIVE = .16;
+const SEG = { sites:[], docs:[], vids:[] };
+function resize(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  cam.aspect = w / h; cam.fov = w < h ? 62 : 50; cam.updateProjectionMatrix();
+  galCam.fov = cam.fov; galCam.aspect = SW/SH; galCam.updateProjectionMatrix();
+  buildGalleryPath();
+}
+addEventListener("resize", resize); resize();
+
+let target = 0, cur = 0;
+const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+addEventListener("scroll", () => { target = scrollY / maxScroll(); }, { passive:true });
+
+// galerie : chaque travail a sa place, on « s'arrête » devant (aimantation douce)
+function galleryU(g){
+  const n = stopsT.length - 1;
+  const f = g * n, i = Math.floor(f), r = f - i;
+  const ease = r < .5 ? 4*r*r*r : 1 - Math.pow(-2*r + 2, 3)/2;
+  return Math.min(1, (i + (r*.35 + ease*.65)) / n);
+}
+
+const say = id => document.getElementById(id);
+const S = { intro:say("s-intro"), dive:say("s-dive"), sites:say("s-sites"), docs:say("s-docs"), vids:say("s-vids"), end:say("s-end") };
+const fade = say("fade"), hint = say("hint");
+function show(k){ for (const n in S) S[n].classList.toggle("on", n === k); }
+
+const tmp = new THREE.Vector3(), tmpL = new THREE.Vector3();
+let portrait = innerWidth < innerHeight, curShift = null;
+addEventListener("resize", () => { portrait = innerWidth < innerHeight; curShift = null; });
+// décale l'image vers le haut ou le bas sans incliner la caméra (place pour les textes)
+function shift(k){
+  if (curShift !== null && Math.abs(k - curShift) < .002) return;
+  curShift = k;
+  const w = innerWidth, h = innerHeight;
+  if (Math.abs(k) < .002) cam.clearViewOffset(); else cam.setViewOffset(w, h, 0, h * k, w, h);
+}
+const clock = new THREE.Clock();
+function frame(){
+  const t = clock.getElapsedTime();
+  cur += (target - cur) * .085;
+  // animation du personnage
+  // il salue le visiteur
+  const wv = meA.arms[1];
+  wv.sh.rotation.z = 2.5 + Math.sin(t*1.3)*.08; wv.sh.rotation.x = -.15; wv.el.rotation.z = .5 + Math.sin(t*7)*.35;
+  meA.head.rotation.y = Math.sin(t*.7)*.1; meA.head.rotation.x = Math.sin(t*1.1)*.03;
+  meA.body.rotation.z = Math.sin(t*.5)*.012;
+  // debout à la fin, les projets tournent autour de lui
+  orbit.rotation.y = t*.35;
+  orbit.children.forEach(c => c.lookAt(cam.position));
+  const ew = endA.arms[1];
+  ew.sh.rotation.z = 2.4 + Math.sin(t*1.2)*.08; ew.el.rotation.z = .5 + Math.sin(t*6)*.35;
+  endA.head.rotation.y = Math.sin(t*.6)*.12; endA.body.position.y = .98 + Math.sin(t*2)*.006;
+  ring.rotation.z = t*.2;
+
+  // vue que montre l'écran : l'entrée de la galerie
+  galCam.position.copy(galPath.getPoint(0)); galCam.lookAt(galLook.getPoint(0));
+
+  let inGallery = false;
+  if (cur < DIVE){
+    const u = cur / DIVE;
+    const e = u*u*(3-2*u);
+    officePath.getPointAt(e, tmp); officeLook.getPointAt(e, tmpL);
+    cam.position.copy(tmp); cam.lookAt(tmpL);
+    shift(portrait ? -.2 * (1 - e) : 0);
+    fade.style.opacity = Math.max(0, (u - .86) / .14) * .9;
+    show(u < .18 ? "intro" : "dive");
+  } else {
+    inGallery = true;
+    const g = (cur - DIVE) / (1 - DIVE);
+    const u = galleryU(g);
+    galPath.getPoint(u, tmp); galLook.getPoint(u, tmpL);
+    cam.position.copy(tmp); cam.lookAt(tmpL);
+    shift(u > .955 ? 0 : (portrait ? .13 : .06));
+    fade.style.opacity = Math.max(0, 1 - g * 40) * .9;
+    const idx = Math.round(u * (stopsT.length - 1)) - 1;
+    const wk = WORKS[Math.max(0, Math.min(WORKS.length-1, idx))];
+    show(u > .955 ? "end" : wk.zone);
+  }
+  hint.style.opacity = cur < .01 ? 1 : 0;
+
+  if (!inGallery){
+    office.visible = true;
+    renderer.setRenderTarget(rt); renderer.render(scene, galCam); renderer.setRenderTarget(null);
+  } else office.visible = false;
+  renderer.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- Boutons, clic sur un travail, visionneuse ---------- */
+say("enter").onclick = () => {
+  const goal = maxScroll() * (DIVE + .012);
+  scrollTo({ top: goal, behavior: "smooth" });
+};
+document.querySelector(".brand").onclick = e => { e.preventDefault(); scrollTo({ top:0, behavior:"smooth" }); };
+
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+const bx = say("box"), bm = say("bm");
+function openWork(wk){
+  bm.innerHTML = "";
+  if (wk.kind === "vid"){ const v = document.createElement("video"); v.src = wk.src; v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true; v.setAttribute("playsinline",""); bm.appendChild(v); }
+  else { const im = document.createElement("img"); im.src = wk.src; im.alt = wk.title; bm.appendChild(im); }
+  say("bt").textContent = wk.title; say("bd").textContent = wk.text;
+  const bl = say("bl"); bl.style.display = wk.url ? "" : "none"; if (wk.url) bl.href = wk.url;
+  bx.classList.add("on");
+}
+say("bx").onclick = () => { bx.classList.remove("on"); bm.innerHTML = ""; };
+addEventListener("keydown", e => { if (e.key === "Escape") say("bx").click(); });
+let down = null;
+canvas.addEventListener("pointerdown", e => down = [e.clientX, e.clientY]);
+canvas.addEventListener("pointerup", e => {
+  if (!down || Math.hypot(e.clientX-down[0], e.clientY-down[1]) > 8) return;
+  if (cur < DIVE) return;
+  mouse.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(mouse, cam);
+  const hit = ray.intersectObjects(pickables)[0];
+  if (hit) openWork(hit.object.userData.work);
+});
+canvas.addEventListener("pointermove", e => {
+  if (cur < DIVE) { canvas.style.cursor = ""; return; }
+  mouse.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(mouse, cam);
+  canvas.style.cursor = ray.intersectObjects(pickables).length ? "pointer" : "";
+});
+// sur iPhone les vidéos démarrent au premier toucher
+addEventListener("touchstart", () => WORKS.forEach(w => w.el && w.el.play().catch(()=>{})), { once:true, passive:true });
+
+THREE.DefaultLoadingManager.onLoad = () => { const l = say("loader"); l.style.opacity = 0; setTimeout(() => l.remove(), 650); };
+setTimeout(() => { const l = say("loader"); if (l){ l.style.opacity = 0; setTimeout(() => l.remove(), 650); } }, 4000);
+target = cur = scrollY / maxScroll();
+frame();
+</script>
+</body>
+</html>

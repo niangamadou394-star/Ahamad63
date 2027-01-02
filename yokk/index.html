@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YOKK - Agence de croissance pour entrepreneurs et commerçants au Sénégal</title>
+<meta name="description" content="YOKK crée la marque, le site, les vidéos et les pubs des entrepreneurs et commerçants du Sénégal et de la diaspora. Yokk sa business.">
+<meta property="og:title" content="YOKK - Yokk sa business.">
+<meta property="og:description" content="Votre marque, votre site, vos vidéos, vos pubs et votre stratégie, faits par une seule équipe.">
+<meta property="og:image" content="img/real-tinado.jpg">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="logo-v2.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--ink:#F2EEE6;--muted:#F2EEE699;--gold:#D4AF6A;--line:#ffffff14}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.hand{font-family:"Caveat Brush",cursive;color:var(--gold);font-size:1.7rem;line-height:1}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:54px;padding:0 1.8rem;border-radius:999px;background:var(--gold);color:#0A0A0A;font-weight:600;font-size:1rem}
+.btn:hover{background:#e2c07e}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.link{border-bottom:1px solid #D4AF6A80;padding-bottom:2px;font-weight:500}
+.link:hover{color:var(--gold)}
+
+header{position:absolute;inset:0 0 auto;z-index:10}
+.nav{height:88px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.8rem}
+.brand img{width:40px;height:40px}
+.brand b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.45rem;letter-spacing:.24em}
+.nav .link{font-size:.95rem}
+
+.hero{min-height:100svh;display:grid;align-items:center;padding:120px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(3.4rem,8vw,7rem);line-height:.95;letter-spacing:-.015em}
+.hero p{color:var(--muted);font-size:1.2rem;max-width:30ch;margin:1.6rem 0 2.2rem}
+.phone{width:min(300px,78vw);margin-inline:auto;border-radius:44px;padding:10px;background:#1b1a18;box-shadow:0 0 0 1px #333,30px 40px 70px #000c}
+.phone video{width:100%;aspect-ratio:9/19;object-fit:cover;border-radius:34px;background:#111}
+.snd{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer;border-bottom:1px solid #ffffff30}
+
+section{padding:110px 0}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1;margin:.5rem 0 3rem}
+
+.do ul{list-style:none;border-top:1px solid var(--line)}
+.do li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:baseline;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.do li b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.05}
+.do li span{color:var(--muted);font-size:1.05rem}
+
+.work article{margin-bottom:110px;position:relative}
+.work article:last-child{margin-bottom:0}
+.shot{position:relative}
+.shot .d{width:88%;border-radius:6px;box-shadow:0 30px 60px #000a}
+.shot .m{position:absolute;right:0;bottom:-40px;width:22%;border-radius:20px;border:6px solid #1b1a18;box-shadow:0 20px 40px #000c}
+.work .tx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 30px;margin-top:64px;max-width:88%}
+.work h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,3.6vw,3rem);line-height:1}
+.work .tx p{color:var(--muted);flex:1 1 300px}
+
+.how ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;position:relative}
+.how ol::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:#D4AF6A66}
+.how li{position:relative;padding-top:38px}
+.how li::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.how li b{display:block;font-size:1.25rem;font-weight:600;margin-bottom:.3rem}
+.how li span{color:var(--muted)}
+
+.end{padding:130px 0 90px}
+.end h2{font-size:clamp(3rem,8vw,6.4rem);margin-bottom:1.4rem}
+.end p{color:var(--muted);font-size:1.15rem;margin-bottom:2.2rem;max-width:40ch}
+.end .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px}
+footer{padding:36px 0 46px;border-top:1px solid var(--line);color:#F2EEE680;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{padding-top:110px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero p{max-width:none}
+  .do li{grid-template-columns:1fr;gap:4px}
+  .how ol{grid-template-columns:1fr;gap:26px}
+  .how ol::before{left:5px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .how li{padding:0 0 0 34px}.how li::before{top:8px}
+  .shot .d{width:100%}.shot .m{width:30%;right:4%;bottom:-30px;border-width:4px;border-radius:14px}
+  .work .tx{max-width:none;margin-top:52px}
+  section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#" aria-label="YOKK, accueil"><img src="logo-v2.svg" alt=""><b>YOKK</b></a>
+  <a class="link wa" href="#">Nous écrire</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Votre business mérite de grandir.</h1>
+    <p>Une seule équipe pour votre marque, votre site, vos vidéos et vos pubs, au Sénégal et pour la diaspora.</p>
+    <a class="btn wa" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>Parler de mon projet</a>
+  </div>
+  <div>
+    <div class="phone"><video id="vid" src="presentation-v2.mp4" autoplay muted loop playsinline preload="metadata" poster="poster-v2.jpg"></video></div>
+    <button class="snd" id="snd" type="button">Activer le son</button>
+  </div>
+</div></section>
+
+<section class="do"><div class="wrap">
+  <p class="hand">ce qu'on fait pour vous</p>
+  <h2>Cinq missions, une seule équipe.</h2>
+  <ul>
+    <li><b>Votre marque</b><span>Le nom, le logo, les couleurs et les supports qui donnent confiance.</span></li>
+    <li><b>Votre site</b><span>Rapide sur téléphone, avec la commande sur WhatsApp.</span></li>
+    <li><b>Vos vidéos</b><span>Votre histoire et votre savoir-faire, filmés et montés.</span></li>
+    <li><b>Vos pubs</b><span>Pour TikTok, Instagram, Facebook et les statuts WhatsApp.</span></li>
+    <li><b>Votre stratégie</b><span>Quoi publier, où et quand, pour transformer l'audience en clients.</span></li>
+  </ul>
+</div></section>
+
+<section class="work"><div class="wrap">
+  <p class="hand">nos réalisations</p>
+  <h2>Ils nous ont fait confiance.</h2>
+  <article>
+    <div class="shot"><img class="d" src="img/real-tinado.jpg" alt="Le site de Maison Tinado sur ordinateur" loading="lazy"><img class="m" src="img/real-tinado-m.jpg" alt="Le site de Maison Tinado sur téléphone" loading="lazy"></div>
+    <div class="tx"><h3>Maison Tinado</h3><p>Appartements meublés et senteurs à Dakar : le site, les livrets d'accueil et l'outil de gestion.</p><a class="link" href="https://maison-tinado.netlify.app" target="_blank" rel="noopener">Voir le site</a></div>
+  </article>
+  <article>
+    <div class="shot"><img class="d" src="img/real-crispy.jpg" alt="Le site de Crispy Chicken sur ordinateur" loading="lazy"><img class="m" src="img/real-crispy-m.jpg" alt="Le site de Crispy Chicken sur téléphone" loading="lazy"></div>
+    <div class="tx"><h3>Crispy Chicken</h3><p>Restaurant à Clermont-Ferrand : le site avec toute la carte et les vidéos pour les réseaux.</p><a class="link" href="https://crispychicken-hql8.onrender.com" target="_blank" rel="noopener">Voir le site</a></div>
+  </article>
+  <article>
+    <div class="shot"><img class="d" src="img/real-ordi.jpg" alt="Le site d'ORDI JAMBAAR sur ordinateur" loading="lazy"><img class="m" src="img/real-ordi-m.jpg" alt="Le site d'ORDI JAMBAAR sur téléphone" loading="lazy"></div>
+    <div class="tx"><h3>ORDI JAMBAAR</h3><p>Boutique d'ordinateurs à Dakar : le catalogue en ligne, avec la commande sur WhatsApp.</p><a class="link" href="https://ordijambaar.onrender.com" target="_blank" rel="noopener">Voir le site</a></div>
+  </article>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <p class="hand">comment ça se passe</p>
+  <h2>De l'échange au lancement.</h2>
+  <ol>
+    <li><b>On échange</b><span>Votre activité, vos clients, vos objectifs. C'est gratuit.</span></li>
+    <li><b>On vous propose</b><span>Un plan, un prix et des délais clairs.</span></li>
+    <li><b>On crée</b><span>Avec vos retours à chaque étape.</span></li>
+    <li><b>On lance</b><span>Puis on regarde les résultats et on ajuste.</span></li>
+  </ol>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Yokk sa business.</h2>
+  <p>Le premier échange est gratuit. Écrivez-nous sur WhatsApp, on vous répond pour fixer un appel.</p>
+  <div class="row"><a class="btn wa" href="#">Écrire sur WhatsApp</a><a class="link" href="mailto:niangamadou394@gmail.com?subject=Projet%20YOKK">Ou par e-mail</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="y"></span> YOKK, Dakar et diaspora</span><span>Paiement par Wave et Orange Money</span></div></footer>
+
+<script>
+const WA = "33617566342";
+document.querySelectorAll(".wa").forEach(a => { a.href = `https://wa.me/${WA}?text=` + encodeURIComponent("Bonjour YOKK, je souhaite parler de mon projet."); a.target = "_blank"; a.rel = "noopener"; });
+document.getElementById("y").textContent = new Date().getFullYear();
+const vid = document.getElementById("vid"), snd = document.getElementById("snd");
+snd.onclick = () => { vid.muted = !vid.muted; if (!vid.muted) { vid.currentTime = 0; vid.play(); } snd.textContent = vid.muted ? "Activer le son" : "Couper le son"; };
+</script>
+</body>
+</html>
